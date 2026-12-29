@@ -377,6 +377,13 @@ h1::after,h2::after{box-shadow:none}
 .mem-done{text-align:center;font-weight:800;color:#5b6b62;min-height:1.5em;margin-top:12px;font-size:.92rem}
 @media (max-width:640px){.mem-grid{gap:9px}.mem-panel{padding:16px 14px 10px}}
 
+
+/* ---------- neural background: no blur panel needed ---------- */
+#neural{position:fixed;inset:0;z-index:0;pointer-events:none}
+#snow{position:fixed;inset:0;z-index:3;pointer-events:none}
+.wrap::before{display:none}
+.diagram,.card,.net,.chat{backdrop-filter:none}
+
 @media (max-width:980px){.qrow{grid-template-columns:1fr}.qlabel,.qconsumer{text-align:center}.pome{opacity:.85;width:104px}}
 
 @media (max-width:980px){
@@ -397,12 +404,10 @@ h1::after,h2::after{box-shadow:none}
 </head>
 <body>
 
-<canvas id="bg3d"></canvas>
-<canvas id="matrix"></canvas>
-<div id="veil"></div>
+<canvas id="neural"></canvas>
+<canvas id="snow"></canvas>
 <div class="scanline"></div>
 <div id="cursorGlow"></div>
-<div class="binfield" id="binfield" aria-hidden="true"></div>
 <div class="vignette"></div>
 <div id="progress"></div>
 
@@ -851,7 +856,7 @@ h1::after,h2::after{box-shadow:none}
     <h2 class="anim">دیزاین‌ها را خودتان ورق بزنید.</h2>
     <p class="lead anim">دیجی‌مال را در فصل آذر با نسخهٔ زنده‌اش دیدید. حالا نوبت کارهایی است که همین حالا زنده‌اند: سولوشن و هایکا با ادیت یلدایی، لندینگ تعاملی الماس‌جین و بازی کمپین یلدای هورنو.</p>
     <div class="cards c2 anim" style="margin-top:18px">
-      <div class="card"><h3>سولوشن — ادیت یلدایی</h3><p>صفحهٔ کامل سولوشن با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
+      <div class="card"><h3>سولوشن — ادیت یلدایی</h3><p>سایت زندهٔ سولوشن با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
       <div class="card"><h3>هایکا — ادیت یلدایی</h3><p>صفحهٔ کامل هایکا با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
       <div class="card"><h3>الماس‌جین — لندینگ تعاملی</h3><p>فایل HTML کامل و قابل بازی با آن؛ استایلت را خودت بساز.</p></div>
       <div class="card"><h3>کمپین یلدای هورنو + بازی آن</h3><p>یک بازی کوچک با تم ۰ و ۱ همین‌جا اجرا می‌شود.</p></div>
@@ -866,15 +871,15 @@ h1::after,h2::after{box-shadow:none}
     <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;flex:1;min-height:0;align-items:stretch" class="design-grid">
       <div style="display:flex;flex-direction:column;justify-content:center">
         <h2 class="anim">سولوشن،<br>با سفرهٔ یلدا.</h2>
-        <p class="lead anim">ادیت یلدایی سولوشن؛ صفحهٔ کامل را در قاب مرورگر ببینید. عکس را بکشید و از بالا تا پایین صفحه بیایید.</p>
-        <div class="chiprow anim"><span class="chip cy">full-page scroll</span><span class="chip">تم یلدا</span></div>
+        <p class="lead anim">سایت سولوشن را زنده در قاب ببینید؛ با تم یلدا داخلش اسکرول کنید.</p>
+        <div class="chiprow anim"><span class="chip cy">live website</span><span class="chip">تم یلدا</span></div>
       </div>
       <div class="anim" style="display:flex;flex-direction:column;min-height:0">
         <div class="browser" style="flex:1">
-          <div class="browser-hd"><i></i><i></i><i></i><span class="url">solution — yalda edition (full page)</span></div>
-          <div class="shot" data-scroll><img src="assets/solution-full.jpg" alt="صفحهٔ کامل سولوشن با تم یلدا"></div>
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">https://solutionadsgroup.ir</span></div>
+          <div class="shot" data-scroll><iframe src="https://solutionadsgroup.ir" title="سایت سولوشن" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
         </div>
-        <p class="hint">داخل قاب اسکرول کنید <span class="term-key">scroll ↓</span> برای برگشت به اسلاید بعدی از دکمه‌های پایین استفاده کنید.</p>
+        <p class="hint">سایت زندهٔ سولوشن؛ داخل قاب اسکرول کنید — با ⛶ تمام‌صفحه و ⤡ تغییر اندازه.</p>
       </div>
     </div>
   </div>
@@ -975,7 +980,6 @@ h1::after,h2::after{box-shadow:none}
   <div class="ov-grid" id="ovGrid"></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 (function(){
@@ -984,20 +988,6 @@ var slides=[].slice.call(document.querySelectorAll('.slide'));
 var total=slides.length;
 document.getElementById('totNo').textContent=String(total).padStart(2,'0');
 var cur=0, overviewOpen=false;
-
-/* binary rain fallback decor */
-var bf=document.getElementById('binfield');
-for(var i=0;i<26;i++){
-  var s=document.createElement('span');
-  s.textContent=Array.from({length:22},function(){return Math.random()>.5?'1':'0'}).join('');
-  s.style.left=(Math.random()*98)+'%';
-  s.style.fontSize=(13+Math.random()*16)+'px';
-  s.style.writingMode='vertical-rl';
-  s.style.animationDuration=(16+Math.random()*22)+'s';
-  s.style.animationDelay=(-Math.random()*24)+'s';
-  s.style.opacity=(.55+Math.random()*.45);
-  bf.appendChild(s);
-}
 
 /* ---------- navigation ---------- */
 function pad(n){return String(n+1).padStart(2,'0')}
@@ -1081,40 +1071,82 @@ if(glowEl && window.gsap){
   document.addEventListener('mousemove',function(e){gxTo(e.clientX);gyTo(e.clientY)});
 }
 
-/* ---------- matrix code rain (clear computer background) ---------- */
+/* ---------- neural network background ---------- */
 (function(){
-  var c=document.getElementById('matrix'); if(!c)return;
-  var ctx=c.getContext('2d');
-  var W=0,H=0,cols=[],FS=18;
-  var CHARS='01{}<>/;=+*#$%01XYZ0101';
-  var COLORS=['#00e5ff','#7dffb8','#b8ff3c','#c4a8ff'];
+  var c=document.getElementById('neural'); if(!c)return;
+  var ctx=c.getContext('2d'), W=0,H=0,nodes=[],mx=-9999,my=-9999;
+  var DPR=Math.min(window.devicePixelRatio||1,1.5);
+  function init(){
+    var n=Math.max(35,Math.min(85,Math.floor(W*H/18000)));
+    nodes=[];
+    for(var i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1+Math.random()*1.7});
+  }
   function resize(){
-    W=c.width=window.innerWidth; H=c.height=window.innerHeight;
-    var n=Math.floor(W/FS);
-    cols=[];
-    for(var i=0;i<n;i++)cols.push({y:Math.random()*H,sp:.5+Math.random()*1.6,len:7+Math.floor(Math.random()*13),col:COLORS[i%COLORS.length]});
+    W=window.innerWidth; H=window.innerHeight;
+    c.width=W*DPR; c.height=H*DPR; c.style.width=W+'px'; c.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    init();
   }
   resize();
   window.addEventListener('resize',resize);
-  ctx.font='700 '+FS+'px "JetBrains Mono",monospace';
-  setInterval(function(){
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+  document.addEventListener('mouseleave',function(){mx=-9999;my=-9999});
+  function frame(){
     ctx.clearRect(0,0,W,H);
-    ctx.font='700 '+FS+'px "JetBrains Mono",monospace';
-    for(var i=0;i<cols.length;i++){
-      var cl=cols[i];
-      for(var k=0;k<cl.len;k++){
-        var yy=cl.y-k*FS;
-        if(yy<-FS||yy>H+FS)continue;
-        var a=(1-k/cl.len)*.95;
-        ctx.globalAlpha=a;
-        ctx.fillStyle= k===0 ? '#eaffea' : cl.col;
-        ctx.fillText(CHARS[Math.floor(Math.random()*CHARS.length)], i*FS, yy);
+    var i,j,a,b,dx,dy,d2;
+    for(i=0;i<nodes.length;i++){a=nodes[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
+    ctx.lineWidth=1;
+    for(i=0;i<nodes.length;i++)for(j=i+1;j<nodes.length;j++){
+      a=nodes[i];b=nodes[j];dx=a.x-b.x;dy=a.y-b.y;d2=dx*dx+dy*dy;
+      if(d2<16900){
+        ctx.strokeStyle='rgba(103,232,249,'+((1-Math.sqrt(d2)/130)*.26)+')';
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
       }
-      cl.y+=cl.sp*FS*.35;
-      if(cl.y-cl.len*FS>H+40){cl.y=-Math.random()*200;cl.sp=.5+Math.random()*1.6}
+    }
+    if(mx>-100){
+      for(i=0;i<nodes.length;i++){
+        a=nodes[i];dx=a.x-mx;dy=a.y-my;d2=dx*dx+dy*dy;
+        if(d2<32400){
+          ctx.strokeStyle='rgba(163,230,53,'+((1-Math.sqrt(d2)/180)*.45)+')';
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mx,my);ctx.stroke();
+        }
+      }
+    }
+    ctx.fillStyle='rgba(191,242,255,.8)';
+    for(i=0;i<nodes.length;i++){a=nodes[i];ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,6.2832);ctx.fill();}
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ---------- snowfall ---------- */
+(function(){
+  var c=document.getElementById('snow'); if(!c)return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var ctx=c.getContext('2d'), W=0,H=0,flakes=[];
+  function init(){
+    var n=Math.min(130,Math.floor(W/11));
+    flakes=[];
+    for(var i=0;i<n;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.1,sp:.35+Math.random()*1.05,ph:Math.random()*6.28,a:.35+Math.random()*.55});
+  }
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;init();}
+  resize();
+  window.addEventListener('resize',resize);
+  function frame(t){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#ffffff';
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.y+=f.sp; f.x+=Math.sin(t/900+f.ph)*.35;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+      if(f.x>W+6)f.x=-6; if(f.x<-6)f.x=W+6;
+      ctx.globalAlpha=f.a;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.2832);ctx.fill();
     }
     ctx.globalAlpha=1;
-  },55);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 
 /* keyboard */
@@ -1257,84 +1289,6 @@ if(memGrid){
   document.getElementById('memRestart').addEventListener('click',build);
   build();
 }
-
-/* ---------- Three.js background: binary particle wave ---------- */
-try{
-  if(window.THREE){
-    var canvas=document.getElementById('bg3d');
-    var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-    renderer.setSize(innerWidth,innerHeight);
-    var scene=new THREE.Scene();
-    scene.fog=new THREE.FogExp2(0x04060c,0.01);
-    var camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,200);
-    camera.position.set(0,7,27); camera.lookAt(0,0,0);
-
-    function glyphTexture(ch,color){
-      var c=document.createElement('canvas');c.width=c.height=128;
-      var x=c.getContext('2d');
-      x.font='800 104px "JetBrains Mono", monospace';
-      x.textAlign='center';x.textBaseline='middle';
-      x.shadowColor=color;x.shadowBlur=28;
-      x.fillStyle=color;x.fillText(ch,64,68);
-      var t=new THREE.CanvasTexture(c);return t;
-    }
-    function makeCloud(ch,color,count,size,opacity){
-      var geo=new THREE.BufferGeometry();
-      var pos=new Float32Array(count*3), seed=new Float32Array(count);
-      for(var i2=0;i2<count;i2++){
-        var gx=(i2%64)-32, gz=Math.floor(i2/64)-Math.floor(count/64)/2;
-        pos[i2*3]=gx*0.62+(Math.random()-.5)*.3;
-        pos[i2*3+1]=0;
-        pos[i2*3+2]=gz*0.62+(Math.random()-.5)*.3;
-        seed[i2]=Math.random()*Math.PI*2;
-      }
-      geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-      var mat=new THREE.PointsMaterial({size:size,map:glyphTexture(ch,color),transparent:true,opacity:opacity,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffffff});
-      var pts=new THREE.Points(geo,mat);
-      pts.userData={seed:seed,base:pos.slice()};
-      return pts;
-    }
-    var ones=makeCloud('1','#00e5ff',2600,1.75,1);
-    var zeros=makeCloud('0','#a78bff',2200,1.75,.95);
-    var group=new THREE.Group();
-    group.add(ones);group.add(zeros);
-    var grid=new THREE.GridHelper(70,46,0x00e5ff,0x16263f);
-    grid.position.y=-7.5;
-    grid.material.transparent=true; grid.material.opacity=.42;
-    scene.add(group); scene.add(grid);
-
-    var mx=0,my=0,tmx=0,tmy=0;
-    document.addEventListener('mousemove',function(e){
-      tmx=(e.clientX/innerWidth-.5)*2; tmy=(e.clientY/innerHeight-.5)*2;
-    });
-    var clock=new THREE.Clock();
-    (function animate3d(){
-      requestAnimationFrame(animate3d);
-      var t=clock.getElapsedTime();
-      [ones,zeros].forEach(function(pts,pi){
-        var p=pts.geometry.attributes.position.array,
-            b=pts.userData.base, sd=pts.userData.seed;
-        for(var i2=0;i2<p.length;i2+=3){
-          var bx=b[i2],bz=b[i2+2];
-          p[i2+1]=Math.sin(bx*.32+t*1.15+sd[i2/3])*1.25+Math.cos(bz*.4+t*.8)*1.1;
-        }
-        pts.geometry.attributes.position.needsUpdate=true;
-      });
-      mx+=(tmx-mx)*.04; my+=(tmy-my)*.04;
-      group.rotation.y=mx*.22+Math.sin(t*.05)*.05;
-      group.rotation.x=my*.1;
-      camera.position.x=mx*2.2; camera.position.y=7-my*1.6;
-      camera.lookAt(0,0,0);
-      grid.position.z=(t*.7)%1.53;
-      renderer.render(scene,camera);
-    })();
-    window.addEventListener('resize',function(){
-      camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
-      renderer.setSize(innerWidth,innerHeight);
-    });
-  }
-}catch(err){ /* canvas decor is optional; CSS gradient remains */ }
 
 /* design grids stack on small screens via CSS override */
 var style=document.createElement('style');
