@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Yekan Bakh';src:local('Yekan Bakh'),local('YekanBakh'),local('YekanBakh-VF'),url('assets/YekanBakh-VF.ttf') format('truetype-variations'),url('assets/YekanBakh-VF.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
 :root{
   --bg:#04060c; --bg2:#070b16; --panel:rgba(10,17,30,.96); --panel2:rgba(14,22,38,.97);
   --line:rgba(0,229,255,.38); --line2:rgba(170,205,255,.30);
@@ -384,6 +385,8 @@ h1::after,h2::after{box-shadow:none}
 .wrap::before{display:none}
 .diagram,.card,.net,.chat{backdrop-filter:none}
 
+body{font-family:'Yekan Bakh','Vazirmatn',system-ui,sans-serif}
+button,input{font-family:inherit}
 @media (max-width:980px){.qrow{grid-template-columns:1fr}.qlabel,.qconsumer{text-align:center}.pome{opacity:.85;width:104px}}
 
 @media (max-width:980px){
@@ -474,7 +477,7 @@ h1::after,h2::after{box-shadow:none}
         <div class="num" style="-webkit-text-stroke-color:var(--lime)">02</div>
         <h3 style="margin-top:14px"><span class="month-badge dey sm">دی</span> — آنچه خواهید دید</h3>
         <p>سایت جدید هورنو، پلتفرم پرفورمنس، مارکت‌پلیس پیکدونی، پلتفرم ایجنت‌ها، پلتفرم جامع هورنو با RabbitMQ و سولوکد؛ ترمینال کدنویسی هوشمندی که پروژه را می‌خواند.</p>
-        <div class="chiprow"><span class="chip hot">سولوکد</span><span class="chip">پلتفرم جامع</span><span class="chip">پیکدونی</span><span class="chip">و سورپرایزها</span></div>
+        <div class="chiprow"><span class="chip hot">سولوکد</span><span class="chip">پلتفرم جامع</span><span class="chip">تستر</span><span class="chip">پیکدونی</span><span class="chip">و سورپرایزها</span></div>
       </div>
     </div>
     <p class="gallery-note anim">در انتها هم سراغ دیزاین‌ها می‌رویم: سولوشن و هایکا با تم یلدا، لندینگ تعاملی الماس‌جین و بازی کمپین یلدا.</p>
@@ -615,11 +618,11 @@ h1::after,h2::after{box-shadow:none}
           <span class="chip cy">گفت‌وگوی آنی</span><span class="chip">هدایت داخل صفحات سایت</span><span class="chip">ثبت درخواست و لید در فرم مجزا</span>
           <span class="chip">اتصال به سایت سولوشن</span><span class="chip hot">Large Scale</span>
         </div>
-        <a class="open-link anim" href="https://solutionadsgroup.ir" target="_blank" rel="noopener">سایت سولوشن <span class="mono">http://solutionadsgroup.ir ↗</span></a>
+        <a class="open-link anim" href="https://solutionadsgroup.ir" target="_blank" rel="noopener">سایت سولوشن <span class="mono">https://solutionadsgroup.ir ↗</span></a>
       </div>
       <div class="anim" style="display:flex;flex-direction:column;min-height:0;position:relative">
         <div class="browser" style="height:min(58vh,560px)">
-          <div class="browser-hd"><i></i><i></i><i></i><span class="url">http://solutionadsgroup.ir</span></div>
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">https://solutionadsgroup.ir</span></div>
           <div class="shot" data-scroll><iframe src="https://solutionadsgroup.ir" title="سایت سولوشن؛ میرا" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
           <span class="float-badge" style="top:56px;inset-inline-start:12px;pointer-events:none">میرا آنلاین • پاسخ آنی</span>
         </div>
@@ -637,7 +640,7 @@ h1::after,h2::after{box-shadow:none}
     <h2 class="anim" style="margin-top:12px">فصل دو: <span class="month-badge dey">دی</span></h2>
     <p class="lead anim">آنچه خواهید دید، روی همان تجربهٔ آذر بنا شده: Microservice جدی‌تر، ایجنت‌های بیشتر و یک پلتفرم جامع که همه را به هم وصل می‌کند.</p>
     <div class="chiprow anim">
-      <span class="chip">سایت هورنو</span><span class="chip">پرفورمنس</span><span class="chip">پیکدونی</span><span class="chip">پلتفرم ایجنت‌ها</span><span class="chip cy">پلتفرم جامع + RabbitMQ</span><span class="chip hot">سولوکد</span>
+      <span class="chip">سایت هورنو</span><span class="chip">پرفورمنس</span><span class="chip">پیکدونی</span><span class="chip">پلتفرم ایجنت‌ها</span><span class="chip cy">پلتفرم جامع + RabbitMQ</span><span class="chip">تستر</span><span class="chip hot">سولوکد</span>
     </div>
   </div>
 </section>
@@ -790,6 +793,11 @@ h1::after,h2::after{box-shadow:none}
           </div>
         </div>
         <p class="hint">صف‌ها زنده‌اند؛ پرشدن صف و حرکت پیام را ببینید. خرگوش هم حواسش به همه‌چیز است.</p>
+        <div class="browser" style="margin-top:12px;height:176px">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">horno — سامانهٔ مدیریت جامع</span></div>
+          <div class="shot" data-scroll><img src="assets/horno-platform.jpg" alt="داشبورد سامانهٔ مدیریت جامع هورنو"></div>
+        </div>
+        <p class="hint">داشبورد واقعی سامانهٔ جامع؛ سازمان‌ها، اعضا و دعوت‌ها، سطوح دسترسی و مجوزهای تجاری در یک نگاه.</p>
       </div>
       <div>
         <h2 class="anim">همهٔ پلتفرم‌ها،<br>زیر یک سقف هوشمند.</h2>
@@ -827,6 +835,30 @@ h1::after,h2::after{box-shadow:none}
         <div class="chiprow anim" style="justify-content:flex-end">
           <span class="chip cy">free + paid models</span><span class="chip">$ per developer</span><span class="chip">context compact</span>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16B TESTER -->
+<section class="slide" data-title="تستر — تست روزانهٔ محصولات">
+  <div class="wrap">
+    <div class="kicker anim">TESTER <span class="fa">— اسکریپت تست روزانهٔ محصولات</span></div>
+    <div class="grid2" style="flex:1;min-height:0">
+      <div>
+        <h2 class="anim">هر روز، یک دور تست کامل.</h2>
+        <p class="lead anim">تستر، محصولات را از نظر فنی، رابط کاربری، تجربهٔ کاربری و باگ‌ها تست می‌کند؛ چک روزانهٔ عملکرد فنی تیم، از سمت مدیریت محصول.</p>
+        <div class="chiprow anim">
+          <span class="chip cy">تست فنی</span><span class="chip">رابط کاربری</span><span class="chip">تجربهٔ کاربری</span><span class="chip">مدیریت باگ</span><span class="chip hot">گزارش روزانه</span>
+        </div>
+        <a class="open-link anim" href="assets/tester.html" target="_blank" rel="noopener">باز کردن تستر <span class="mono">tester.html ↗</span></a>
+      </div>
+      <div class="anim" style="display:flex;flex-direction:column;min-height:0">
+        <div class="browser" style="height:min(58vh,560px)">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">tester.html</span></div>
+          <div class="shot" data-scroll><iframe src="assets/tester.html" title="تستر — تست روزانهٔ محصولات" loading="lazy"></iframe></div>
+        </div>
+        <p class="hint">خودِ تستر؛ داخل قاب تعامل کنید — با ⛶ تمام‌صفحه و ⤡ تغییر اندازه.</p>
       </div>
     </div>
   </div>
@@ -1230,7 +1262,7 @@ if(memGrid){
     cloche:'<svg viewBox="0 0 64 64"><path d="M12 42 a20 15 0 0 1 40 0 z" fill="#c3ccd8" stroke="#5c6b7d" stroke-width="2.5"/><circle cx="32" cy="23" r="3.5" fill="#e8a33d"/><rect x="8" y="43" width="48" height="5" rx="2.5" fill="#e8a33d"/><path d="M51 12 l1.7 3.5 3.8.5 -2.7 2.7.6 3.8 -3.4-1.8 -3.4 1.8.6-3.8 -2.7-2.7 3.8-.5z" fill="#f2b544"/></svg>',
     plate:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#e2725b"/><circle cx="32" cy="32" r="16" fill="#fff7ec"/><circle cx="32" cy="32" r="7.5" fill="#f59e0b"/><circle cx="23" cy="40" r="2.6" fill="#3da324"/><circle cx="41" cy="25" r="2.6" fill="#3da324"/></svg>',
     ticket:'<svg viewBox="0 0 64 64"><path d="M10 22 a6 6 0 0 1 6-6 h32 a6 6 0 0 1 6 6 v3 a5 5 0 0 0 0 10 v3 a6 6 0 0 1 -6 6 H16 a6 6 0 0 1 -6-6 v-3 a5 5 0 0 0 0-10 z" fill="#d9043d"/><path d="M47 16 v32" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M28 24 l2.2 4.4 4.8.7 -3.5 3.4.8 4.8 -4.3-2.3 -4.3 2.3.8-4.8 -3.5-3.4 4.8-.7z" fill="#ffd166"/></svg>',
-    horno:'<svg viewBox="0 0 64 64"><path d="M22 14 q-7 6-1 12 q5 5 11 1 M42 30 q7-6 1-12 q-5-5-11-1" fill="none" stroke="#2f6fed" stroke-width="4" stroke-linecap="round"/><text x="32" y="53" text-anchor="middle" font-size="17" font-weight="900" fill="#14201a" font-family="Vazirmatn,sans-serif">هورنو</text></svg>'
+    horno:'<svg viewBox="0 0 64 64"><path d="M22 14 q-7 6-1 12 q5 5 11 1 M42 30 q7-6 1-12 q-5-5-11-1" fill="none" stroke="#2f6fed" stroke-width="4" stroke-linecap="round"/><text x="32" y="53" text-anchor="middle" font-size="17" font-weight="900" fill="#14201a" font-family="Yekan Bakh,Vazirmatn,sans-serif">هورنو</text></svg>'
   };
   var TYPES=Object.keys(ICONS);
   var first=null,second=null,lock=false,moves=0,pairs=0;
