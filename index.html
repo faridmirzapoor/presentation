@@ -328,6 +328,55 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 @keyframes qfillp{from{width:16%}to{width:var(--w,72%)}}
 .qpkt{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--lime);animation:qpktmove 2.1s linear infinite}
 @keyframes qpktmove{from{left:2%}to{left:calc(98% - 10px)}}
+
+/* ---------- minimal pass: flat, quiet, less template-like ---------- */
+body{background:linear-gradient(180deg,#05070c,#04060a)}
+#bg3d{opacity:.45}
+#matrix{opacity:.26}
+.scanline{display:none}
+#cursorGlow{display:none}
+.card::after{display:none}
+.card{box-shadow:none}
+.term,.browser{animation:none;box-shadow:0 20px 44px -20px rgba(0,0,0,.65)}
+.grad{background:none;-webkit-background-clip:initial;background-clip:initial;color:#67e8f9}
+.bar .fill{background:var(--cyan);box-shadow:none}
+.avatar{background:var(--cyan)}
+#progress{background:var(--cyan);box-shadow:none}
+.card .ic{background:rgba(0,229,255,.08)}
+.month-badge{box-shadow:none}
+.badge.lime,.badge.cy{animation:none}
+.float-badge{animation:none;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.float-badge.cy,.float-badge.pk{box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.slide.active .kicker{animation:none}
+h1::after,h2::after{box-shadow:none}
+.pome{filter:drop-shadow(0 14px 20px rgba(0,0,0,.45))}
+.navbtn:hover{box-shadow:none}
+.open-link:hover{box-shadow:none}
+/* memory game (Yalda campaign) */
+.mem-panel{background:#f7f8f4;color:#14201a;border-radius:26px;padding:22px 22px 14px;border:2px solid #14201a;box-shadow:0 24px 60px -24px rgba(0,0,0,.65);text-align:right}
+.mem-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mem-logo{font-weight:900;font-size:1.45rem;color:#14201a;line-height:1}
+.mem-logo i{color:#e11d48;font-style:normal}
+.mem-restart{border:2px solid #14201a;border-radius:10px;padding:7px 15px;background:#fff;color:#14201a;font-weight:800;cursor:pointer;font-family:inherit;font-size:.85rem;transition:.2s}
+.mem-restart:hover{background:#14201a;color:#fff}
+.mem-stats{display:flex;justify-content:space-between;color:#5b6b62;font-size:.85rem;margin-bottom:8px}
+.mem-prog{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:16px}
+.mem-prog i{height:9px;border-radius:99px;background:#fff;border:1.5px solid #9db8a6;transition:.4s}
+.mem-prog i.on{background:#34b36b;border-color:#34b36b}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;direction:ltr}
+.mem-card{aspect-ratio:3/3.7;background:transparent;border:0;cursor:pointer;perspective:600px;padding:0;font-family:inherit}
+.mem-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.mem-card.flipped .mem-inner{transform:rotateY(180deg)}
+.mem-card:not(.flipped):hover .mem-inner{transform:translateY(-3px)}
+.mem-face{position:absolute;inset:0;border-radius:999px 999px 16px 16px;display:grid;place-items:center;border:2px solid #14201a;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.mem-back{background:#232fa8;color:#fff;font-size:2.3rem;font-weight:900}
+.mem-front{background:#e3f4e4;transform:rotateY(180deg)}
+.mem-front svg{width:74%;height:auto;display:block}
+.mem-card.matched{pointer-events:none}
+.mem-card.matched .mem-front{background:#c9ecce;border-color:#1d9e57}
+.mem-done{text-align:center;font-weight:800;color:#5b6b62;min-height:1.5em;margin-top:12px;font-size:.92rem}
+@media (max-width:640px){.mem-grid{gap:9px}.mem-panel{padding:16px 14px 10px}}
+
 @media (max-width:980px){.qrow{grid-template-columns:1fr}.qlabel,.qconsumer{text-align:center}.pome{opacity:.85;width:104px}}
 
 @media (max-width:980px){
@@ -383,8 +432,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
           <span class="chip hot"><b>آذر:</b> دیجی‌مال • های‌فلو • یلدا • میرا</span>
           <span class="chip cy"><b>دی:</b> هورنو • پرفورمنس • پیکدونی • ایجنت‌ها • سولوکد</span>
         </div>
-        <div class="marquee anim"><div class="marquee-track"><span>HORNO</span><span>0/1</span><span>MICROSERVICE</span><span>RABBITMQ</span><span>AGENTS</span><span>SOLOCODE</span><span>DEPLOY</span><span>BUILD</span><span>HORNO</span><span>0/1</span><span>MICROSERVICE</span><span>RABBITMQ</span><span>AGENTS</span><span>SOLOCODE</span><span>DEPLOY</span><span>BUILD</span></div></div>
-      </div>
+              </div>
       <div class="anim">
         <div class="term">
           <div class="term-hd"><i></i><i></i><i></i><span>horno@tech: ~/presentation</span></div>
@@ -438,8 +486,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
     <div class="chiprow anim">
       <span class="chip cy">digimal</span><span class="chip">hiflow</span><span class="chip">yalda_campaign</span><span class="chip">mira</span>
     </div>
-    <div class="marquee anim"><div class="marquee-track"><span>HORNO</span><span>0/1</span><span>MICROSERVICE</span><span>RABBITMQ</span><span>AGENTS</span><span>SOLOCODE</span><span>DEPLOY</span><span>BUILD</span><span>HORNO</span><span>0/1</span><span>MICROSERVICE</span><span>RABBITMQ</span><span>AGENTS</span><span>SOLOCODE</span><span>DEPLOY</span><span>BUILD</span></div></div>
-  </div>
+      </div>
 </section>
 
 <!-- 04 DIGIMAL -->
@@ -454,7 +501,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
           <span class="badge lime"><span class="dot"></span> نسخهٔ MVP لانچ شد</span>
           <span class="badge cy">اولین Microservice هورنو</span>
         </div>
-        <a class="open-link anim" href="https://digimal-frontend-liart.vercel.app" target="_blank" rel="noopener">باز کردن دیجی‌مال <span class="mono">digimal-frontend-liart.vercel.app ↗</span></a>
+        <a class="open-link anim" href="https://digimal-frontend-liart.vercel.app" target="_blank" rel="noopener">باز کردن دیجی‌مال <span class="mono">http://digimal-frontend-liart.vercel.app ↗</span></a>
         <div class="cards c3 anim" style="margin-top:18px">
           <div class="card" style="padding:16px"><h3 style="font-size:.95rem">اکسپلور ویدیویی</h3><p>ویدیوهای مال و ویدیوهای اختصاصی فروشگاه‌ها برای کشف مال</p></div>
           <div class="card" style="padding:16px"><h3 style="font-size:.95rem">رویدادها و کمپین‌ها</h3><p>کاربر از اتفاق‌های مال زودتر باخبر می‌شود</p></div>
@@ -463,7 +510,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
       </div>
       <div class="anim" style="display:flex;flex-direction:column;min-height:0">
         <div class="browser" style="height:min(58vh,560px)">
-          <div class="browser-hd"><i></i><i></i><i></i><span class="url">digimal-frontend-liart.vercel.app</span></div>
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">http://digimal-frontend-liart.vercel.app</span></div>
           <div class="shot" data-scroll><iframe src="https://digimal-frontend-liart.vercel.app" title="دیجی‌مال — نسخهٔ زنده" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
           <span class="float-badge" style="top:58px;inset-inline-start:12px;pointer-events:none">نقشهٔ طبقات</span><span class="float-badge cy" style="bottom:54px;inset-inline-end:12px;animation-delay:.8s;pointer-events:none">رویدادها و کمپین‌ها</span>
         </div>
@@ -480,7 +527,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
     <div class="grid2 rev">
       <div class="anim" style="display:flex;flex-direction:column;min-height:0">
         <div class="browser" style="height:min(58vh,560px)">
-          <div class="browser-hd"><i></i><i></i><i></i><span class="url">192.168.140.210:3000</span></div>
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">http://192.168.140.210:3000</span></div>
           <div class="shot" data-scroll><iframe src="http://192.168.140.210:3000" title="های‌فلو — نسخهٔ زنده" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
           <span class="float-badge cy" style="top:58px;inset-inline-start:12px;pointer-events:none">نسخهٔ زنده • شبکهٔ داخلی</span>
         </div>
@@ -493,7 +540,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
           <span class="badge lime"><span class="dot"></span> نسخهٔ اول لانچ شده</span>
           <span class="chip">مشتری‌ها</span><span class="chip">پروژه‌ها</span><span class="chip">تسک‌ها</span><span class="chip">اعضا و ظرفیت</span><span class="chip">اعلان‌ها</span>
         </div>
-        <a class="open-link anim" href="http://192.168.140.210:3000" target="_blank" rel="noopener">ورود به های‌فلو <span class="mono">192.168.140.210:3000 ↗</span></a>
+        <a class="open-link anim" href="http://192.168.140.210:3000" target="_blank" rel="noopener">ورود به های‌فلو <span class="mono">http://192.168.140.210:3000 ↗</span></a>
       </div>
     </div>
   </div>
@@ -563,11 +610,11 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
           <span class="chip cy">گفت‌وگوی آنی</span><span class="chip">هدایت داخل صفحات سایت</span><span class="chip">ثبت درخواست و لید در فرم مجزا</span>
           <span class="chip">اتصال به سایت سولوشن</span><span class="chip hot">Large Scale</span>
         </div>
-        <a class="open-link anim" href="https://solutionadsgroup.ir" target="_blank" rel="noopener">سایت سولوشن <span class="mono">solutionadsgroup.ir ↗</span></a>
+        <a class="open-link anim" href="https://solutionadsgroup.ir" target="_blank" rel="noopener">سایت سولوشن <span class="mono">http://solutionadsgroup.ir ↗</span></a>
       </div>
       <div class="anim" style="display:flex;flex-direction:column;min-height:0;position:relative">
         <div class="browser" style="height:min(58vh,560px)">
-          <div class="browser-hd"><i></i><i></i><i></i><span class="url">solutionadsgroup.ir</span></div>
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">http://solutionadsgroup.ir</span></div>
           <div class="shot" data-scroll><iframe src="https://solutionadsgroup.ir" title="سایت سولوشن؛ میرا" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
           <span class="float-badge" style="top:56px;inset-inline-start:12px;pointer-events:none">میرا آنلاین • پاسخ آنی</span>
         </div>
@@ -653,12 +700,12 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
       <div>
         <h2 class="anim">جایی که طراح‌ها<br>از کارشان درآمد می‌سازند.</h2>
         <p class="lead anim">در پیکدونی، طراح‌ها محصولات خودشان را می‌گذارند و می‌فروشند؛ از آیکون تا دارایی‌های دیجیتال دیگر. این قاب، سایت زنده است؛ داخلش اسکرول کنید.</p>
-        <a class="open-link anim" href="https://pikdooni.ir" target="_blank" rel="noopener">باز کردن سایت <span class="mono">pikdooni.ir ↗</span></a>
+        <a class="open-link anim" href="https://pikdooni.ir" target="_blank" rel="noopener">باز کردن سایت <span class="mono">http://pikdooni.ir ↗</span></a>
         <div class="chiprow anim"><span class="chip">فروش آیکون</span><span class="chip">محصولات طراحان</span><span class="chip hot">درآمدزایی برای طراح</span></div>
       </div>
       <div class="anim" style="height:min(56vh,560px);display:flex;flex-direction:column">
         <div class="browser" style="flex:1">
-          <div class="browser-hd"><i></i><i></i><i></i><span class="url">pikdooni.ir</span></div>
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">http://pikdooni.ir</span></div>
           <div class="shot" data-scroll><iframe src="https://pikdooni.ir" title="مارکت‌پلیس پیکدونی" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>
           <span class="float-badge pk" style="top:58px;inset-inline-start:12px;pointer-events:none">+ فروش آیکون</span><span class="float-badge" style="bottom:54px;inset-inline-end:12px;animation-delay:1s;pointer-events:none">درآمد طراحان</span>
         </div>
@@ -878,28 +925,19 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 
 <!-- 22 YALDA GAME -->
 <section class="slide yalda-slide" data-title="بازی کمپین یلدای هورنو">
-  <div class="wrap">
-    <div class="kicker anim">YALDA_GAME <span class="fa">— بازی کمپین یلدای هورنو</span></div>
-    <div class="grid2" style="flex:1;min-height:0">
-      <div>
-        <h2 class="anim">۱ بگیر، ۰ نگیر.</h2>
-        <p class="lead anim">بازی کمپین یلدا همین‌جا زنده اجرا می‌شود. سبد را با موس یا کلیدهای جهت‌دار حرکت دهید؛ <b>۱</b> امتیاز دارد، <b>۰</b> امتیاز کم می‌کند. ۳۰ ثانیه وقت دارید.</p>
-        <div class="game-hud anim" style="margin-top:18px">
-          <button class="gbtn" id="gameStart">شروع بازی</button>
-          <span class="gstat">score <b id="gScore">0</b></span>
-          <span class="gstat">time <b id="gTime">30</b>s</span>
-        </div>
-        <div class="chiprow anim"><span class="chip">حرکت: موس ← →</span><span class="chip cy">۱ = ‎+10</span><span class="chip" style="border-color:rgba(255,84,112,.45);color:#ff8fa3">۰ = ‎-15</span></div>
+  <div class="wrap" style="align-items:center;text-align:center">
+    <div class="kicker anim" style="text-align:center">YALDA_GAME <span class="fa">— بازی کمپین یلدای هورنو</span></div>
+    <h2 class="anim">کارت‌های مشابه را پیدا کن!</h2>
+    <p class="lead anim" style="margin:0 auto">بازی حافظهٔ کمپین یلدا؛ شش جفت کارت را پیدا کنید.</p>
+    <div class="mem-panel anim" style="width:min(640px,94vw);margin-top:20px">
+      <div class="mem-top">
+        <div class="mem-logo">هورنو<i>.</i></div>
+        <button class="mem-restart" id="memRestart" type="button">شروع دوباره</button>
       </div>
-      <div class="anim">
-        <div class="game-arena" id="gameArena">
-          <div class="basket" id="basket" style="left:50%"></div>
-          <div class="game-over" id="gameOver">
-            <div><h3>وقت تمام شد</h3><p id="gameFinal">score: 0</p><p style="font-family:'Vazirmatn';direction:rtl;color:var(--muted);margin-top:8px;font-size:.9rem">دوباره بازی کنید؛ رکوردتان را بزنید.</p></div>
-          </div>
-        </div>
-        <p class="hint">دموی زندهٔ قابل بازیِ تجربهٔ بازی کمپین؛ فایل اصلی بازی را می‌توان جای این قاب گذاشت.</p>
-      </div>
+      <div class="mem-stats"><span id="memMoves">تعداد حرکت: ۰ از ۲۰</span><span id="memPairs">۰ از ۶ جفت</span></div>
+      <div class="mem-prog" id="memProg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mem-grid" id="memGrid"></div>
+      <div class="mem-done" id="memDone">روی کارت‌ها بزن تا باز بشن.</div>
     </div>
   </div>
 </section>
@@ -919,8 +957,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
       </div>
     </div>
     <div class="chiprow anim" style="justify-content:center"><span class="chip hot">سؤال‌ها؟</span><span class="chip cy">HORNO_&gt;_</span></div>
-    <div class="marquee anim"><div class="marquee-track"><span>HORNO</span><span>0/1</span><span>MICROSERVICE</span><span>RABBITMQ</span><span>AGENTS</span><span>SOLOCODE</span><span>DEPLOY</span><span>BUILD</span><span>HORNO</span><span>0/1</span><span>MICROSERVICE</span><span>RABBITMQ</span><span>AGENTS</span><span>SOLOCODE</span><span>DEPLOY</span><span>BUILD</span></div></div>
-  </div>
+      </div>
 </section>
 
 </main>
@@ -968,12 +1005,8 @@ function animateIn(){
   var active=slides[cur];
   if(window.gsap){
     gsap.fromTo(active.querySelectorAll('.anim'),
-      {y:48,opacity:0,scale:.96,rotateX:6,filter:'blur(6px)'},
-      {y:0,opacity:1,scale:1,rotateX:0,filter:'blur(0px)',duration:.75,stagger:.09,ease:'back.out(1.4)',clearProps:'transform,filter'});
-    var popEls=active.querySelectorAll('.card,.ktask,.fnode,.bubble');
-    if(popEls.length){
-      gsap.fromTo(popEls,{scale:.88,opacity:0,y:14},{scale:1,opacity:1,y:0,duration:.55,stagger:.06,delay:.15,ease:'back.out(2.2)',clearProps:'transform,opacity'});
-    }
+      {y:22,opacity:0},
+      {y:0,opacity:1,duration:.55,stagger:.07,ease:'power2.out',clearProps:'transform'});
     active.querySelectorAll('.fill[data-w]').forEach(function(f){
       gsap.fromTo(f,{height:'4%'},{height:f.getAttribute('data-w'),duration:1.1,ease:'power3.out',delay:.25});
     });
@@ -1040,21 +1073,6 @@ document.querySelectorAll('.ktask').forEach(function(task){
 });
 
 
-/* ---------- 3D tilt on hover (fine pointers) ---------- */
-if(window.matchMedia && window.matchMedia('(pointer:fine)').matches){
-  document.querySelectorAll('.card,.browser,.term,.kpi .k').forEach(function(el){
-    el.addEventListener('mousemove',function(e){
-      if(!window.gsap||!el.closest('.slide.active'))return;
-      var r=el.getBoundingClientRect();
-      var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
-      gsap.to(el,{rotateY:px*7,rotateX:-py*7,transformPerspective:900,duration:.4,ease:'power2.out',overwrite:'auto'});
-    });
-    el.addEventListener('mouseleave',function(){
-      if(window.gsap)gsap.to(el,{rotateX:0,rotateY:0,duration:.55,ease:'power3.out',clearProps:'transform'});
-    });
-  });
-}
-
 /* ---------- cursor glow follower ---------- */
 var glowEl=document.getElementById('cursorGlow');
 if(glowEl && window.gsap){
@@ -1105,7 +1123,6 @@ document.addEventListener('keydown',function(e){
   if(overviewOpen){return}
   var tag=(e.target.tagName||'').toLowerCase();
   if(tag==='input'||tag==='textarea')return;
-  if(gameRunning && (e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();moveBasket(e.key==='ArrowLeft'?-1:1);return}
   switch(e.key){
     case 'ArrowLeft': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); next(); break;
     case 'ArrowRight': case 'PageUp': e.preventDefault(); prev(); break;
@@ -1172,89 +1189,74 @@ function startSolo(){
   },38);
 }
 
-/* ---------- Yalda mini-game ---------- */
-var arena=document.getElementById('gameArena'),
-    basket=document.getElementById('basket'),
-    gScore=document.getElementById('gScore'),
-    gTime=document.getElementById('gTime'),
-    gOver=document.getElementById('gameOver'),
-    gFinal=document.getElementById('gameFinal');
-var gameRunning=false, gTimer=null, spawnTimer=null, rafId=null;
-var score=0, left=30, basketX=.5;
-function moveBasket(dir){ basketX=Math.max(.06,Math.min(.94,basketX+dir*.07)); basket.style.left=(basketX*100)+'%'; }
-arena.addEventListener('mousemove',function(e){
-  var r=arena.getBoundingClientRect();
-  basketX=Math.max(.06,Math.min(.94,(e.clientX-r.left)/r.width));
-  basket.style.left=(basketX*100)+'%';
-});
-arena.addEventListener('touchmove',function(e){
-  var r=arena.getBoundingClientRect();
-  basketX=Math.max(.06,Math.min(.94,(e.touches[0].clientX-r.left)/r.width));
-  basket.style.left=(basketX*100)+'%';
-},{passive:true});
-function endGame(){
-  gameRunning=false;
-  clearInterval(gTimer); clearInterval(spawnTimer); cancelAnimationFrame(rafId);
-  arena.querySelectorAll('.drop').forEach(function(d){d.remove()});
-  gFinal.textContent='score: '+score;
-  gOver.classList.add('show');
-  if(window.gsap) gsap.from(gOver.children,{scale:.85,opacity:0,duration:.45,ease:'back.out(1.8)'});
-}
-function burst(x,y,color){
-  for(var i=0;i<12;i++){
-    var s=document.createElement('span');
-    s.className='burst'; s.style.background=color; s.style.color=color;
-    s.style.left=x+'px'; s.style.top=y+'px';
-    arena.appendChild(s);
-    if(window.gsap){
-      gsap.to(s,{x:(Math.random()-.5)*130,y:(Math.random()-.5)*130-20,opacity:0,scale:.3,duration:.55+Math.random()*.3,ease:'power2.out',onComplete:(function(el){return function(){el.remove()}})(s)});
-    }else{s.remove()}
+/* ---------- Yalda memory game (کارت‌های مشابه را پیدا کن) ---------- */
+var memGrid=document.getElementById('memGrid');
+if(memGrid){
+  var ICONS={
+    percent:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="#1d9e57" stroke-width="4" stroke-dasharray="7 6"/><text x="32" y="45" text-anchor="middle" font-size="33" font-weight="900" fill="#1d9e57" font-family="JetBrains Mono,monospace">%</text></svg>',
+    coffee:'<svg viewBox="0 0 64 64"><path d="M22 8 q3 6 0 10 M32 6 q3 6 0 10 M42 8 q3 6 0 10" stroke="#9b7b5a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 27 h32 v10 a10 10 0 0 1 -10 10 h-12 a10 10 0 0 1 -10 -10 z" fill="#8a5a33"/><path d="M46 30 q9 1 8 7 q-1 6 -9 6" fill="none" stroke="#8a5a33" stroke-width="4"/><ellipse cx="30" cy="52" rx="17" ry="3.5" fill="#7c8aa0"/></svg>',
+    cloche:'<svg viewBox="0 0 64 64"><path d="M12 42 a20 15 0 0 1 40 0 z" fill="#c3ccd8" stroke="#5c6b7d" stroke-width="2.5"/><circle cx="32" cy="23" r="3.5" fill="#e8a33d"/><rect x="8" y="43" width="48" height="5" rx="2.5" fill="#e8a33d"/><path d="M51 12 l1.7 3.5 3.8.5 -2.7 2.7.6 3.8 -3.4-1.8 -3.4 1.8.6-3.8 -2.7-2.7 3.8-.5z" fill="#f2b544"/></svg>',
+    plate:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#e2725b"/><circle cx="32" cy="32" r="16" fill="#fff7ec"/><circle cx="32" cy="32" r="7.5" fill="#f59e0b"/><circle cx="23" cy="40" r="2.6" fill="#3da324"/><circle cx="41" cy="25" r="2.6" fill="#3da324"/></svg>',
+    ticket:'<svg viewBox="0 0 64 64"><path d="M10 22 a6 6 0 0 1 6-6 h32 a6 6 0 0 1 6 6 v3 a5 5 0 0 0 0 10 v3 a6 6 0 0 1 -6 6 H16 a6 6 0 0 1 -6-6 v-3 a5 5 0 0 0 0-10 z" fill="#d9043d"/><path d="M47 16 v32" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M28 24 l2.2 4.4 4.8.7 -3.5 3.4.8 4.8 -4.3-2.3 -4.3 2.3.8-4.8 -3.5-3.4 4.8-.7z" fill="#ffd166"/></svg>',
+    horno:'<svg viewBox="0 0 64 64"><path d="M22 14 q-7 6-1 12 q5 5 11 1 M42 30 q7-6 1-12 q-5-5-11-1" fill="none" stroke="#2f6fed" stroke-width="4" stroke-linecap="round"/><text x="32" y="53" text-anchor="middle" font-size="17" font-weight="900" fill="#14201a" font-family="Vazirmatn,sans-serif">هورنو</text></svg>'
+  };
+  var TYPES=Object.keys(ICONS);
+  var first=null,second=null,lock=false,moves=0,pairs=0;
+  var movesEl=document.getElementById('memMoves'),
+      pairsEl=document.getElementById('memPairs'),
+      doneEl=document.getElementById('memDone'),
+      progEl=document.getElementById('memProg');
+  function faNum(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+  function updateStats(){
+    movesEl.textContent='تعداد حرکت: '+faNum(moves)+' از ۲۰';
+    pairsEl.textContent=faNum(pairs)+' از ۶ جفت';
   }
+  function build(){
+    first=second=null; lock=false; moves=0; pairs=0;
+    memGrid.innerHTML='';
+    progEl.querySelectorAll('i').forEach(function(b){b.classList.remove('on')});
+    doneEl.textContent='روی کارت‌ها بزن تا باز بشن.';
+    doneEl.style.color='';
+    updateStats();
+    var deck=TYPES.concat(TYPES);
+    for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t;}
+    deck.forEach(function(type){
+      var btn=document.createElement('button');
+      btn.type='button'; btn.className='mem-card'; btn.dataset.type=type;
+      btn.setAttribute('aria-label','کارت بازی');
+      btn.innerHTML='<span class="mem-inner"><span class="mem-face mem-back">?</span><span class="mem-face mem-front">'+ICONS[type]+'</span></span>';
+      btn.addEventListener('click',function(){flip(btn)});
+      memGrid.appendChild(btn);
+    });
+  }
+  function flip(btn){
+    if(lock||btn.classList.contains('flipped'))return;
+    btn.classList.add('flipped');
+    if(!first){first=btn;return;}
+    second=btn; moves++; updateStats();
+    if(first.dataset.type===second.dataset.type){
+      pairs++; updateStats();
+      [first,second].forEach(function(c){
+        c.classList.add('matched');
+        if(window.gsap)gsap.fromTo(c,{scale:1.1},{scale:1,duration:.35,ease:'power2.out',clearProps:'transform'});
+      });
+      var bars=progEl.querySelectorAll('i');
+      if(bars[pairs-1])bars[pairs-1].classList.add('on');
+      first=second=null;
+      if(pairs===6){
+        doneEl.textContent='آفرین! هر شش جفت پیدا شد — در '+faNum(moves)+' حرکت.';
+        doneEl.style.color='#157347';
+        if(window.gsap)gsap.from(doneEl,{y:8,opacity:0,duration:.4,ease:'power2.out'});
+      }
+    }else{
+      lock=true;
+      var a=first,b=second; first=second=null;
+      setTimeout(function(){a.classList.remove('flipped');b.classList.remove('flipped');lock=false;},780);
+    }
+  }
+  document.getElementById('memRestart').addEventListener('click',build);
+  build();
 }
-function spawnDrop(){
-  if(!gameRunning)return;
-  var good=Math.random()<.68;
-  var d=document.createElement('div');
-  d.className='drop '+(good?'good':'bad');
-  d.textContent=good?'1':'0';
-  d.style.left=(6+Math.random()*88)+'%';
-  d._vy=2+Math.random()*1.8+(30-left)*.05;
-  d._good=good;
-  arena.appendChild(d);
-}
-function gameLoop(){
-  if(!gameRunning)return;
-  var ah=arena.clientHeight, bh=basket.offsetTop;
-  arena.querySelectorAll('.drop').forEach(function(d){
-    var y=d.offsetTop+d._vy; d.style.top=y+'px';
-    var dx=Math.abs(d.offsetLeft-basket.offsetLeft);
-    if(y>=bh-14 && dx<62){
-      score+= d._good?10:-15;
-      gScore.textContent=score;
-      burst(d.offsetLeft,d.offsetTop,d._good?'#b8ff3c':'#ff5470');
-      if(!d._good && window.gsap) gsap.fromTo(arena,{x:-5},{x:0,duration:.4,ease:'elastic.out(1,0.35)'});
-      d.remove();
-      gScore.textContent=score;
-    }else if(y>ah+30){d.remove()}
-  });
-  rafId=requestAnimationFrame(gameLoop);
-}
-document.getElementById('gameStart').addEventListener('click',function(){
-  if(gameRunning)return;
-  score=0; left=30; basketX=.5;
-  gScore.textContent='0'; gTime.textContent='30';
-  basket.style.left='50%';
-  gOver.classList.remove('show');
-  arena.querySelectorAll('.drop').forEach(function(d){d.remove()});
-  gameRunning=true;
-  spawnDrop();
-  spawnTimer=setInterval(spawnDrop,620);
-  gTimer=setInterval(function(){
-    left--; gTime.textContent=Math.max(0,left);
-    if(left<=0)endGame();
-  },1000);
-  cancelAnimationFrame(rafId); rafId=requestAnimationFrame(gameLoop);
-});
 
 /* ---------- Three.js background: binary particle wave ---------- */
 try{
