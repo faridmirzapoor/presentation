@@ -25,9 +25,9 @@ body{
   color:var(--text); font-family:'Vazirmatn',system-ui,sans-serif; overflow:hidden;
 }
 ::selection{background:var(--cyan);color:#001018}
-#bg3d{position:fixed;inset:0;z-index:0;opacity:.55}
-#veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,4,9,.62),rgba(2,4,9,.72) 55%,rgba(2,4,9,.82))}
-#matrix{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.34}
+#bg3d{position:fixed;inset:0;z-index:0;opacity:.8}
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,4,9,.5),rgba(2,4,9,.62) 55%,rgba(2,4,9,.74))}
+#matrix{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5}
 .scanline{position:fixed;left:0;right:0;top:-15%;height:130px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,229,255,.07),transparent);animation:scan 9s linear infinite}
 @keyframes scan{from{top:-15%}to{top:108%}}
 #cursorGlow{position:fixed;left:0;top:0;width:440px;height:440px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(0,229,255,.16),transparent 65%);transform:translate(-50%,-50%);mix-blend-mode:screen}
@@ -64,7 +64,7 @@ h1,h2{text-shadow:0 4px 26px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.9)}
 h1{font-size:clamp(2.4rem,5.2vw,4.2rem);font-weight:900;line-height:1.25}
 h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:900;line-height:1.35;margin-bottom:14px}
 h2 .en,.en{font-family:'JetBrains Mono',monospace;font-size:.55em;color:var(--cyan);direction:ltr;display:inline-block;vertical-align:middle;margin-inline-start:.5em;letter-spacing:.06em}
-.grad{background:linear-gradient(90deg,var(--cyan),var(--violet) 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(90deg,var(--cyan) 5%,#38f2a8 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--muted);font-size:clamp(1rem,1.5vw,1.22rem);line-height:2;max-width:62ch}
 .lead b{color:var(--text)}
 .term-key{font-family:'JetBrains Mono',monospace;direction:ltr;display:inline-block;background:rgba(0,229,255,.1);border:1px solid var(--line);color:var(--cyan);border-radius:8px;padding:1px 9px;font-size:.82em}
@@ -160,7 +160,7 @@ h2 .en,.en{font-family:'JetBrains Mono',monospace;font-size:.55em;color:var(--cy
 /* chat */
 .chat{background:#070d18;border:1px solid var(--line2);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
 .chat-hd{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line2);padding-bottom:14px;margin-bottom:16px}
-.avatar{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:800;color:#03121c;font-size:1.1rem}
+.avatar{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--lime));display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:800;color:#03121c;font-size:1.1rem}
 .bubble{max-width:82%;padding:11px 15px;border-radius:17px;font-size:.9rem;line-height:1.85;margin-bottom:11px}
 .bubble.user{background:#1b2947;border:1px solid var(--line2);border-end-start-radius:4px;margin-inline-start:auto}
 .bubble.bot{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);border-end-end-radius:4px}
@@ -173,7 +173,7 @@ h2 .en,.en{font-family:'JetBrains Mono',monospace;font-size:.55em;color:var(--cy
 /* dashboard bars */
 .bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:10px}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;height:100%;justify-content:flex-end}
-.bar .fill{width:100%;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,var(--cyan),var(--violet));box-shadow:0 0 18px rgba(0,229,255,.35);height:4%}
+.bar .fill{width:100%;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,var(--lime),var(--cyan));box-shadow:0 0 18px rgba(0,229,255,.35);height:4%}
 .bar span{font-size:.68rem;color:var(--muted)}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:6px}
 .kpi .k{background:rgba(7,12,22,.97);border:1px solid var(--line2);border-radius:16px;padding:16px;text-align:center}
@@ -285,6 +285,51 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 .open-link:hover{background:var(--cyan);color:#00202b}
 .open-link .mono{font-family:'JetBrains Mono',monospace;direction:ltr;font-size:.78rem}
 
+
+/* ---------- round 3: months, yalda, iframe tools, queues ---------- */
+.month-badge{display:inline-block;background:var(--lime);color:#101c00;font-weight:900;padding:2px 20px;border-radius:999px;box-shadow:0 0 26px rgba(184,255,60,.6);vertical-align:middle}
+.month-badge.dey{background:var(--cyan);color:#00202b;box-shadow:0 0 26px rgba(0,229,255,.6)}
+.month-badge.sm{font-size:.82em;padding:1px 13px}
+.yalda-slide::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(720px 420px at 88% -6%,rgba(255,45,85,.3),transparent 60%),radial-gradient(560px 340px at 6% 110%,rgba(255,64,64,.2),transparent 60%)}
+.yalda-slide .kicker{color:#ff85a7}
+.yalda-slide .term-key{border-color:rgba(255,77,141,.45);color:#ff9dbd;background:rgba(255,77,141,.1)}
+.pome{position:absolute;z-index:0;width:clamp(110px,13vw,185px);pointer-events:none;filter:drop-shadow(0 24px 32px rgba(255,45,85,.4));animation:pomeFloat 5.5s ease-in-out infinite}
+.pome svg{width:100%;height:auto;display:block}
+.pome-0{top:66px;inset-inline-end:2.5vw}
+.pome-1{bottom:64px;inset-inline-start:1.5vw;width:clamp(88px,10vw,148px)}
+.pome-2{top:70px;inset-inline-start:2.5vw}
+@keyframes pomeFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+.seeds{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.seed{position:absolute;top:-26px;border-radius:60% 5px 60% 5px;background:radial-gradient(circle at 35% 30%,#ff8fb0,#d9043d 65%);box-shadow:0 0 9px rgba(255,45,85,.65);animation:seedFall linear infinite}
+.seed.leaf{background:radial-gradient(circle at 35% 30%,#9dff7a,#3da324 72%);border-radius:50% 5px 50% 5px}
+@keyframes seedFall{to{transform:translateY(112vh) rotate(320deg)}}
+.browser{position:relative}
+.fs-btn{cursor:pointer;flex:none;width:34px;height:28px;border-radius:8px;border:1px solid var(--line);background:rgba(0,229,255,.1);color:var(--cyan);font-size:.95rem;line-height:1;transition:.25s}
+.fs-btn:hover{background:var(--cyan);color:#00202b}
+.rz-handle{position:absolute;left:7px;bottom:7px;z-index:30;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(6,11,20,.94);border:1px solid var(--cyan);color:var(--cyan);cursor:nwse-resize;font-size:.9rem;touch-action:none;user-select:none;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.rz-handle:hover{background:var(--cyan);color:#00202b}
+.browser:fullscreen{width:100%!important;height:100%!important;border-radius:0;background:#0a0f1c}
+.browser:fullscreen .shot{flex:1}
+.float-badge{position:absolute;z-index:6;background:rgba(8,14,26,.96);border:1px solid var(--lime);color:var(--lime);padding:8px 15px;border-radius:999px;font-size:.76rem;font-weight:800;box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 18px rgba(184,255,60,.25);animation:floaty 3.8s ease-in-out infinite;white-space:nowrap}
+.float-badge.cy{border-color:var(--cyan);color:var(--cyan);box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 18px rgba(0,229,255,.25)}
+.float-badge.pk{border-color:#ff5c8a;color:#ffa3bd;box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 18px rgba(255,45,85,.3)}
+.dify-logo{height:36px;width:auto;background:#fff;border-radius:10px;padding:7px 14px;vertical-align:middle;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.mq{direction:ltr}
+.mq-top{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.mq-side{display:flex;flex-direction:column;gap:9px}
+.mq-side span{font-family:'JetBrains Mono',monospace;font-size:.72rem;text-align:center;background:#0a1220;border:1px solid var(--line2);border-radius:11px;padding:8px 10px;color:#cfeaff}
+.mq-top #rabbitSvg{width:148px}
+.mq-arrow{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.18em;color:var(--lime);margin:14px 0 4px}
+.qrow{display:grid;grid-template-columns:158px 1fr 96px;gap:11px;align-items:center;margin-top:12px}
+.qlabel{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--cyan);text-align:left;direction:ltr}
+.qconsumer{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--muted);text-align:right;direction:ltr}
+.qtrack{position:relative;height:24px;border:1px solid var(--line);border-radius:999px;background:rgba(0,229,255,.05);overflow:hidden}
+.qfill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--lime));box-shadow:0 0 14px rgba(0,229,255,.45);animation:qfillp 2.8s ease-in-out infinite alternate}
+@keyframes qfillp{from{width:16%}to{width:var(--w,72%)}}
+.qpkt{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--lime);animation:qpktmove 2.1s linear infinite}
+@keyframes qpktmove{from{left:2%}to{left:calc(98% - 10px)}}
+@media (max-width:980px){.qrow{grid-template-columns:1fr}.qlabel,.qconsumer{text-align:center}.pome{opacity:.85;width:104px}}
+
 @media (max-width:980px){
   .grid2,.grid2.rev{grid-template-columns:1fr;gap:26px}
   .slide{overflow-y:auto;padding-top:96px}
@@ -368,13 +413,13 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
     <div class="cards c2 anim">
       <div class="card">
         <div class="num">01</div>
-        <h3 style="margin-top:14px">آذر — ساخته شد و لانچ شد</h3>
+        <h3 style="margin-top:14px"><span class="month-badge sm">آذر</span> — ساخته شد و لانچ شد</h3>
         <p>دیجی‌مال با معماری Microservice، نسخهٔ اول های‌فلو با ایجنت‌های تیم محتوا، کمپین یلدای هورنو و میرا؛ گفت‌وگوی هوشمند روی سایت سولوشن.</p>
         <div class="chiprow"><span class="chip">دیجی‌مال</span><span class="chip">های‌فلو</span><span class="chip">کمپین یلدا</span><span class="chip">میرا</span></div>
       </div>
       <div class="card">
         <div class="num" style="-webkit-text-stroke-color:var(--lime)">02</div>
-        <h3 style="margin-top:14px">دی — آنچه خواهید دید</h3>
+        <h3 style="margin-top:14px"><span class="month-badge dey sm">دی</span> — آنچه خواهید دید</h3>
         <p>سایت جدید هورنو، پلتفرم پرفورمنس، مارکت‌پلیس پیکدونی، پلتفرم ایجنت‌ها، پلتفرم جامع هورنو با RabbitMQ و سولوکد؛ ترمینال کدنویسی هوشمندی که پروژه را می‌خواند.</p>
         <div class="chiprow"><span class="chip hot">سولوکد</span><span class="chip">پلتفرم جامع</span><span class="chip">پیکدونی</span><span class="chip">و سورپرایزها</span></div>
       </div>
@@ -388,7 +433,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
   <div class="wrap">
     <div class="divider-num anim">01</div>
     <p class="comment anim" style="margin-top:10px">chapter_01 = "azar"</p>
-    <h2 class="anim" style="margin-top:12px">فصل یک: <span class="grad">آذر</span></h2>
+    <h2 class="anim" style="margin-top:12px">فصل یک: <span class="month-badge">آذر</span></h2>
     <p class="lead anim">چهار خروجی، یک ماه. از یک MVP روی Microservice تا یک کمپین که همهٔ تیم‌های هورنو را دور یک هدف جمع کرد.</p>
     <div class="chiprow anim">
       <span class="chip cy">digimal</span><span class="chip">hiflow</span><span class="chip">yalda_campaign</span><span class="chip">mira</span>
@@ -420,6 +465,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
         <div class="browser" style="height:min(58vh,560px)">
           <div class="browser-hd"><i></i><i></i><i></i><span class="url">https://digimal-frontend-liart.vercel.app</span></div>
           <div class="shot" data-scroll><iframe src="https://digimal-frontend-liart.vercel.app" title="دیجی‌مال — نسخهٔ زنده" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
+          <span class="float-badge" style="top:58px;inset-inline-start:12px;pointer-events:none">نقشهٔ طبقات</span><span class="float-badge cy" style="bottom:54px;inset-inline-end:12px;animation-delay:.8s;pointer-events:none">رویدادها و کمپین‌ها</span>
         </div>
         <p class="hint">نسخهٔ زندهٔ دیجی‌مال — داخل قاب اسکرول کنید و بین کسب‌وکارها بگردید.</p>
       </div>
@@ -432,25 +478,13 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
   <div class="wrap">
     <div class="kicker anim">HIFLOW <span class="fa">— مدیریت پروژه برای تیم‌های مارکتینگ و محتوا</span></div>
     <div class="grid2 rev">
-      <div class="anim">
-        <div class="browser-hd" style="border:1px solid var(--line2);border-radius:14px 14px 0 0;background:rgba(6,11,20,.97)"><i></i><i></i><i></i><span class="url">http://192.168.140.210:3000 — HiFlow</span></div>
-        <div class="board" style="direction:rtl;border:1px solid var(--line2);border-top:0;border-radius:0 0 18px 18px;padding:16px;background:rgba(7,12,22,.97)">
-          <div class="kcol" data-col="0">
-            <h4><i style="background:var(--violet)"></i> ایده</h4>
-            <div class="ktask">کمپین تابستانه<small>بریف اولیه از مشتری</small><span class="tag">BRIEF</span></div>
-            <div class="ktask">ریلز معرفی محصول<small>اسکریپت و اسکچ صحنه</small><span class="tag">VIDEO</span></div>
-          </div>
-          <div class="kcol" data-col="1">
-            <h4><i style="background:var(--cyan)"></i> در حال تولید</h4>
-            <div class="ktask">کپشن و کپی تبلیغ<small>نسخهٔ اول کپی‌رایتر</small><span class="tag">COPY</span></div>
-            <div class="ktask">طرح کاور<small>طراح گرافیک</small><span class="tag">DESIGN</span></div>
-          </div>
-          <div class="kcol" data-col="2">
-            <h4><i style="background:var(--lime)"></i> انتشار</h4>
-            <div class="ktask done">پست اینستاگرام<small>منتشر شد • تأیید مدیر</small><span class="tag">DONE</span></div>
-          </div>
+      <div class="anim" style="display:flex;flex-direction:column;min-height:0">
+        <div class="browser" style="height:min(58vh,560px)">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">http://192.168.140.210:3000 — HiFlow Dashboard</span></div>
+          <div class="shot" data-scroll><iframe src="http://192.168.140.210:3000" title="های‌فلو — نسخهٔ زنده" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
+          <span class="float-badge cy" style="top:58px;inset-inline-start:12px;pointer-events:none">نسخهٔ زنده • شبکهٔ داخلی</span>
         </div>
-        <p class="hint">روی هر تسک کلیک کنید تا به ستون بعدی برود — آی‌پی داخلی های‌فلو روی شبکهٔ داخلی باز می‌شود.</p>
+        <p class="hint">خودِ های‌فلو از 192.168.140.210:3000 بالا می‌آید؛ روی شبکهٔ داخلی لود می‌شود، در غیر این صورت با دکمهٔ «ورود به های‌فلو» بازش کنید.</p>
       </div>
       <div>
         <h2 class="anim">همهٔ مشتری‌ها و پروژه‌ها،<br>در یک پنل.</h2>
@@ -470,26 +504,27 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
   <div class="wrap">
     <div class="kicker anim">HIFLOW // AGENTS <span class="fa">— ایجنت‌ها، دستیار تیم محتوا</span></div>
     <h2 class="anim">ایجنت‌ها کار را شروع می‌کنند.<br>تصمیم نهایی با تیم است.</h2>
-    <div class="cards c3 anim" style="margin-top:8px">
-      <div class="card"><div class="ic">01</div><h3>اسکچ صحنه</h3><p>ایجنت برای کارگردان هنری اسکچ صحنه می‌زند تا ایده پیش از تولید دیده شود و تصمیم درباره‌اش راحت‌تر شود.</p></div>
-      <div class="card"><div class="ic">02</div><h3>تحلیل پیج و عملکرد</h3><p>پیج و عملکرد محتوا بررسی می‌شود تا تیم بداند کدام محتوا بهتر جواب داده و کجا باید تغییر کند.</p></div>
-      <div class="card"><div class="ic">03</div><h3>کپی‌رایتینگ</h3><p>از ایدهٔ اولیه تا متن کپشن و تبلیغ، ایجنت‌ها در تولید کپی کمک می‌کنند و وقت تیم برای خلاقیت و کیفیت می‌ماند.</p></div>
+    <div class="cards c2 anim" style="margin-top:8px">
+      <div class="card"><div class="ic">CA</div><h3>ایجنت محتوا <span class="en">CONTENT</span></h3><p>با کلیک روی تسک تولید، متن و کپشن فارسی را از روی بریف و پروفایل برند می‌نویسد.</p></div>
+      <div class="card"><div class="ic">RA</div><h3>ایجنت تحقیق <span class="en">RESEARCH</span></h3><p>خلاصهٔ تحقیق و ایدهٔ محتوا می‌سازد و منبع هر ادعا را ثبت می‌کند؛ پایش مداوم ترندها در فاز بعد می‌آید.</p></div>
+      <div class="card"><div class="ic">CR</div><h3>ایجنت خلاقیت <span class="en">CREATIVE</span></h3><p>از بریف و هویت برند، توصیف بصری، چیدمان پیشنهادی و تصویر می‌سازد. در MVP ویدیو نیست؛ فقط اسکریپت و استوری‌بورد.</p></div>
+      <div class="card"><div class="ic">QA</div><h3>کنترل کیفیت <span class="en">QA</span></h3><p>خروجی را با لحن و قواعد برند — کلمات ممنوع، طول، ساختار — می‌سنجد و پیشنهاد اصلاح می‌دهد؛ تصمیم نهایی با انسان است.</p></div>
     </div>
     <div class="card anim" style="margin-top:18px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
       <div style="flex:1;min-width:260px">
         <h3>شخصی‌سازی، به اندازهٔ ساختار هر تیم</h3>
-        <p>نقش‌ها از تنظیمات پنل تعریف می‌شوند: کارگردان هنری، کپی‌رایتر، طراح، ادمین. هر کس می‌داند چه کاری با اوست و مدیر، تصویر روشنی از وضعیت پروژه‌ها دارد.</p>
+        <p>نقش‌ها در تنظیمات پنل تعریف می‌شوند؛ هر کس کار خودش را می‌داند و مدیر تصویر روشنی از همهٔ پروژه‌ها دارد.</p>
       </div>
       <div class="chiprow" style="margin-top:0">
         <span class="chip cy">کارگردان هنری</span><span class="chip">کپی‌رایتر</span><span class="chip">طراح</span><span class="chip">ادمین</span>
       </div>
     </div>
-    <p class="gallery-note anim">چشم‌انداز های‌فلو: ایجنت‌ها عمیق‌تر داخل گردش‌کار تیم محتوا می‌نشینند و از ساخت ایده تا انتشار، کنار تیم می‌مانند.</p>
+    <p class="gallery-note anim">از تحقیق و متن تا تصویر و کنترل کیفیت؛ تصمیم نهایی با انسان است.</p>
   </div>
 </section>
 
 <!-- 07 YALDA GOALS -->
-<section class="slide" data-title="کمپین یلدا — اهداف">
+<section class="slide yalda-slide" data-title="کمپین یلدا — اهداف">
   <div class="wrap">
     <div class="kicker anim">YALDA_CAMPAIGN <span class="fa">— برای اولین بار در امسال</span></div>
     <h2 class="anim">یلدا؛ وقتی همهٔ بخش‌های هورنو<br>یک هدف مشترک پیدا کردند.</h2>
@@ -503,7 +538,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 </section>
 
 <!-- 08 YALDA ACTIONS -->
-<section class="slide" data-title="کمپین یلدا — اقدامات انجام‌شده">
+<section class="slide yalda-slide" data-title="کمپین یلدا — اقدامات انجام‌شده">
   <div class="wrap">
     <div class="kicker anim">YALDA // EXECUTION <span class="fa">— اقدامات انجام‌شده</span></div>
     <h2 class="anim">چهار کاری که کمپین را<br>از ایده به اجرا رساند</h2>
@@ -523,23 +558,20 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
       <div>
         <div class="kicker anim">MIRA <span class="fa">— دستیار گفت‌وگوی هوشمند سولوشن</span></div>
         <h2 class="anim">مکالمه‌ای سریع که مشتری را<br>به خرید می‌رساند.</h2>
-        <p class="lead anim">میرا بر اساس اطلاعات واقعی کسب‌وکار سولوشن گفت‌وگو می‌کند؛ آنی و سریع جواب می‌دهد و مشتری را قدم‌به‌قدم به سمت خرید خدمات سولوشن هدایت می‌کند. سرعت پاسخ و پایداری آن به مکالمهٔ انسانی نزدیک است.</p>
+        <p class="lead anim">میرا روی سایت سولوشن است؛ سریع و بر اساس اطلاعات واقعی کسب‌وکار جواب می‌دهد و مشتری را تا خرید و ثبت لید هدایت می‌کند.</p>
         <div class="chiprow anim">
           <span class="chip cy">گفت‌وگوی آنی</span><span class="chip">هدایت داخل صفحات سایت</span><span class="chip">ثبت درخواست و لید در فرم مجزا</span>
           <span class="chip">اتصال به سایت سولوشن</span><span class="chip hot">Large Scale</span>
         </div>
+        <a class="open-link anim" href="https://solutionadsgroup.ir" target="_blank" rel="noopener">سایت سولوشن <span class="mono">solutionadsgroup.ir ↗</span></a>
       </div>
-      <div class="chat anim">
-        <div class="chat-hd">
-          <div class="avatar">M</div>
-          <div><b>میرا</b><div style="font-size:.72rem;color:var(--lime)">آنلاین • پاسخ در لحظه</div></div>
-          <span class="term-key" style="margin-inline-start:auto">chat://solution</span>
+      <div class="anim" style="display:flex;flex-direction:column;min-height:0;position:relative">
+        <div class="browser" style="height:min(58vh,560px)">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">https://solutionadsgroup.ir — Mira</span></div>
+          <div class="shot" data-scroll><iframe src="https://solutionadsgroup.ir" title="سایت سولوشن؛ میرا" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
+          <span class="float-badge" style="top:56px;inset-inline-start:12px;pointer-events:none">میرا آنلاین • پاسخ آنی</span>
         </div>
-        <div class="bubble user anim">سلام، برای تبلیغ کسب‌وکارم چه گزینه‌ای دارید؟<small>کاربر سایت سولوشن</small></div>
-        <div class="bubble bot anim">سلام. بر اساس شهر و نوع کسب‌وکارتان چند جایگاه مناسب پیدا می‌کنم. می‌خواهید تعرفه‌ها را در صفحهٔ مربوط نمایش دهم؟<small>میرا</small></div>
-        <div class="bubble user anim">بله، و یک درخواست هم ثبت کنید تا تماس بگیرند.</div>
-        <div class="bubble bot anim">انجام شد؛ درخواست در فرم مجزا ثبت شد و تیم فروش پیگیر می‌شود.<small>لید ثبت شد ✓</small></div>
-        <div class="typing anim" style="margin-top:4px"><i></i><i></i><i></i></div>
+        <p class="hint">سایت زندهٔ سولوشن؛ میرا همین‌جا جواب می‌دهد. با ⛶ تمام‌صفحه، با ⤡ اندازهٔ قاب را عوض کنید.</p>
       </div>
     </div>
   </div>
@@ -550,7 +582,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
   <div class="wrap">
     <div class="divider-num anim" style="-webkit-text-stroke-color:rgba(184,255,60,.6)">02</div>
     <p class="comment anim" style="margin-top:6px">chapter_02 = "dey" # what_you_will_see</p>
-    <h2 class="anim" style="margin-top:12px">فصل دو: <span class="grad">دی</span></h2>
+    <h2 class="anim" style="margin-top:12px">فصل دو: <span class="month-badge dey">دی</span></h2>
     <p class="lead anim">آنچه خواهید دید، روی همان تجربهٔ آذر بنا شده: Microservice جدی‌تر، ایجنت‌های بیشتر و یک پلتفرم جامع که همه را به هم وصل می‌کند.</p>
     <div class="chiprow anim">
       <span class="chip">سایت هورنو</span><span class="chip">پرفورمنس</span><span class="chip">پیکدونی</span><span class="chip">پلتفرم ایجنت‌ها</span><span class="chip cy">پلتفرم جامع + RabbitMQ</span><span class="chip hot">سولوکد</span>
@@ -628,6 +660,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
         <div class="browser" style="flex:1">
           <div class="browser-hd"><i></i><i></i><i></i><span class="url">https://pikdooni.ir</span></div>
           <div class="shot" data-scroll><iframe src="https://pikdooni.ir" title="مارکت‌پلیس پیکدونی" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>
+          <span class="float-badge pk" style="top:58px;inset-inline-start:12px;pointer-events:none">+ فروش آیکون</span><span class="float-badge" style="bottom:54px;inset-inline-end:12px;animation-delay:1s;pointer-events:none">درآمد طراحان</span>
         </div>
         <p class="hint">اگر سایت اجازهٔ نمایش داخل قاب را ندهد، با دکمهٔ «باز کردن سایت» مستقیم بازش کنید.</p>
       </div>
@@ -642,8 +675,9 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
       <div>
         <div class="kicker anim">AGENT_PLATFORM <span class="fa">— پلتفرم ایجنت‌ها</span></div>
         <h2 class="anim">ایجنت‌ها، کنار هم.<br>نه جزیره‌ای.</h2>
-        <p class="lead anim">در های‌فلو و پرفورمنس، ایجنت‌ها از قبل کنار تیم‌ها ایستاده‌اند. پلتفرم ایجنت‌ها خانهٔ مشترک آن‌هاست؛ جایی که ایجنت‌های مستقل و وابسته تعریف می‌شوند، به پروژه‌ها وصل می‌شوند و در کنار هم کار می‌کنند.</p>
+        <p class="lead anim">پلتفرم ایجنت‌های هورنو روی Dify ساخته شده؛ ایجنت‌ها اینجا تعریف و وصل می‌شوند و در های‌فلو و پرفورمنس کنار تیم کار می‌کنند.</p>
         <div class="chiprow anim"><span class="chip cy">ایجنت‌های مستقل</span><span class="chip">ایجنت‌های وابسته</span><span class="chip">SEO</span><span class="chip">محتوا و کپی</span></div>
+        <a class="open-link anim" href="https://github.com/langgenius/dify" target="_blank" rel="noopener"><img class="dify-logo" src="assets/dify-logo.svg" alt="Dify"><span class="mono">langgenius/dify ↗</span></a>
       </div>
       <div class="net anim" id="agentNet">
         <svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
@@ -654,13 +688,13 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
           <line x1="300" y1="200" x2="300" y2="52" stroke="rgba(0,229,255,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
           <line x1="300" y1="200" x2="300" y2="348" stroke="rgba(0,229,255,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
         </svg>
-        <div class="node core" style="left:50%;top:50%">پلتفرم ایجنت‌ها<i>AGENT_PLATFORM</i></div>
-        <div class="node" style="left:20%;top:20%">ایجنت SEO<i>seo_agent</i></div>
-        <div class="node" style="left:80%;top:20%">ایجنت محتوا<i>content_agent</i></div>
-        <div class="node" style="left:18%;top:80%">اسکچ صحنه<i>sketch_agent</i></div>
-        <div class="node" style="left:82%;top:80%">تحلیل عملکرد<i>analytics_agent</i></div>
-        <div class="node" style="left:50%;top:13%">کپی‌رایتینگ<i>copy_agent</i></div>
-        <div class="node" style="left:50%;top:87%">های‌فلو • پرفورمنس<i>workspace</i></div>
+        <div class="node core" style="left:50%;top:50%">ایجنت‌های Dify<i>DIFY • AGENT_PLATFORM</i></div>
+        <div class="node" style="left:20%;top:20%">ایجنت محتوا<i>content_agent</i></div>
+        <div class="node" style="left:80%;top:20%">ایجنت تحقیق<i>research_agent</i></div>
+        <div class="node" style="left:18%;top:80%">ایجنت خلاقیت<i>creative_agent</i></div>
+        <div class="node" style="left:82%;top:80%">کنترل کیفیت<i>qa_agent</i></div>
+        <div class="node" style="left:50%;top:13%">سئو و پرفورمنس<i>seo_agent</i></div>
+        <div class="node" style="left:50%;top:87%">های‌فلو<i>hiflow</i></div>
       </div>
     </div>
   </div>
@@ -673,14 +707,11 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
     <div class="grid2 rev">
       <div class="anim">
         <div class="diagram">
-          <div class="flow">
-            <div class="side">
-              <div class="fnode"><b>تولید</b><span>HiFlow</span></div>
-              <div class="fnode"><b>پرفورمنس</b><span>Performance</span></div>
-              <div class="fnode"><b>مارکتینگ و فروش</b><span>Marketing / Sales</span></div>
-            </div>
-            <div class="rabbit-card">
-              <svg id="rabbitSvg" viewBox="0 0 210 210" role="img" aria-label="خرگوش RabbitMQ">
+          <div class="mq">
+            <div class="mq-top">
+              <div class="mq-side"><span>app: production</span><span>app: performance</span><span>app: marketing</span></div>
+              <div class="rabbit-card">
+                <svg id="rabbitSvg" viewBox="0 0 210 210" role="img" aria-label="خرگوش RabbitMQ">
                 <g class="ear ear-l"><ellipse cx="72" cy="52" rx="17" ry="46" fill="#f4f8ff" stroke="#0b1220" stroke-width="3" transform="rotate(-14 72 90)"/><ellipse cx="72" cy="56" rx="8" ry="32" fill="#ffb3cd" transform="rotate(-14 72 90)"/></g>
                 <g class="ear ear-r"><ellipse cx="138" cy="52" rx="17" ry="46" fill="#f4f8ff" stroke="#0b1220" stroke-width="3" transform="rotate(14 138 90)"/><ellipse cx="138" cy="56" rx="8" ry="32" fill="#ffb3cd" transform="rotate(14 138 90)"/></g>
                 <ellipse cx="105" cy="128" rx="62" ry="54" fill="#ffffff" stroke="#0b1220" stroke-width="3"/>
@@ -695,29 +726,25 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
                 <ellipse cx="138" cy="186" rx="22" ry="10" fill="#eef3fb" stroke="#0b1220" stroke-width="3"/>
                 <path d="M88 104 l8 -7 M122 100 l6 -8" stroke="#0b1220" stroke-width="3" stroke-linecap="round"/>
               </svg>
-              <div class="rmq">RabbitMQ</div>
-              <small>EXCHANGE → QUEUE → DELIVER</small>
+                <div class="rmq">RabbitMQ</div>
+                <small>EXCHANGE → QUEUES</small>
+              </div>
+              <div class="mq-side"><span>consumer: HiFlow</span><span>consumer: Agents</span><span>consumer: Tech</span></div>
             </div>
-            <div class="side">
-              <div class="fnode"><b>فنی</b><span>Tech / DevOps</span></div>
-              <div class="fnode"><b>اپ‌های مستقل</b><span>Sub-apps</span></div>
-              <div class="fnode"><b>ایجنت‌ها</b><span>Agents</span></div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;direction:ltr">
-            <span class="wire" style="flex:1;min-width:90px"></span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--lime)">event-driven messaging</span>
-            <span class="wire" style="flex:1;min-width:90px"></span>
+            <div class="mq-arrow">▼ ▼ ▼ &nbsp; پیام‌ها وارد صف می‌شوند &nbsp; ▼ ▼ ▼</div>
+            <div class="qrow"><span class="qlabel">queue: content.jobs</span><div class="qtrack"><div class="qfill" style="--w:72%"></div><i class="qpkt"></i></div><span class="qconsumer">→ HiFlow</span></div>
+            <div class="qrow"><span class="qlabel">queue: performance.jobs</span><div class="qtrack"><div class="qfill" style="--w:54%;animation-duration:3.4s"></div><i class="qpkt" style="animation-duration:2.7s"></i></div><span class="qconsumer">→ Dashboard</span></div>
+            <div class="qrow"><span class="qlabel">queue: agent.tasks</span><div class="qtrack"><div class="qfill" style="--w:86%;animation-duration:2.2s"></div><i class="qpkt" style="animation-duration:1.7s"></i></div><span class="qconsumer">→ Agents</span></div>
           </div>
         </div>
-        <p class="hint">خرگوش RabbitMQ رسید؛ پیام‌ها را بین اپ‌ها جابه‌جا می‌کند. منتظر نوبت نمی‌ماند.</p>
+        <p class="hint">صف‌ها زنده‌اند؛ پرشدن صف و حرکت پیام را ببینید. خرگوش هم حواسش به همه‌چیز است.</p>
       </div>
       <div>
         <h2 class="anim">همهٔ پلتفرم‌ها،<br>زیر یک سقف هوشمند.</h2>
-        <p class="lead anim">پلتفرم جامع هورنو بخش‌های زیرمجموعه، از تولید و پرفورمنس تا مارکتینگ، فروش و فنی را به هم وصل می‌کند تا مدیریت کسب‌وکار ساده و <b>ایجنت‌محور</b> شود. اتصال بین اپ‌ها با <b>RabbitMQ</b> انجام می‌شود؛ تکنولوژی‌ای تازه در مهندسی نرم‌افزار که اینجا برای اولین بار به کار رفته است.</p>
+        <p class="lead anim">همهٔ اپ‌های هورنو با پیام به هم وصل‌اند. <b>RabbitMQ</b> پیام را می‌گیرد، در صف می‌گذارد و به مصرف‌کنندهٔ درست می‌رساند؛ سریع و بدون قفل. اینجا اولین استفادهٔ ما از آن است.</p>
         <div class="cards anim" style="margin-top:16px;gap:12px">
           <div class="card" style="padding:15px 18px"><h3 style="font-size:.98rem;margin-bottom:4px">چندمستاجری <span class="en">MULTI-TENANCY</span></h3><p>برای خود پلتفرم جامع و برای اپ‌های مستقل زیرمجموعهٔ آن.</p></div>
-          <div class="card" style="padding:15px 18px"><h3 style="font-size:.98rem;margin-bottom:4px">مدیریت ایجنت‌ها</h3><p>مدیریت ساده، اما در بهترین حالت؛ ایجنت‌ها در ابعاد مختلف کسب‌وکار کنار مدیر می‌ایستند.</p></div>
+          <div class="card" style="padding:15px 18px"><h3 style="font-size:.98rem;margin-bottom:4px">مدیریت ایجنت‌ها</h3><p>مدیریت ساده و ایجنت‌محور؛ همهٔ بخش‌ها در یک نگاه.</p></div>
         </div>
       </div>
     </div>
@@ -771,7 +798,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 </section>
 
 <!-- 18 DIVIDER DESIGNS -->
-<section class="slide" data-title="بخش دیزاین‌ها">
+<section class="slide yalda-slide" data-title="بخش دیزاین‌ها">
   <div class="wrap">
     <div class="kicker anim">DESIGNS <span class="fa">— خروجی‌های بصری تیم</span></div>
     <h2 class="anim">دیزاین‌ها را خودتان ورق بزنید.</h2>
@@ -786,7 +813,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 </section>
 
 <!-- 19 SOLUTION DESIGN -->
-<section class="slide" data-title="دیزاین سولوشن — تم یلدا">
+<section class="slide yalda-slide" data-title="دیزاین سولوشن — تم یلدا">
   <div class="wrap">
     <div class="kicker anim">DESIGN // SOLUTION_YALDA <span class="fa">— ادیت سولوشن، تم یلدایی</span></div>
     <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;flex:1;min-height:0;align-items:stretch" class="design-grid">
@@ -807,7 +834,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 </section>
 
 <!-- 20 HAIKA DESIGN -->
-<section class="slide" data-title="دیزاین هایکا — تم یلدا">
+<section class="slide yalda-slide" data-title="دیزاین هایکا — تم یلدا">
   <div class="wrap">
     <div class="kicker anim">DESIGN // HAIKA_YALDA <span class="fa">— ادیت هایکا، تم یلدایی</span></div>
     <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;flex:1;min-height:0;align-items:stretch" class="design-grid">
@@ -850,7 +877,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 </section>
 
 <!-- 22 YALDA GAME -->
-<section class="slide" data-title="بازی کمپین یلدای هورنو">
+<section class="slide yalda-slide" data-title="بازی کمپین یلدای هورنو">
   <div class="wrap">
     <div class="kicker anim">YALDA_GAME <span class="fa">— بازی کمپین یلدای هورنو</span></div>
     <div class="grid2" style="flex:1;min-height:0">
@@ -1311,6 +1338,68 @@ try{
 var style=document.createElement('style');
 style.textContent='@media (max-width:980px){.design-grid{grid-template-columns:1fr!important}}';
 document.head.appendChild(style);
+
+
+/* ---------- Yalda: big pomegranate + falling seeds ---------- */
+var POME='<svg viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">'
++'<path d="M76 16 C90 2 106 4 112 7 C108 20 94 28 81 25 C73 23 71 20 76 16Z" fill="#3da324"/>'
++'<path d="M52 26 L56 9 L61 20 L67 7 L71 20 L78 11 L76 29 L50 29 L47 14 Z" fill="#7a1f2b" stroke="#5c1420" stroke-width="2" stroke-linejoin="round"/>'
++'<path d="M60 10 C66 20 76 24 85 29 C103 39 109 62 104 87 C99 113 82 127 60 127 C38 127 21 113 16 87 C11 62 17 39 35 29 C44 24 54 20 60 10Z" fill="#d9043d" stroke="#8f0224" stroke-width="3"/>'
++'<ellipse cx="38" cy="60" rx="9" ry="17" fill="#ffffff" opacity=".28" transform="rotate(-14 38 60)"/>'
++'<circle cx="74" cy="72" r="4" fill="#a6032e" opacity=".55"/><circle cx="88" cy="92" r="4" fill="#a6032e" opacity=".5"/><circle cx="52" cy="96" r="4" fill="#a6032e" opacity=".5"/><circle cx="66" cy="110" r="3.5" fill="#a6032e" opacity=".45"/>'
++'</svg>';
+document.querySelectorAll('.yalda-slide').forEach(function(sl,i){
+  var seeds=document.createElement('div'); seeds.className='seeds';
+  for(var k=0;k<16;k++){
+    var s=document.createElement('span');
+    s.className='seed'+(k%4===0?' leaf':'');
+    var sz=8+Math.random()*8;
+    s.style.width=sz+'px'; s.style.height=(sz*1.25)+'px';
+    s.style.left=(Math.random()*98)+'%';
+    s.style.animationDuration=(6+Math.random()*7)+'s';
+    s.style.animationDelay=(-Math.random()*10)+'s';
+    seeds.appendChild(s);
+  }
+  sl.insertBefore(seeds, sl.firstChild);
+  var pom=document.createElement('div');
+  pom.className='pome pome-'+(i%3); pom.innerHTML=POME;
+  sl.insertBefore(pom, seeds);
+});
+
+/* ---------- browser frames: fullscreen + drag-resize ---------- */
+function toggleFs(el){
+  if(document.fullscreenElement){document.exitFullscreen()}
+  else if(el.requestFullscreen){el.requestFullscreen()}
+}
+document.querySelectorAll('.browser').forEach(function(b){
+  var hd=b.querySelector('.browser-hd');
+  if(!hd||b.querySelector('.fs-btn'))return;
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='fs-btn'; btn.textContent='⛶';
+  btn.title='تمام‌صفحه (دابل‌کلیک روی نوار آدرس هم تمام‌صفحه می‌کند)';
+  btn.addEventListener('click',function(e){e.stopPropagation();toggleFs(b)});
+  hd.appendChild(btn);
+  var hnd=document.createElement('div');
+  hnd.className='rz-handle'; hnd.title='بکشید برای تغییر اندازهٔ قاب'; hnd.textContent='⤡';
+  b.appendChild(hnd);
+  hd.addEventListener('dblclick',function(){toggleFs(b)});
+  hnd.addEventListener('pointerdown',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var sx=e.clientX, sy=e.clientY, sw=b.offsetWidth, sh=b.offsetHeight;
+    var parentW=b.parentElement?b.parentElement.clientWidth:window.innerWidth;
+    b.style.flex='none';
+    function mv(ev){
+      var nw=sw-(ev.clientX-sx);           /* handle is on the left edge (RTL) */
+      var nh=sh+(ev.clientY-sy);
+      nw=Math.max(280,Math.min(parentW,nw));
+      nh=Math.max(240,Math.min(window.innerHeight*.92,nh));
+      b.style.width=nw+'px'; b.style.height=nh+'px';
+    }
+    function up(){window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up)}
+    window.addEventListener('pointermove',mv);
+    window.addEventListener('pointerup',up);
+  });
+});
 
 /* init */
 slides[0].classList.add('active');
