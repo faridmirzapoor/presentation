@@ -50,7 +50,7 @@ body{
 #counter b{color:var(--cyan)}
 .tbtn{cursor:pointer;color:var(--text);background:rgba(6,11,20,.96);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-family:inherit;font-size:.8rem;transition:.25s}
 .tbtn:hover{border-color:var(--cyan);color:var(--cyan)}
-#progress{position:fixed;top:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--lime));width:0%;transition:width .5s cubic-bezier(.6,0,.2,1);box-shadow:0 0 12px rgba(0,229,255,.7)}
+#progress{position:fixed;top:0;right:0;height:3px;z-index:70;background:var(--cyan);width:0%;transition:width .5s cubic-bezier(.6,0,.2,1);box-shadow:0 0 12px rgba(0,229,255,.7)}
 
 /* ---------- slides ---------- */
 #deck{position:relative;z-index:2;height:100vh}
@@ -231,7 +231,7 @@ h2 .en,.en{font-family:'JetBrains Mono',monospace;font-size:.55em;color:var(--cy
 
 
 /* ---------- extra motion ---------- */
-h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius:4px;margin-top:12px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--lime));box-shadow:0 0 14px rgba(0,229,255,.65)}
+h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius:4px;margin-top:12px;background:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.65)}
 .slide.active h1::after,.slide.active h2::after{animation:barGrow .8s .25s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .marquee{direction:ltr;overflow:hidden;margin-top:26px;border-block:1px solid var(--line2);padding:10px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -260,7 +260,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 @keyframes kickpulse{0%,100%{opacity:1}50%{opacity:.72}}
 
 /* bottom controls */
-#controls{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;direction:ltr;background:rgba(7,11,20,.82);border:1px solid var(--line2);border-radius:999px;padding:8px 10px;backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+#controls{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;direction:rtl;background:rgba(7,11,20,.82);border:1px solid var(--line2);border-radius:999px;padding:8px 10px;backdrop-filter:blur(12px);box-shadow:var(--shadow)}
 .navbtn{cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(0,229,255,.08);color:var(--cyan);display:grid;place-items:center;transition:.25s}
 .navbtn:hover{background:var(--cyan);color:#00202b;box-shadow:0 0 22px rgba(0,229,255,.6)}
 .navbtn:disabled{opacity:.3;cursor:default;box-shadow:none;background:transparent}
@@ -325,7 +325,7 @@ h1::after,h2::after{content:"";display:block;width:92px;height:5px;border-radius
 .qlabel{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--cyan);text-align:left;direction:ltr}
 .qconsumer{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--muted);text-align:right;direction:ltr}
 .qtrack{position:relative;height:24px;border:1px solid var(--line);border-radius:999px;background:rgba(0,229,255,.05);overflow:hidden}
-.qfill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--lime));box-shadow:0 0 14px rgba(0,229,255,.45);animation:qfillp 2.8s ease-in-out infinite alternate}
+.qfill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.45);animation:qfillp 2.8s ease-in-out infinite alternate}
 @keyframes qfillp{from{width:16%}to{width:var(--w,72%)}}
 .qpkt{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--lime);animation:qpktmove 2.1s linear infinite}
 @keyframes qpktmove{from{left:2%}to{left:calc(98% - 10px)}}
@@ -390,7 +390,7 @@ button,input{font-family:inherit}
 
 /* ---------- animated cards, agent rows, timeline, cover terminal ---------- */
 .solo-gif{width:100%;display:block;background:#000;aspect-ratio:1.94;object-fit:cover}
-.card::before,.agent-row::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--lime));transform:scaleX(0);transform-origin:right;border-radius:3px;z-index:2}
+.card::before,.agent-row::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--cyan);transform:scaleX(0);transform-origin:right;border-radius:3px;z-index:2}
 .slide.active .card::before,.slide.active .agent-row::before{animation:cardBar .9s cubic-bezier(.2,.9,.3,1) both}
 .cards>.card:nth-child(2)::before,.agent-rows>.agent-row:nth-child(2)::before,.timeline .tl-item:nth-child(2) .card::before{animation-delay:.15s}
 .cards>.card:nth-child(3)::before,.agent-rows>.agent-row:nth-child(3)::before,.timeline .tl-item:nth-child(3) .card::before{animation-delay:.3s}
@@ -417,7 +417,7 @@ button,input{font-family:inherit}
 @keyframes eqb{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .timeline{position:relative;display:flex;flex-direction:column;gap:16px;margin-top:10px}
 .timeline::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:22px;width:3px;border-radius:3px;background:rgba(103,232,249,.15)}
-.timeline::after{content:"";position:absolute;top:8px;inset-inline-start:22px;width:3px;height:calc(100% - 16px);border-radius:3px;background:linear-gradient(180deg,var(--cyan),var(--lime));transform-origin:top;transform:scaleY(0)}
+.timeline::after{content:"";position:absolute;top:8px;inset-inline-start:22px;width:3px;height:calc(100% - 16px);border-radius:3px;background:var(--cyan);transform-origin:top;transform:scaleY(0)}
 .slide.active .timeline::after{animation:tlDraw 1.7s .3s ease both}
 @keyframes tlDraw{to{transform:scaleY(1)}}
 .tl-item{position:relative;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
@@ -482,11 +482,36 @@ button,input{font-family:inherit}
 .mira-voice.speaking .mira-orb::after{animation:ringPulse 1.6s .55s ease-out infinite}
 @keyframes ringPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
 .mira-wave{display:flex;align-items:center;gap:4px;height:52px;flex:1;min-width:120px}
-.mira-wave i{flex:1;max-width:7px;height:100%;border-radius:99px;background:linear-gradient(180deg,#67e8f9,#a3e635);transform-origin:center;transform:scaleY(.18)}
+.mira-wave i{flex:1;max-width:7px;height:100%;border-radius:99px;background:var(--cyan);transform-origin:center;transform:scaleY(.18)}
 .mira-play{flex:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:.88rem;border:1px solid var(--line);background:rgba(0,229,255,.08);color:var(--cyan);border-radius:999px;padding:11px 20px;transition:.25s}
 .mira-play:hover{background:var(--cyan);color:#00202b}
 .mira-voice.speaking .mira-play{background:var(--lime);color:#142600;border-color:var(--lime)}
 @media (max-width:640px){.mira-voice{flex-wrap:wrap}.mira-wave{order:3;flex-basis:100%}}
+
+
+.yalda-word{position:absolute;z-index:0;top:9%;inset-inline-end:1vw;font-size:clamp(6.5rem,16vw,13rem);font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(225,29,72,.16);pointer-events:none;user-select:none}
+.yalda-decor{position:absolute;z-index:0;bottom:58px;inset-inline-end:1.6vw;width:clamp(120px,15vw,185px);pointer-events:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4))}
+.yalda-decor svg{width:100%;height:auto;display:block;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.5s ease-in-out infinite}
+.flame.f2{animation-delay:.45s}
+@keyframes flick{0%,100%{transform:scaleY(1) rotate(-2deg)}50%{transform:scaleY(1.14) rotate(2.5deg)}}
+.yalda-slide h1::after,.yalda-slide h2::after{background:#e11d48}
+.mq-strip{margin-top:20px;border-top:2px solid var(--line2);padding-top:16px;display:flex;align-items:center;gap:14px;direction:ltr}
+.mq-strip-side{display:flex;gap:8px;flex-wrap:wrap}
+.mq-strip-side span{font-family:'JetBrains Mono',monospace;font-size:.7rem;background:#0a1220;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:#cfe9ff;white-space:nowrap}
+.mq-line{position:relative;flex:1;height:2px;min-width:56px;background:rgba(103,232,249,.35)}
+.mq-line i{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--cyan);animation:mqPacket 2.2s linear infinite}
+.mq-line.rev i{animation-direction:reverse}
+@keyframes mqPacket{from{left:0}to{left:calc(100% - 9px)}}
+.mq-strip-logo{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+.mq-strip-logo svg{width:76px;height:auto}
+.mq-strip-logo b{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#ff9a3c}
+.mq-strip-logo small{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted)}
+#hornoSplash{position:fixed;inset:0;z-index:95;display:grid;place-items:center;pointer-events:none}
+#hornoSplash img{width:min(430px,72vw);height:auto;opacity:0;filter:drop-shadow(0 24px 60px rgba(103,232,249,.35))}
+.horno-hue{animation:hornoHue 1.5s linear}
+@keyframes hornoHue{0%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(180deg)}100%{filter:hue-rotate(360deg)}}
+@media (max-width:980px){.mq-strip{flex-wrap:wrap;justify-content:center}.yalda-decor{width:118px;bottom:76px}}
 
 @media (max-width:980px){.egrid.c2,.egrid.c3{grid-template-columns:1fr}.erow{grid-template-columns:56px 1fr}.erow-arrow{display:none}}
 
@@ -859,14 +884,27 @@ button,input{font-family:inherit}
 <section class="slide" data-title="پلتفرم جامع هورنو و RabbitMQ">
   <div class="wrap">
     <div class="kicker anim">HORNO_PLATFORM <span class="fa">— پلتفرم جامع هورنو</span></div>
-    <div class="grid2 rev">
-      <div class="anim">
-        <div class="diagram">
-          <div class="mq">
-            <div class="mq-top">
-              <div class="mq-side"><span>app: production</span><span>app: performance</span><span>app: marketing</span></div>
-              <div class="rabbit-card">
-                <svg id="rabbitSvg" viewBox="0 0 210 210" role="img" aria-label="خرگوش RabbitMQ">
+    <div class="grid2 rev" style="flex:1;min-height:0">
+      <div class="anim" style="display:flex;flex-direction:column;min-height:0">
+        <div class="browser" style="flex:1">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">horno — سامانهٔ مدیریت جامع</span></div>
+          <div class="shot" data-scroll><img src="assets/horno-platform.jpg" alt="داشبورد سامانهٔ مدیریت جامع هورنو"></div>
+        </div>
+        <p class="hint">داشبورد واقعی سامانهٔ مدیریت جامع هورنو؛ داخل قاب اسکرول کنید.</p>
+      </div>
+      <div>
+        <h2 class="anim">همهٔ پلتفرم‌ها،<br>زیر یک سقف هوشمند.</h2>
+        <p class="lead anim">همهٔ اپ‌های هورنو با پیام به هم وصل‌اند. <b>RabbitMQ</b> پیام را می‌گیرد، در صف می‌گذارد و به مصرف‌کنندهٔ درست می‌رساند؛ سریع و بدون قفل. اینجا اولین استفادهٔ ما از آن است.</p>
+        <div class="info-lines anim">
+          <div class="info-line"><h3>چندمستاجری <span class="en">MULTI-TENANCY</span></h3><p>برای خود پلتفرم جامع و برای اپ‌های مستقل زیرمجموعهٔ آن.</p></div>
+          <div class="info-line"><h3>مدیریت ایجنت‌ها</h3><p>مدیریت ساده و ایجنت‌محور؛ همهٔ بخش‌ها در یک نگاه.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="mq-strip anim">
+      <div class="mq-strip-side"><span>HiFlow</span><span>Performance</span><span>Marketing</span></div>
+      <span class="mq-line"><i></i></span>
+      <div class="mq-strip-logo"><svg id="rabbitSvg" class="mq-rabbit" viewBox="0 0 210 210" role="img" aria-label="خرگوش RabbitMQ">
                 <g class="ear ear-l"><ellipse cx="72" cy="52" rx="17" ry="46" fill="#f4f8ff" stroke="#0b1220" stroke-width="3" transform="rotate(-14 72 90)"/><ellipse cx="72" cy="56" rx="8" ry="32" fill="#ffb3cd" transform="rotate(-14 72 90)"/></g>
                 <g class="ear ear-r"><ellipse cx="138" cy="52" rx="17" ry="46" fill="#f4f8ff" stroke="#0b1220" stroke-width="3" transform="rotate(14 138 90)"/><ellipse cx="138" cy="56" rx="8" ry="32" fill="#ffb3cd" transform="rotate(14 138 90)"/></g>
                 <ellipse cx="105" cy="128" rx="62" ry="54" fill="#ffffff" stroke="#0b1220" stroke-width="3"/>
@@ -880,33 +918,9 @@ button,input{font-family:inherit}
                 <ellipse cx="76" cy="186" rx="22" ry="10" fill="#eef3fb" stroke="#0b1220" stroke-width="3"/>
                 <ellipse cx="138" cy="186" rx="22" ry="10" fill="#eef3fb" stroke="#0b1220" stroke-width="3"/>
                 <path d="M88 104 l8 -7 M122 100 l6 -8" stroke="#0b1220" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-                <div class="rmq">RabbitMQ</div>
-                <small>EXCHANGE → QUEUES</small>
-              </div>
-              <div class="mq-side"><span>consumer: HiFlow</span><span>consumer: Agents</span><span>consumer: Tech</span></div>
-            </div>
-            <div class="mq-arrow">▼ ▼ ▼ &nbsp; پیام‌ها وارد صف می‌شوند &nbsp; ▼ ▼ ▼</div>
-            <div class="qrow"><span class="qlabel">queue: content.jobs</span><div class="qtrack"><div class="qfill" style="--w:72%"></div><i class="qpkt"></i></div><span class="qconsumer">→ HiFlow</span></div>
-            <div class="qrow"><span class="qlabel">queue: performance.jobs</span><div class="qtrack"><div class="qfill" style="--w:54%;animation-duration:3.4s"></div><i class="qpkt" style="animation-duration:2.7s"></i></div><span class="qconsumer">→ Dashboard</span></div>
-            <div class="qrow"><span class="qlabel">queue: agent.tasks</span><div class="qtrack"><div class="qfill" style="--w:86%;animation-duration:2.2s"></div><i class="qpkt" style="animation-duration:1.7s"></i></div><span class="qconsumer">→ Agents</span></div>
-          </div>
-        </div>
-        <p class="hint">صف‌ها زنده‌اند؛ پرشدن صف و حرکت پیام را ببینید. خرگوش هم حواسش به همه‌چیز است.</p>
-        <div class="browser" style="margin-top:12px;height:176px">
-          <div class="browser-hd"><i></i><i></i><i></i><span class="url">horno — سامانهٔ مدیریت جامع</span></div>
-          <div class="shot" data-scroll><img src="assets/horno-platform.jpg" alt="داشبورد سامانهٔ مدیریت جامع هورنو"></div>
-        </div>
-        <p class="hint">داشبورد واقعی سامانهٔ جامع؛ سازمان‌ها، اعضا و دعوت‌ها، سطوح دسترسی و مجوزهای تجاری در یک نگاه.</p>
-      </div>
-      <div>
-        <h2 class="anim">همهٔ پلتفرم‌ها،<br>زیر یک سقف هوشمند.</h2>
-        <p class="lead anim">همهٔ اپ‌های هورنو با پیام به هم وصل‌اند. <b>RabbitMQ</b> پیام را می‌گیرد، در صف می‌گذارد و به مصرف‌کنندهٔ درست می‌رساند؛ سریع و بدون قفل. اینجا اولین استفادهٔ ما از آن است.</p>
-        <div class="info-lines anim">
-          <div class="info-line"><h3>چندمستاجری <span class="en">MULTI-TENANCY</span></h3><p>برای خود پلتفرم جامع و برای اپ‌های مستقل زیرمجموعهٔ آن.</p></div>
-          <div class="info-line"><h3>مدیریت ایجنت‌ها</h3><p>مدیریت ساده و ایجنت‌محور؛ همهٔ بخش‌ها در یک نگاه.</p></div>
-        </div>
-      </div>
+              </svg><b>RabbitMQ</b><small>MESSAGE BROKER</small></div>
+      <span class="mq-line rev"><i></i></span>
+      <div class="mq-strip-side"><span>Agents</span><span>Tech</span><span>Apps</span></div>
     </div>
   </div>
 </section>
@@ -991,8 +1005,7 @@ button,input{font-family:inherit}
       <div class="eblock"><span class="eblock-idx">02</span><h3>هایکا — ادیت یلدایی</h3><p>اسکرین‌شات کامل صفحهٔ هایکا با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
       <div class="eblock"><span class="eblock-idx">03</span><h3>الماس‌جین — لندینگ تعاملی</h3><p>فایل HTML کامل و قابل بازی با آن؛ استایلت را خودت بساز.</p></div>
       <div class="eblock"><span class="eblock-idx">04</span><h3>کمپین یلدای هورنو + بازی آن</h3><p>بازی حافظهٔ کمپین یلدا؛ شش جفت کارت را پیدا کنید.</p></div>
-      <div class="eblock"><span class="eblock-idx">05</span><h3>سامانهٔ جامع هورنو</h3><p>داشبورد مدیریت سازمان، اعضا، نقش‌ها و مجوزهای تجاری.</p></div>
-      <div class="eblock"><span class="eblock-idx">06</span><h3>سولوکد — ویدیوی ترمینال</h3><p>اجرای واقعی سولوکد در ترمینال؛ در اسلاید خودش ببینید.</p></div>
+      <div class="eblock"><span class="eblock-idx">05</span><h3>سولوکد — ویدیوی ترمینال</h3><p>اجرای واقعی سولوکد در ترمینال؛ در اسلاید خودش ببینید.</p></div>
     </div>
   </div>
 </section>
@@ -1039,26 +1052,7 @@ button,input{font-family:inherit}
   </div>
 </section>
 
-<!-- 20B HORNO PLATFORM DESIGN -->
-<section class="slide" data-title="دیزاین سامانهٔ جامع هورنو">
-  <div class="wrap">
-    <div class="kicker anim">DESIGN // HORNO_PLATFORM <span class="fa">— سامانهٔ مدیریت جامع هورنو</span></div>
-    <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;flex:1;min-height:0;align-items:stretch" class="design-grid">
-      <div style="display:flex;flex-direction:column;justify-content:center">
-        <h2 class="anim">سامانهٔ جامع،<br>در یک نگاه.</h2>
-        <p class="lead anim">داشبورد واقعی سامانهٔ مدیریت جامع هورنو؛ سازمان‌ها، اعضا و دعوت‌ها، سطوح دسترسی و مجوزهای تجاری، همه در یک پنل.</p>
-        <div class="chiprow anim"><span class="chip cy">مدیریت سازمان</span><span class="chip">نقش‌ها و دسترسی</span><span class="chip hot">مجوزهای تجاری</span></div>
-      </div>
-      <div class="anim" style="display:flex;flex-direction:column;min-height:0">
-        <div class="browser" style="flex:1">
-          <div class="browser-hd"><i></i><i></i><i></i><span class="url">horno — سامانهٔ مدیریت جامع</span></div>
-          <div class="shot" data-scroll><img src="assets/horno-platform.jpg" alt="داشبورد سامانهٔ مدیریت جامع هورنو"></div>
-        </div>
-        <p class="hint">داخل قاب اسکرول کنید — با ⛶ تمام‌صفحه و ⤡ تغییر اندازه.</p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- 21 ALMASJEAN -->
 <section class="slide" data-title="لندینگ تعاملی الماس‌جین">
@@ -1121,6 +1115,8 @@ button,input{font-family:inherit}
 </section>
 
 </main>
+
+<div id="hornoSplash" aria-hidden="true"><img src="assets/horno-logo.png" alt=""></div>
 
 <nav id="controls" aria-label="کنترل ارائه">
   <button class="navbtn" id="btnPrev" title="اسلاید قبلی (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1461,6 +1457,15 @@ var POME='<svg viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">'
 +'<ellipse cx="38" cy="60" rx="9" ry="17" fill="#ffffff" opacity=".28" transform="rotate(-14 38 60)"/>'
 +'<circle cx="74" cy="72" r="4" fill="#a6032e" opacity=".55"/><circle cx="88" cy="92" r="4" fill="#a6032e" opacity=".5"/><circle cx="52" cy="96" r="4" fill="#a6032e" opacity=".5"/><circle cx="66" cy="110" r="3.5" fill="#a6032e" opacity=".45"/>'
 +'</svg>';
+var DECOR_SVG='<svg viewBox="0 0 160 112">'
++'<ellipse cx="30" cy="97" rx="17" ry="13" fill="#9a6a38"/><path d="M30 85 v24" stroke="#6e4a22" stroke-width="3"/>'
++'<ellipse cx="58" cy="100" rx="15" ry="11" fill="#b07f45"/><path d="M58 90 v20" stroke="#7a5527" stroke-width="3"/>'
++'<ellipse cx="84" cy="102" rx="34" ry="5" fill="#8a5a2b"/>'
++'<rect x="102" y="48" width="11" height="50" rx="3" fill="#f3e5c8"/>'
++'<rect x="124" y="34" width="11" height="64" rx="3" fill="#ecd3a4"/>'
++'<path class="flame" d="M107.5 46 C103 37 105 28 107.5 21 C110 28 112 37 107.5 46Z" fill="#ffb43c"/>'
++'<path class="flame f2" d="M129.5 32 C125 23 127 14 129.5 7 C132 14 134 23 129.5 32Z" fill="#ffb43c"/>'
++'</svg>';
 document.querySelectorAll('.yalda-slide').forEach(function(sl,i){
   var seeds=document.createElement('div'); seeds.className='seeds';
   for(var k=0;k<16;k++){
@@ -1477,6 +1482,8 @@ document.querySelectorAll('.yalda-slide').forEach(function(sl,i){
   var pom=document.createElement('div');
   pom.className='pome pome-'+(i%3); pom.innerHTML=POME;
   sl.insertBefore(pom, seeds);
+  var yword=document.createElement('div'); yword.className='yalda-word'; yword.textContent='یلدا'; sl.insertBefore(yword, seeds);
+  var ydecor=document.createElement('div'); ydecor.className='yalda-decor'; ydecor.innerHTML=DECOR_SVG; sl.insertBefore(ydecor, seeds);
 });
 
 /* ---------- browser frames: fullscreen + drag-resize ---------- */
@@ -1571,11 +1578,24 @@ if(coverInput){
     window.dispatchEvent(new Event('horno-burst'));
     coverTerm.classList.add('term-flash');
     setTimeout(function(){coverTerm.classList.remove('term-flash')},1100);
-    if(window.gsap)gsap.fromTo('#deck',{x:-5},{x:0,duration:.5,ease:'elastic.out(1,0.35)'});
+    var deck=document.getElementById('deck');
+    deck.classList.add('horno-hue');
+    setTimeout(function(){deck.classList.remove('horno-hue')},1550);
     glyphBurst();
     printAscii(120);
     printLine('✓ root access granted','g',420);
     printLine('✓ neural boost ×5 — welcome to horno_','g',640);
+    printLine('> launching next slide…','g',900);
+    var splash=document.getElementById('hornoSplash');
+    var simg=splash?splash.querySelector('img'):null;
+    if(splash&&simg&&window.gsap){
+      gsap.timeline({onComplete:function(){next();}})
+        .fromTo(simg,{opacity:0,scale:.5,rotate:-6},{opacity:1,scale:1,rotate:0,duration:.5,ease:'back.out(1.8)'})
+        .to(simg,{scale:1.06,duration:.65,ease:'power1.inOut'})
+        .to(simg,{scale:2.3,opacity:0,duration:.55,ease:'power2.in'});
+    }else{
+      setTimeout(function(){next();},1400);
+    }
   }
   function gotoTitle(part){
     for(var i=0;i<slides.length;i++){
