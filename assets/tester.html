@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>گزارش تست سولوشن</title>
+<style>body{font-family:Tahoma,sans-serif;padding:24px;background:#f6f8fa}table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:24px}
+th,td{border:1px solid #d0d7de;padding:8px;text-align:right;font-size:14px}th{background:#eaeef2}.box{background:#fff;padding:14px;margin-bottom:20px;border:1px solid #d0d7de}</style></head><body>
+<h1>گزارش تست سولوشن</h1><div class="box">تاریخ: ۱۴۰۵/۹/۱۰, ۱۱:۱۹:۱۸ | سرور: <span dir="ltr">http://192.168.140.210:5173</span><br>
+سالم: <b>87</b> | <span style="color:#cf222e">خراب (BUG): <b>5</b></span> | <span style="color:#bc4c00">مشکل تجربه کاربری (UX): <b>2</b></span> | <span style="color:#0969da">جرنی کامل نشد (INC): <b>8</b></span> | ردشده: <b>3</b><br><small>BUG = خود محصول خراب است. UX = کار می‌کند ولی تجربه کاربری مشکل دارد. INC = تست نتوانست جرنی را کامل کند؛ باگ حساب نکنید، باید به تستر راهنمایی بدهید.</small></div>
+<h2>نتیجه سناریوها</h2><table><tr><th>نقش</th><th>سناریو</th><th>وضعیت</th><th>شناسه</th><th>توضیح</th><th>مدرک</th></tr><tr><td>مشتری</td><td>ورود با شماره موبایل و کد پیامکی</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>باز شدن «صفحه اصلی مشتری» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>باز شدن «کمپین‌ها» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>باز شدن «فایل‌ها» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>باز شدن «تیکت‌های مشتری» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>باز شدن «نمونه‌کارها» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>باز شدن «راهنمای مشتری» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>کمپین‌ها ← کلیک روی بنر ← صفحه انتخاب جایگاه</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>لیست و نقشه جایگاه‌ها نمایش داده می‌شود</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>22 قیمت در لیست دیده شد</td><td></td></tr><tr><td>مشتری</td><td>فیلتر جایگاه‌ها باز و با «تأیید» بسته می‌شود</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>جزئیات یک جایگاه (آیکن چشم) باز می‌شود</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>انتخاب 2 جایگاه و «مرحله بعدی»</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>بدون نام کمپین نباید به مرحله بعد برود</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>تجربه کاربری: بعد از انتخاب بازه‌ی زمانی باید دکمه «افزودن» هم زده شود</td>
+      <td style="color:#bc4c00;font-weight:bold">مشکل تجربه کاربری</td><td>UX-001</td>
+      <td>انتخاب تاریخ به‌تنهایی کافی نیست و فقط با «افزودن» بازه ثبت می‌شود؛ این قدم برای کاربر مشخص نیست (تأیید مدیر محصول).</td><td></td></tr><tr><td>مشتری</td><td>پر کردن نام، بازه پخش (از 3 روز بعد) و فایل</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>بازه: ۱۴۰۵/۹/۱۳ تا ۱۴۰۵/۹/۲۰ | فیلدهای خالی: بازه را از تقویم انتخاب کنید | متن‌های قرمز: حذف همه</td><td></td></tr><tr><td>مشتری</td><td>ثبت کمپین: پیام «عملیات موفق»</td>
+      <td style="color:#cf222e;font-weight:bold">خراب</td><td>BUG-001</td>
+      <td>بعد از ثبت، نه پیام موفقیت آمد و نه صفحه عوض شد. پیام صفحه: —</td><td><a href="shots/001-customer-c8.png">عکس</a></td></tr><tr><td>مشتری</td><td>کمپین جدید در لیست کمپین‌ها دیده می‌شود</td>
+      <td style="color:#6e7781;font-weight:bold">ردشده</td><td></td>
+      <td>قدم قبلی ناموفق بود</td><td></td></tr><tr><td>مشتری</td><td>ثبت تیکت جدید و دیدن آن در لیست (بعد از رفرش)</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>[TEST] تیکت آزمایشی 1796110997179</td><td></td></tr><tr><td>مشتری</td><td>سفارش تولید محتوا (تیزر و محتوای ویدیویی): باز کردن فرم</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>سفارش محتوا (تیزر و محتوای ویدیویی) — مرحله 1</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>«چه نوع محتوایی می‌خواهید؟» ← مرحله بعد | پر شد: تیزر و محتوای وی=فایل، =فایل، رنگ های سازمانی(=فایل</td><td></td></tr><tr><td>مشتری</td><td>سفارش محتوا (تیزر و محتوای ویدیویی) — مرحله 2</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>«اطلاعات پایه» ← مرحله بعد | پر شد: 217 اطلاعات پایه، 218 نام برند (اج، تیزر و محتوای وی=فایل، =فایل، رنگ های سازمانی(=فایل</td><td></td></tr><tr><td>مشتری</td><td>سفارش محتوا (تیزر و محتوای ویدیویی) — مرحله 3</td>
+      <td style="color:#0969da;font-weight:bold">جرنی کامل نشد</td><td>INC-001</td>
+      <td>«تیزر و محتوای ویدیویی» — با زدن «بعدی» مرحله عوض نشد. پیام صفحه: اطلاعات پایه || نام برند(اجباری) || شماره تماس (اجباری) | فیلدهای خالی: — | متن‌های قرمز: تیزر و محتوای ویدیویی، حذف، آپلود لوگو بارگذاری فایل فایل انتخاب شده: test.png حذف، رنگ های سازمانی(اجباری) رنگ های سازمانی الزامی است، (اجباری)، رنگ های سازمانی الزامی است | پر شد: خطا:تیزر و محتوای وی، خطا:، رنگ های سازمانی(=فایل، هدف محتوای مورد ، متن روی محتوا 18، راه ارتباطی را و</td><td><a href="shots/002-customer-or1-3.png">عکس</a></td></tr><tr><td>مشتری</td><td>سفارش تولید محتوا (سایر): باز کردن فرم</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>مشتری</td><td>سفارش محتوا (سایر) — مرحله 1</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>«چه نوع محتوایی می‌خواهید؟» ← مرحله بعد | پر شد: </td><td></td></tr><tr><td>مشتری</td><td>سفارش محتوا (سایر) — مرحله 2</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>«اطلاعات پایه» ← مرحله بعد | پر شد: 217 اطلاعات پایه، 218 نام برند (اج</td><td></td></tr><tr><td>مشتری</td><td>سفارش محتوا (سایر) — مرحله 3</td>
+      <td style="color:#0969da;font-weight:bold">جرنی کامل نشد</td><td>INC-002</td>
+      <td>«سایر» — با زدن «بعدی» مرحله عوض نشد. پیام صفحه: اطلاعات پایه || نام برند(اجباری) || شماره تماس (اجباری) | فیلدهای خالی: لطفا جهت سفارش محتوا نوع محتوا | متن‌های قرمز: سایر، نوع محتوا (اجباری) نوع محتوا الزامی است، (اجباری)، نوع محتوا الزامی است، لطفاً فیلدهای فرم «سایر» را تکمیل کنید. | پر شد: خطا:لطفا جهت سفارش م</td><td><a href="shots/003-customer-or2-3.png">عکس</a></td></tr><tr><td>مشتری</td><td>تست دسترسی غیرمجاز</td>
+      <td style="color:#6e7781;font-weight:bold">ردشده</td><td></td>
+      <td>شماره این نقش همان شماره ادمین است؛ این تست با حساب «plain» انجام می‌شود</td><td></td></tr><tr><td>جایگاه‌دار</td><td>ورود با شماره موبایل و کد پیامکی</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>جایگاه‌دار</td><td>باز شدن «خانه جایگاه‌دار» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>جایگاه‌دار</td><td>باز شدن «تیکت‌های جایگاه‌دار» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>جایگاه‌دار</td><td>باز شدن «پرداخت‌های جایگاه‌دار» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>جایگاه‌دار</td><td>باز شدن «راهنمای جایگاه‌دار» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>جایگاه‌دار</td><td>تست دسترسی غیرمجاز</td>
+      <td style="color:#6e7781;font-weight:bold">ردشده</td><td></td>
+      <td>شماره این نقش همان شماره ادمین است؛ این تست با حساب «plain» انجام می‌شود</td><td></td></tr><tr><td>حساب معمولی</td><td>ورود با شماره موبایل و کد پیامکی</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>حساب معمولی</td><td>حساب معمولی بعد از ورود چه چیزی می‌بیند (فقط ثبت می‌شود)</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>آدرس: /choose-section | اپلیکیشن خدمات تبلیغاتی گروه سـولـوشـن به کدام بخش می‌خواهید بروید؟ یکی از سامانه‌های زیر را برای ادامه انتخاب کنید. سام</td><td></td></tr><tr><td>حساب معمولی</td><td>دسترسی غیرمجاز: حساب معمولی نباید صفحه مدیریت /tickets-management را ببیند</td>
+      <td style="color:#0969da;font-weight:bold">جرنی کامل نشد</td><td>INC-003</td>
+      <td>این حساب تستی خودش دسترسی ادمین دارد؛ یک حساب معمولی لازم است</td><td><a href="shots/004-plain-perm.png">عکس</a></td></tr><tr><td>حساب معمولی</td><td>دسترسی غیرمجاز: حساب معمولی نباید صفحه مدیریت /files-management را ببیند</td>
+      <td style="color:#0969da;font-weight:bold">جرنی کامل نشد</td><td>INC-004</td>
+      <td>این حساب تستی خودش دسترسی ادمین دارد؛ یک حساب معمولی لازم است</td><td><a href="shots/005-plain-perm.png">عکس</a></td></tr><tr><td>حساب معمولی</td><td>دسترسی غیرمجاز: حساب معمولی نباید صفحه مدیریت /transactions-management را ببیند</td>
+      <td style="color:#0969da;font-weight:bold">جرنی کامل نشد</td><td>INC-005</td>
+      <td>این حساب تستی خودش دسترسی ادمین دارد؛ یک حساب معمولی لازم است</td><td><a href="shots/006-plain-perm.png">عکس</a></td></tr><tr><td>حساب معمولی</td><td>دسترسی غیرمجاز: حساب معمولی نباید صفحه مدیریت /sections-management را ببیند</td>
+      <td style="color:#0969da;font-weight:bold">جرنی کامل نشد</td><td>INC-006</td>
+      <td>این حساب تستی خودش دسترسی ادمین دارد؛ یک حساب معمولی لازم است</td><td><a href="shots/007-plain-perm.png">عکس</a></td></tr><tr><td>حساب معمولی</td><td>دسترسی غیرمجاز: حساب معمولی نباید صفحه مدیریت /projects-management را ببیند</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>به صفحه «دسترسی ندارید» هدایت شد (درست)</td><td></td></tr><tr><td>حساب معمولی</td><td>سامانه‌هایی که این حساب در منوی کناری می‌بیند (فقط ثبت می‌شود)</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>ورود به سامانه جایگاه‌دار ✔ | ورود به سامانه مشتریان ✖ | ورود به سامانه مدیریت ✔</td><td></td></tr><tr><td>ادمین</td><td>ورود با شماره موبایل و کد پیامکی</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «نمای کلی» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «مدیریت ناحیه‌ای» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «مدیریت فایل‌ها» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «مدیریت سفارش‌ها» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «مدیریت پرداخت‌ها» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «مدیریت تیکت‌ها» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «مدیریت دسته‌بندی‌ها» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «لیست گزارشات» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «اکران‌ها» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>باز شدن «راهنمای مدیریت» سالم و بدون خطا</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>جست‌وجوی تیکت: عبارت موجود باید لیست را فیلتر کند</td>
+      <td style="color:#cf222e;font-weight:bold">خراب</td><td>BUG-002</td>
+      <td>فیلتر نشد: 20 ردیف نمایش داده می‌شود ولی فقط 1 مطابق است</td><td><a href="shots/008-admin-search.png">عکس</a></td></tr><tr><td>ادمین</td><td>جست‌وجوی عبارت ناموجود: باید لیست خالی/پیام «یافت نشد» بدهد</td>
+      <td style="color:#cf222e;font-weight:bold">خراب</td><td>BUG-003</td>
+      <td>با عبارت ناموجود هنوز 20 ردیف نمایش داده می‌شود</td><td><a href="shots/009-admin-search0.png">عکس</a></td></tr><tr><td>ادمین</td><td>پاک کردن جست‌وجو: لیست کامل برگردد</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>20 ردیف</td><td></td></tr><tr><td>ادمین</td><td>صفحه‌بندی: رفتن به صفحه دوم تیکت‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>ردیف‌ها تغییر کردند</td><td></td></tr><tr><td>ادمین</td><td>تیکتی که مشتری ساخت باید پیش ادمین دیده شود</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>[TEST] تیکت آزمایشی 1796110997179</td><td></td></tr><tr><td>ادمین</td><td>ساخت جایگاه: «افزودن جایگاه» ← فرم چندمرحله‌ای</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>ساخت جایگاه جدید — مرحله 1</td>
+      <td style="color:#0969da;font-weight:bold">جرنی کامل نشد</td><td>INC-007</td>
+      <td>«اطلاعات پایه * / اطلاعات مالک کسب‌وکار *» — دکمه بعدی غیرفعال ماند. فیلدهای خالی: شماره موبایل، نام، نام خانوادگی، کد ملی، محدوده، آدرس مجموعه | متن‌های قرمز: نام کسب و کار، تلفن کسب و کار، کد پستی، نام دسته‌بندی دسته‌بندی را جستجو و انتخاب کنید، شماره موبایل، نام | پر شد: businessName اطل، businessPhone نا، postalCode تلفن ، ownerPhone شماره، ownerFirstName ش، ownerLastName نا، nationalCode نام، introductionType، محدوده locationN، آدرس مجموعه addr</td><td><a href="shots/010-admin-st1.png">عکس</a></td></tr><tr><td>ادمین</td><td>جایگاه ساخته‌شده در لیست «مدیریت ناحیه‌ای» دیده می‌شود</td>
+      <td style="color:#cf222e;font-weight:bold">خراب</td><td>BUG-004</td>
+      <td>جایگاه ساخته‌شده در لیست دیده نشد</td><td><a href="shots/011-admin-stlist.png">عکس</a></td></tr><tr><td>ادمین</td><td>سفارش محتوایی که مشتری ثبت کرد در «مدیریت سفارش‌ها» دیده می‌شود</td>
+      <td style="color:#0969da;font-weight:bold">جرنی کامل نشد</td><td>INC-008</td>
+      <td>نام برند سفارش در جدول دیده نشد (شاید جدول ستون برند ندارد؛ باید دستی بررسی شود)</td><td><a href="shots/012-admin-orders.png">عکس</a></td></tr><tr><td>ادمین</td><td>تغییر سطح دسترسی به «GodAdmin»</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← نمای کلی</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← مدیریت ناحیه‌ای</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← مدیریت فایل‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← مدیریت سفارش‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← مدیریت پرداخت‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← مدیریت تیکت‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← مدیریت دسته‌بندی‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← لیست گزارشات</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← اکران‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «GodAdmin» ← راهنمای مدیریت</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>تغییر سطح دسترسی به «Admin»</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← نمای کلی</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← مدیریت ناحیه‌ای</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← مدیریت فایل‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← مدیریت سفارش‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← مدیریت پرداخت‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← مدیریت تیکت‌ها</td>
+      <td style="color:#bc4c00;font-weight:bold">مشکل تجربه کاربری</td><td>UX-002</td>
+      <td>در منوی این سطح نشان داده می‌شود ولی با کلیک به «صفحه عدم دسترسی» می‌رود؛ منو نباید این گزینه را به این سطح نشان دهد</td><td><a href="shots/013-admin-lvlpage.png">عکس</a></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← مدیریت دسته‌بندی‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← لیست گزارشات</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← اکران‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «Admin» ← راهنمای مدیریت</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>تغییر سطح دسترسی به «ادمین عملیات»</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← نمای کلی</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← مدیریت ناحیه‌ای</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← مدیریت فایل‌ها</td>
+      <td style="color:#cf222e;font-weight:bold">خراب</td><td>BUG-005</td>
+      <td>در منوی این سطح نیست ولی با آدرس مستقیم داده نشان داد</td><td><a href="shots/014-admin-lvlpage.png">عکس</a></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← مدیریت سفارش‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✖ مخفی و بسته</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← مدیریت پرداخت‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← مدیریت تیکت‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← مدیریت دسته‌بندی‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← لیست گزارشات</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← اکران‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین عملیات» ← راهنمای مدیریت</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>تغییر سطح دسترسی به «ادمین تولید»</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td></td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← نمای کلی</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← مدیریت ناحیه‌ای</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✖ مخفی و بسته</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← مدیریت فایل‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← مدیریت سفارش‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← مدیریت پرداخت‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✖ مخفی و بسته</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← مدیریت تیکت‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← مدیریت دسته‌بندی‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← لیست گزارشات</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✖ مخفی و بسته</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← اکران‌ها</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr><tr><td>ادمین</td><td>سطح «ادمین تولید» ← راهنمای مدیریت</td>
+      <td style="color:#1a7f37;font-weight:bold">سالم</td><td></td>
+      <td>✔ در منو + باز</td><td></td></tr></table>
+<h2>خطاهای فنی ثبت‌شده (برای تحویل به برنامه‌نویس)</h2><table><tr><th>نقش</th><th>نوع</th><th>تعداد</th><th>پیام</th></tr><tr><td>ادمین</td><td>خطای کنسول</td><td>481</td><td dir="ltr">An empty string (&quot;&quot;) was passed to the %s attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to %s instead of an emp</td></tr><tr><td>حساب معمولی</td><td>خطای کنسول</td><td>80</td><td dir="ltr">An empty string (&quot;&quot;) was passed to the %s attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to %s instead of an emp</td></tr><tr><td>جایگاه‌دار</td><td>خطای کنسول</td><td>54</td><td dir="ltr">An empty string (&quot;&quot;) was passed to the %s attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to %s instead of an emp</td></tr><tr><td>ادمین</td><td>خطای کنسول</td><td>9</td><td dir="ltr">&lt;%s&gt; cannot contain a nested %s.
+See this log for the ancestor stack trace. button &lt;button&gt;</td></tr><tr><td>ادمین</td><td>خطای کنسول</td><td>5</td><td dir="ltr">In HTML, %s cannot be a descendant of &lt;%s&gt;.
+This will cause a hydration error.%s &lt;button&gt; button 
+
+  ...
+    &lt;div className=&quot;flex min-h...&quot;&gt;
+      &lt;CMSSidebar&gt;
+      &lt;main className=&quot;relative f...&quot;&gt;
+        &lt;CMSNavbar&gt;
+ </td></tr><tr><td>ادمین</td><td>خطای کنسول</td><td>4</td><td dir="ltr">In HTML, %s cannot be a descendant of &lt;%s&gt;.
+This will cause a hydration error.%s &lt;button&gt; button 
+
+  ...
+    &lt;SidebarProvider defaultOpen={true}&gt;
+      &lt;TooltipProvider delayDuration={0}&gt;
+        &lt;TooltipProviderProvider</td></tr><tr><td>مشتری</td><td>خطای JavaScript</td><td>2</td><td dir="ltr">Cannot read properties of undefined (reading '_leaflet_pos')</td></tr><tr><td>مشتری</td><td>دکمه با کلیک عادی کار نکرد</td><td>1</td><td dir="ltr">locator.click: Timeout 8000ms exceeded. | Call log: | [2m  - waiting for getByRole('button', { name: /^بعدی$/ }).first()[22m | [2m    - locator resolved to &lt;button disabled class=&quot;inline-flex justify-center items-center gap-2 whitespace-nowrap rounded-lg te</td></tr><tr><td>مشتری</td><td>درخواست ناموفق</td><td>1</td><td dir="ltr">http://192.168.140.210:8001/profile_pictures/2bf8cc4ff631ea3d_20261118_061915.png net::ERR_BLOCKED_BY_ORB</td></tr><tr><td>ادمین</td><td>خطای JavaScript</td><td>1</td><td dir="ltr">Cannot read properties of undefined (reading '_leaflet_pos')</td></tr></table>
+<h2>ماتریس دسترسی ادمین (برای تأیید شما)</h2><table><tr><th>صفحه</th><th>GodAdmin</th><th>Admin</th><th>ادمین عملیات</th><th>ادمین تولید</th></tr><tr><td>نمای کلی</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td></tr><tr><td>مدیریت ناحیه‌ای</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#ffebe9">✖ مخفی و بسته</td></tr><tr><td>مدیریت فایل‌ها</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#fff8c5">⚠ در منو نیست ولی با آدرس باز شد</td><td style="background:#dafbe1">✔ در منو + باز</td></tr><tr><td>مدیریت سفارش‌ها</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#ffebe9">✖ مخفی و بسته</td><td style="background:#dafbe1">✔ در منو + باز</td></tr><tr><td>مدیریت پرداخت‌ها</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#ffebe9">✖ مخفی و بسته</td></tr><tr><td>مدیریت تیکت‌ها</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#ffebe9">✖ در منو هست ولی باز نشد</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td></tr><tr><td>مدیریت دسته‌بندی‌ها</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td></tr><tr><td>لیست گزارشات</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#ffebe9">✖ مخفی و بسته</td></tr><tr><td>اکران‌ها</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td></tr><tr><td>راهنمای مدیریت</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td><td style="background:#dafbe1">✔ در منو + باز</td></tr></table>
+<h2>ویدیوها</h2><ul><li>مشتری: <a href="videos/customer/page@1c1671f49d7a427ae37bf274bfbe8943.webm">ویدیو</a></li><li>جایگاه‌دار: <a href="videos/partner/page@f548e9c4a2a59d21ef991aea4643e715.webm">ویدیو</a></li><li>حساب معمولی: <a href="videos/plain/page@34a5c9504f6aebc553ed1312afa0d217.webm">ویدیو</a></li><li>ادمین: <a href="videos/admin/page@d09e83d8b8f20aff97ddbb33f30751e5.webm">ویدیو</a></li></ul>
+<p>باز شدن یک صفحه یا PASS شدن به معنی مجاز بودن عملیات در سمت سرور نیست؛ دسترسی‌ها در بک‌اند باید جداگانه تست شوند.</p></body></html>
