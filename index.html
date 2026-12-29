@@ -535,6 +535,31 @@ button,input{font-family:inherit}
   #slideTitle{min-width:110px}
   .brand small{display:none}
 }
+
+/* ---------- team slide ---------- */
+.team-grid{display:flex;flex-direction:column;gap:24px;margin-top:24px;min-height:0}
+.team-leads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;width:min(830px,100%);margin-inline:auto}
+.team-members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;width:min(680px,100%);margin-inline:auto;border-top:2px solid var(--line2);padding-top:20px}
+.member{margin:0;text-align:center}
+.member-photo{overflow:hidden;border-radius:18px;border:1px solid var(--line2);aspect-ratio:1/1;background:#0a1220}
+.member-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.member:hover .member-photo img{transform:scale(1.05)}
+.member figcaption{margin-top:10px}
+.member figcaption b{display:block;font-size:1.02rem}
+.member .role{display:block;color:var(--muted);font-size:.84rem;margin-top:3px}
+.member .role.hot{color:var(--cyan);font-weight:700}
+@media (max-height:880px){
+  .team-leads{width:min(640px,100%)}
+  .team-members{width:min(540px,100%);padding-top:16px}
+  .team-grid{gap:18px;margin-top:18px}
+  .slide{overflow-y:auto}
+}
+@media (max-width:640px){
+  .team-leads,.team-members{gap:14px}
+  .member figcaption b{font-size:.85rem}
+  .member .role{font-size:.72rem}
+}
+
 </style>
 </head>
 <body>
@@ -1099,7 +1124,45 @@ button,input{font-family:inherit}
   </div>
 </section>
 
-<!-- 23 CLOSING -->
+<!-- 23 TEAM -->
+<section class="slide" data-title="تیم فنی">
+  <div class="wrap">
+    <div class="kicker anim">TECH_TEAM <span class="fa">— تیم فنی هورنو</span></div>
+    <h2 class="anim">آدم‌هایی که این‌ها را ساختند.</h2>
+    <div class="team-grid anim">
+      <div class="team-leads">
+        <figure class="member">
+          <div class="member-photo"><img src="assets/team/zahra.jpg" alt="زهرا فرحبخش"></div>
+          <figcaption><b>زهرا فرحبخش</b><span class="role hot">مدیر تیم فنی</span></figcaption>
+        </figure>
+        <figure class="member">
+          <div class="member-photo"><img src="assets/team/asal.jpg" alt="عسل مهراب"></div>
+          <figcaption><b>عسل مهراب</b><span class="role hot">مدیر محصول</span></figcaption>
+        </figure>
+        <figure class="member">
+          <div class="member-photo"><img src="assets/team/erfan.jpg" alt="عرفان ایلاقی"></div>
+          <figcaption><b>عرفان ایلاقی</b><span class="role hot">تیم‌لید</span></figcaption>
+        </figure>
+      </div>
+      <div class="team-members">
+        <figure class="member">
+          <div class="member-photo"><img src="assets/team/farid.jpg" alt="فرید میرزاپور"></div>
+          <figcaption><b>فرید میرزاپور</b><span class="role">عضو تیم فنی</span></figcaption>
+        </figure>
+        <figure class="member">
+          <div class="member-photo"><img src="assets/team/amir.jpg" alt="امیرعباس سالاری"></div>
+          <figcaption><b>امیرعباس سالاری</b><span class="role">عضو تیم فنی</span></figcaption>
+        </figure>
+        <figure class="member">
+          <div class="member-photo"><img src="assets/team/pedram.jpg" alt="پدرام جلالی"></div>
+          <figcaption><b>پدرام جلالی</b><span class="role">عضو تیم فنی</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 CLOSING -->
 <section class="slide" data-title="پایان — ممنون از تیم فنی">
   <div class="wrap" style="text-align:center;align-items:center">
     <img class="anim" src="assets/horno-logo.png" alt="هورنو" style="height:52px;width:auto;margin-bottom:14px">
