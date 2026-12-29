@@ -432,6 +432,49 @@ button,input{font-family:inherit}
 .term-flash{border-color:var(--lime)!important;box-shadow:0 0 44px rgba(163,230,53,.35)!important}
 .code-bit{position:fixed;z-index:80;font-family:'JetBrains Mono',monospace;font-weight:800;pointer-events:none}
 
+
+/* ---------- editorial lists: no card boxes, minimal color ---------- */
+.brand-logo{height:34px;width:auto;display:block}
+.elist{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.erow{position:relative;display:grid;grid-template-columns:74px 1fr 44px;gap:18px;align-items:center;padding:20px 6px;border-bottom:1px solid var(--line2)}
+.erow::before{content:"";position:absolute;top:-1px;inset-inline-start:0;height:2px;width:0;background:var(--cyan);transition:width .55s ease}
+.erow:hover::before{width:100%}
+.erow-idx{font-family:'JetBrains Mono',monospace;font-size:1.7rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px rgba(103,232,249,.75);line-height:1;direction:ltr;text-align:center}
+.erow-main h3{font-size:1.15rem;margin-bottom:5px}
+.erow-main p{color:var(--muted);font-size:.93rem;line-height:1.85}
+.erow-arrow{font-size:1.3rem;color:var(--cyan);opacity:0;transform:translateX(8px);transition:.35s ease;text-align:center}
+.erow:hover .erow-arrow{opacity:1;transform:translateX(0)}
+.erow.hot::before{background:#ff5470}
+.elist.compact .erow{padding:13px 6px}
+.egrid{display:grid;gap:26px 34px}
+.egrid.c2{grid-template-columns:1fr 1fr}
+.egrid.c3{grid-template-columns:repeat(3,1fr)}
+.eblock{position:relative;border-top:2px solid var(--line2);padding-top:16px}
+.eblock::before{content:"";position:absolute;top:-2px;inset-inline-start:0;height:2px;width:46px;background:var(--cyan);transform-origin:right}
+.slide.active .eblock::before{animation:eblockBar .8s ease both}
+.egrid>.eblock:nth-child(2)::before{animation-delay:.15s}
+.egrid>.eblock:nth-child(3)::before{animation-delay:.3s}
+.egrid>.eblock:nth-child(4)::before{animation-delay:.45s}
+.egrid>.eblock:nth-child(5)::before{animation-delay:.6s}
+.egrid>.eblock:nth-child(6)::before{animation-delay:.75s}
+@keyframes eblockBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.eblock-idx{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-weight:800;font-size:.82rem;letter-spacing:.12em;display:block;margin-bottom:8px;direction:ltr;text-align:right}
+.eblock h3{font-size:1.08rem;margin-bottom:7px}
+.eblock p{color:var(--muted);font-size:.93rem;line-height:1.9}
+.info-lines{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.info-line{position:relative;border-top:2px solid var(--line2);padding-top:12px}
+.info-line::before{content:"";position:absolute;top:-2px;inset-inline-start:0;height:2px;width:46px;background:var(--cyan)}
+.info-line h3{font-size:.98rem;margin-bottom:4px}
+.info-line p{color:var(--muted);font-size:.9rem;line-height:1.85}
+.perso-block{position:relative;border-top:2px solid var(--line2);padding-top:16px;margin-top:20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.perso-block::before{content:"";position:absolute;top:-2px;inset-inline-start:0;height:2px;width:46px;background:var(--cyan)}
+.perso-block h3{font-size:1.05rem;margin-bottom:6px}
+.perso-block p{color:var(--muted);font-size:.92rem;line-height:1.9}
+.tl-body{padding:2px 0}
+.tl-body h3{font-size:1.12rem;margin-bottom:6px}
+.tl-body p{color:var(--muted);line-height:1.9;font-size:.95rem}
+@media (max-width:980px){.egrid.c2,.egrid.c3{grid-template-columns:1fr}.erow{grid-template-columns:56px 1fr}.erow-arrow{display:none}}
+
 @media (max-width:980px){.qrow{grid-template-columns:1fr}.qlabel,.qconsumer{text-align:center}.pome{opacity:.85;width:104px}}
 
 @media (max-width:980px){
@@ -461,7 +504,7 @@ button,input{font-family:inherit}
 
 <header id="topbar">
   <div class="brand">
-    <span class="logo" dir="ltr">HORNO<b>_</b>&gt;_</span>
+    <img class="brand-logo" src="assets/horno-logo.png" alt="هورنو">
     <small>ارائهٔ تیم فنی هورنو</small>
   </div>
   <div class="top-actions">
@@ -513,21 +556,10 @@ button,input{font-family:inherit}
   <div class="wrap">
     <div class="kicker anim">ROADMAP <span class="fa">— در این ارائه چه می‌بینید</span></div>
     <h2 class="anim">دو فصل، یک مسیر</h2>
-    <div class="cards c2 anim">
-      <div class="card">
-        <div class="num">01</div>
-        <h3 style="margin-top:14px"><span class="month-badge sm">آذر</span> — ساخته شد و لانچ شد</h3>
-        <p>دیجی‌مال با معماری Microservice، نسخهٔ اول های‌فلو با ایجنت‌های تیم محتوا، کمپین یلدای هورنو و میرا؛ گفت‌وگوی هوشمند روی سایت سولوشن.</p>
-        <div class="chiprow"><span class="chip">دیجی‌مال</span><span class="chip">های‌فلو</span><span class="chip">کمپین یلدا</span></div>
-      </div>
-      <div class="card">
-        <div class="num" style="-webkit-text-stroke-color:var(--lime)">02</div>
-        <h3 style="margin-top:14px"><span class="month-badge dey sm">دی</span> — آنچه خواهید دید</h3>
-        <p>سایت جدید هورنو، پلتفرم پرفورمنس، مارکت‌پلیس پیکدونی، پلتفرم ایجنت‌ها، پلتفرم جامع هورنو با RabbitMQ و سولوکد؛ ترمینال کدنویسی هوشمندی که پروژه را می‌خواند.</p>
-        <div class="chiprow"><span class="chip hot">سولوکد</span><span class="chip">پلتفرم جامع</span><span class="chip">تستر</span><span class="chip cy">میرا</span><span class="chip">پیکدونی</span><span class="chip">و سورپرایزها</span></div>
-      </div>
+    <div class="elist anim">
+      <div class="erow"><span class="erow-idx">01</span><div class="erow-main"><h3><span class="month-badge sm">آذر</span> — ساخته شد و لانچ شد</h3><p>دیجی‌مال با معماری Microservice، نسخهٔ اول های‌فلو با ایجنت‌های تیم محتوا و کمپین یلدا.</p><div class="chiprow" style="margin-top:10px"><span class="chip">دیجی‌مال</span><span class="chip">های‌فلو</span><span class="chip">کمپین یلدا</span></div></div><span class="erow-arrow">←</span></div>
+      <div class="erow"><span class="erow-idx">02</span><div class="erow-main"><h3><span class="month-badge dey sm">دی</span> — آنچه خواهید دید</h3><p>سایت جدید هورنو، پرفورمنس، پیکدونی، ایجنت‌ها، پلتفرم جامع با RabbitMQ، سولوکد، تستر و میرا.</p><div class="chiprow" style="margin-top:10px"><span class="chip hot">سولوکد</span><span class="chip">پلتفرم جامع</span><span class="chip">تستر</span><span class="chip cy">میرا</span><span class="chip">پیکدونی</span><span class="chip">و سورپرایزها</span></div></div><span class="erow-arrow">←</span></div>
     </div>
-    <p class="gallery-note anim">در انتها هم سراغ دیزاین‌ها می‌رویم: سولوشن و هایکا با تم یلدا، لندینگ تعاملی الماس‌جین و بازی کمپین یلدا.</p>
   </div>
 </section>
 
@@ -557,10 +589,10 @@ button,input{font-family:inherit}
           <span class="badge cy">اولین Microservice هورنو</span>
         </div>
         <a class="open-link anim" href="https://digimal-frontend-liart.vercel.app" target="_blank" rel="noopener">باز کردن دیجی‌مال <span class="mono">http://digimal-frontend-liart.vercel.app ↗</span></a>
-        <div class="cards c3 anim" style="margin-top:18px">
-          <div class="card" style="padding:16px"><h3 style="font-size:.95rem">اکسپلور ویدیویی</h3><p>ویدیوهای مال و ویدیوهای اختصاصی فروشگاه‌ها برای کشف مال</p></div>
-          <div class="card" style="padding:16px"><h3 style="font-size:.95rem">رویدادها و کمپین‌ها</h3><p>کاربر از اتفاق‌های مال زودتر باخبر می‌شود</p></div>
-          <div class="card" style="padding:16px"><h3 style="font-size:.95rem">سرویس‌های مستقل</h3><p>کاتالوگ، فروشگاه، کمپین، رویداد، رسانه و نقشه؛ جدا و مستقل</p></div>
+        <div class="egrid c3 anim" style="margin-top:20px">
+          <div class="eblock"><span class="eblock-idx">01</span><h3 style="font-size:.98rem">اکسپلور ویدیویی</h3><p>ویدیوهای مال و ویدیوهای اختصاصی فروشگاه‌ها برای کشف مال</p></div>
+          <div class="eblock"><span class="eblock-idx">02</span><h3 style="font-size:.98rem">رویدادها و کمپین‌ها</h3><p>کاربر از اتفاق‌های مال زودتر باخبر می‌شود</p></div>
+          <div class="eblock"><span class="eblock-idx">03</span><h3 style="font-size:.98rem">سرویس‌های مستقل</h3><p>کاتالوگ، فروشگاه، کمپین، رویداد، رسانه و نقشه؛ جدا و مستقل</p></div>
         </div>
       </div>
       <div class="anim" style="display:flex;flex-direction:column;min-height:0">
@@ -606,20 +638,18 @@ button,input{font-family:inherit}
   <div class="wrap">
     <div class="kicker anim">HIFLOW // AGENTS <span class="fa">— ایجنت‌ها، دستیار تیم محتوا</span></div>
     <h2 class="anim">ایجنت‌ها کار را شروع می‌کنند.<br>تصمیم نهایی با تیم است.</h2>
-    <div class="agent-rows">
-      <div class="agent-row anim"><span class="agent-idx">01</span><span class="agent-ic">CA</span><div class="agent-txt"><h3>ایجنت محتوا <span class="en">CONTENT</span></h3><p>با کلیک روی تسک تولید، متن و کپشن فارسی را از روی بریف و پروفایل برند می‌نویسد.</p></div><span class="agent-eq"><i></i><i></i><i></i><i></i></span></div>
-      <div class="agent-row anim"><span class="agent-idx">02</span><span class="agent-ic">RA</span><div class="agent-txt"><h3>ایجنت تحقیق <span class="en">RESEARCH</span></h3><p>خلاصهٔ تحقیق و ایدهٔ محتوا می‌سازد و منبع هر ادعا را ثبت می‌کند؛ پایش مداوم ترندها در فاز بعد می‌آید.</p></div><span class="agent-eq"><i></i><i></i><i></i><i></i></span></div>
-      <div class="agent-row anim"><span class="agent-idx">03</span><span class="agent-ic">CR</span><div class="agent-txt"><h3>ایجنت خلاقیت <span class="en">CREATIVE</span></h3><p>از بریف و هویت برند، توصیف بصری، چیدمان پیشنهادی و تصویر می‌سازد. در MVP ویدیو نیست؛ فقط اسکریپت و استوری‌بورد.</p></div><span class="agent-eq"><i></i><i></i><i></i><i></i></span></div>
-      <div class="agent-row anim"><span class="agent-idx">04</span><span class="agent-ic">QA</span><div class="agent-txt"><h3>کنترل کیفیت <span class="en">QA</span></h3><p>خروجی را با لحن و قواعد برند — کلمات ممنوع، طول، ساختار — می‌سنجد و پیشنهاد اصلاح می‌دهد؛ تصمیم نهایی با انسان است.</p></div><span class="agent-eq"><i></i><i></i><i></i><i></i></span></div>
+    <div class="elist anim" style="margin-top:8px">
+      <div class="erow"><span class="erow-idx">01</span><div class="erow-main"><h3>ایجنت محتوا <span class="en">CONTENT</span></h3><p>با کلیک روی تسک تولید، متن و کپشن فارسی را از روی بریف و پروفایل برند می‌نویسد.</p></div><span class="agent-eq"><i></i><i></i><i></i><i></i></span></div>
+      <div class="erow"><span class="erow-idx">02</span><div class="erow-main"><h3>ایجنت تحقیق <span class="en">RESEARCH</span></h3><p>خلاصهٔ تحقیق و ایدهٔ محتوا می‌سازد و منبع هر ادعا را ثبت می‌کند؛ پایش مداوم ترندها در فاز بعد می‌آید.</p></div><span class="agent-eq"><i></i><i></i><i></i><i></i></span></div>
+      <div class="erow"><span class="erow-idx">03</span><div class="erow-main"><h3>ایجنت خلاقیت <span class="en">CREATIVE</span></h3><p>از بریف و هویت برند، توصیف بصری، چیدمان پیشنهادی و تصویر می‌سازد. در MVP ویدیو نیست؛ فقط اسکریپت و استوری‌بورد.</p></div><span class="agent-eq"><i></i><i></i><i></i><i></i></span></div>
+      <div class="erow"><span class="erow-idx">04</span><div class="erow-main"><h3>کنترل کیفیت <span class="en">QA</span></h3><p>خروجی را با لحن و قواعد برند — کلمات ممنوع، طول، ساختار — می‌سنجد و پیشنهاد اصلاح می‌دهد؛ تصمیم نهایی با انسان است.</p></div><span class="agent-eq"><i></i><i></i><i></i><i></i></span></div>
     </div>
-    <div class="card anim" style="margin-top:18px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+    <div class="perso-block anim">
       <div style="flex:1;min-width:260px">
         <h3>شخصی‌سازی، به اندازهٔ ساختار هر تیم</h3>
         <p>نقش‌ها در تنظیمات پنل تعریف می‌شوند؛ هر کس کار خودش را می‌داند و مدیر تصویر روشنی از همهٔ پروژه‌ها دارد.</p>
       </div>
-      <div class="chiprow" style="margin-top:0">
-        <span class="chip cy">کارگردان هنری</span><span class="chip">کپی‌رایتر</span><span class="chip">طراح</span><span class="chip">ادمین</span>
-      </div>
+      <div class="chiprow" style="margin-top:0"><span class="chip cy">کارگردان هنری</span><span class="chip">کپی‌رایتر</span><span class="chip">طراح</span><span class="chip">ادمین</span></div>
     </div>
     <p class="gallery-note anim">از تحقیق و متن تا تصویر و کنترل کیفیت؛ تصمیم نهایی با انسان است.</p>
   </div>
@@ -630,11 +660,11 @@ button,input{font-family:inherit}
   <div class="wrap">
     <div class="kicker anim">YALDA_CAMPAIGN <span class="fa">— برای اولین بار در امسال</span></div>
     <h2 class="anim">یلدا؛ وقتی همهٔ بخش‌های هورنو<br>یک هدف مشترک پیدا کردند.</h2>
-    <div class="cards c2 anim" style="margin-top:8px">
-      <div class="card"><div class="ic">A</div><h3>معرفی هورنو <span class="en">AWARENESS</span></h3><p>کمپین یلدا اولین قدم جدی برای دیده‌شدن برند هورنو بود؛ یک روایت واحد که انرژی همهٔ تیم‌ها را یک‌جا جمع کرد.</p></div>
-      <div class="card"><div class="ic">B</div><h3>گسترش خدمات در هایکا</h3><p>ساختن فروشگاه ابزارهای دیجیتال مارکتینگ در هایکا و آوردن خدمات هورنو به یک ویترین مشخص.</p></div>
-      <div class="card"><div class="ic">C</div><h3>جمع‌آوری لید با گیمیفیکیشن</h3><p>کسب‌وکارها با بازی کمپین وارد مسیر می‌شوند و لید جمع می‌شود؛ بدون تبلیغ خشک‌وخالی.</p></div>
-      <div class="card"><div class="ic">D</div><h3>چرخهٔ همکاری بین مشتری‌ها</h3><p>مجموعه‌هایی که با هورنو قرارداد دارند به هم وصل می‌شوند و از ظرفیت یکدیگر استفاده می‌کنند.</p></div>
+    <div class="egrid c2 anim" style="margin-top:14px">
+      <div class="eblock"><span class="eblock-idx">A</span><h3>معرفی هورنو <span class="en">AWARENESS</span></h3><p>کمپین یلدا اولین قدم جدی برای دیده‌شدن برند هورنو بود؛ یک روایت واحد که انرژی همهٔ تیم‌ها را یک‌جا جمع کرد.</p></div>
+      <div class="eblock"><span class="eblock-idx">B</span><h3>گسترش خدمات در هایکا</h3><p>ساختن فروشگاه ابزارهای دیجیتال مارکتینگ در هایکا و آوردن خدمات هورنو به یک ویترین مشخص.</p></div>
+      <div class="eblock"><span class="eblock-idx">C</span><h3>جمع‌آوری لید با گیمیفیکیشن</h3><p>کسب‌وکارها با بازی کمپین وارد مسیر می‌شوند و لید جمع می‌شود؛ بدون تبلیغ خشک‌وخالی.</p></div>
+      <div class="eblock"><span class="eblock-idx">D</span><h3>چرخهٔ همکاری بین مشتری‌ها</h3><p>مجموعه‌هایی که با هورنو قرارداد دارند به هم وصل می‌شوند و از ظرفیت یکدیگر استفاده می‌کنند.</p></div>
     </div>
   </div>
 </section>
@@ -645,10 +675,10 @@ button,input{font-family:inherit}
     <div class="kicker anim">YALDA // EXECUTION <span class="fa">— اقدامات انجام‌شده</span></div>
     <h2 class="anim">چهار کاری که کمپین را<br>از ایده به اجرا رساند</h2>
     <div class="timeline anim">
-      <div class="tl-item"><span class="tl-dot">1</span><div class="card"><h3>تبدیل اهداف پراکنده به یک استراتژی مشترک</h3><p>برندینگ، فروش، توسعهٔ محصول و جذب مشتری در قالب یک کمپین واحد به هم وصل شدند.</p></div></div>
-      <div class="tl-item"><span class="tl-dot">2</span><div class="card"><h3>هم‌افزایی بین واحدهای سازمانی</h3><p>ظرفیت چند تیم به یک خروجی مشترک رسید، به‌جای فعالیت‌های جزیره‌ای هر واحد.</p></div></div>
-      <div class="tl-item"><span class="tl-dot">3</span><div class="card"><h3>اتصال بازاریابی به توسعهٔ کسب‌وکار</h3><p>کمپین علاوه بر دیده‌شدن، مسیر فروش، لیدسازی و همکاری تجاری ساخت.</p></div></div>
-      <div class="tl-item"><span class="tl-dot">4</span><div class="card"><h3>مدیریت اجرای یک پروژهٔ چندبخشی</h3><p>افراد، منابع، زمان‌بندی و خروجی‌ها برای یک هدف مشترک هم‌راستا شدند.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">1</span><div class="tl-body"><h3>تبدیل اهداف پراکنده به یک استراتژی مشترک</h3><p>برندینگ، فروش، توسعهٔ محصول و جذب مشتری در قالب یک کمپین واحد به هم وصل شدند.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">2</span><div class="tl-body"><h3>هم‌افزایی بین واحدهای سازمانی</h3><p>ظرفیت چند تیم به یک خروجی مشترک رسید، به‌جای فعالیت‌های جزیره‌ای هر واحد.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">3</span><div class="tl-body"><h3>اتصال بازاریابی به توسعهٔ کسب‌وکار</h3><p>کمپین علاوه بر دیده‌شدن، مسیر فروش، لیدسازی و همکاری تجاری ساخت.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">4</span><div class="tl-body"><h3>مدیریت اجرای یک پروژهٔ چندبخشی</h3><p>افراد، منابع، زمان‌بندی و خروجی‌ها برای یک هدف مشترک هم‌راستا شدند.</p></div></div>
     </div>
   </div>
 </section>
@@ -851,9 +881,9 @@ button,input{font-family:inherit}
       <div>
         <h2 class="anim">همهٔ پلتفرم‌ها،<br>زیر یک سقف هوشمند.</h2>
         <p class="lead anim">همهٔ اپ‌های هورنو با پیام به هم وصل‌اند. <b>RabbitMQ</b> پیام را می‌گیرد، در صف می‌گذارد و به مصرف‌کنندهٔ درست می‌رساند؛ سریع و بدون قفل. اینجا اولین استفادهٔ ما از آن است.</p>
-        <div class="cards anim" style="margin-top:16px;gap:12px">
-          <div class="card" style="padding:15px 18px"><h3 style="font-size:.98rem;margin-bottom:4px">چندمستاجری <span class="en">MULTI-TENANCY</span></h3><p>برای خود پلتفرم جامع و برای اپ‌های مستقل زیرمجموعهٔ آن.</p></div>
-          <div class="card" style="padding:15px 18px"><h3 style="font-size:.98rem;margin-bottom:4px">مدیریت ایجنت‌ها</h3><p>مدیریت ساده و ایجنت‌محور؛ همهٔ بخش‌ها در یک نگاه.</p></div>
+        <div class="info-lines anim">
+          <div class="info-line"><h3>چندمستاجری <span class="en">MULTI-TENANCY</span></h3><p>برای خود پلتفرم جامع و برای اپ‌های مستقل زیرمجموعهٔ آن.</p></div>
+          <div class="info-line"><h3>مدیریت ایجنت‌ها</h3><p>مدیریت ساده و ایجنت‌محور؛ همهٔ بخش‌ها در یک نگاه.</p></div>
         </div>
       </div>
     </div>
@@ -916,13 +946,14 @@ button,input{font-family:inherit}
   <div class="wrap">
     <div class="kicker anim">DEY // WHAT_NEXT <span class="fa">— و چند سورپرایز</span></div>
     <h2 class="anim">دی، فصل ساختن روی زیرساخت است.</h2>
-    <div class="cards c3 anim" style="margin-top:8px">
-      <div class="card"><div class="ic">01</div><h3>سایت جدید هورنو</h3><p>برندینگ کل شرکت، یک‌جا و یک‌دست.</p></div>
-      <div class="card"><div class="ic">02</div><h3>پرفورمنس و ایجنت‌ها</h3><p>بیش از ۲۵ ایجنت برای تیم پرفورمنس، مخصوصاً SEO.</p></div>
-      <div class="card"><div class="ic">03</div><h3>پیکدونی</h3><p>مارکت‌پلیس محصولات طراحان؛ آیکون و دارایی دیجیتال.</p></div>
-      <div class="card"><div class="ic">04</div><h3>پلتفرم جامع هورنو</h3><p>اتصال همهٔ بخش‌ها با RabbitMQ و Multi-tenancy.</p></div>
-      <div class="card"><div class="ic">05</div><h3>سولوکد</h3><p>ترمینال کدنویسی با مدل‌های روز، مدیریت مالی و کانتکست حرفه‌ای.</p></div>
-      <div class="card" style="border-color:rgba(255,77,141,.45);background:rgba(255,77,141,.07)"><div class="ic" style="color:#ff8ab5;border-color:rgba(255,77,141,.4)">?&nbsp;?</div><h3>سورپرایزها</h3><p>یک‌سری سورپرایز هم در راه است. جزئیاتش را همین‌جا، سر وقت، خواهید دید.</p></div>
+    <div class="elist compact anim" style="margin-top:8px">
+      <div class="erow"><span class="erow-idx">01</span><div class="erow-main"><h3>سایت جدید هورنو</h3><p>برندینگ کل شرکت، یک‌جا و یک‌دست.</p></div><span class="erow-arrow">←</span></div>
+      <div class="erow"><span class="erow-idx">02</span><div class="erow-main"><h3>پرفورمنس و ایجنت‌ها</h3><p>بیش از ۲۵ ایجنت برای تیم پرفورمنس، مخصوصاً SEO.</p></div><span class="erow-arrow">←</span></div>
+      <div class="erow"><span class="erow-idx">03</span><div class="erow-main"><h3>پیکدونی</h3><p>مارکت‌پلیس محصولات طراحان؛ آیکون و دارایی دیجیتال.</p></div><span class="erow-arrow">←</span></div>
+      <div class="erow"><span class="erow-idx">04</span><div class="erow-main"><h3>پلتفرم جامع هورنو</h3><p>اتصال همهٔ بخش‌ها با RabbitMQ و Multi-tenancy.</p></div><span class="erow-arrow">←</span></div>
+      <div class="erow"><span class="erow-idx">05</span><div class="erow-main"><h3>سولوکد</h3><p>ترمینال کدنویسی با مدل‌های روز، مدیریت مالی و کانتکست حرفه‌ای.</p></div><span class="erow-arrow">←</span></div>
+      <div class="erow"><span class="erow-idx">06</span><div class="erow-main"><h3>میرا</h3><p>گفت‌وگوی هوشمند روی سایت سولوشن؛ سریع، با ثبت لید.</p></div><span class="erow-arrow">←</span></div>
+      <div class="erow hot"><span class="erow-idx">؟</span><div class="erow-main"><h3>سورپرایزها</h3><p>یک‌سری سورپرایز هم در راه است. جزئیاتش را همین‌جا، سر وقت، خواهید دید.</p></div><span class="erow-arrow">←</span></div>
     </div>
     <p class="gallery-note anim">میرا را هم در همین فصل دیدید؛ روی سایت سولوشن زنده است. حالا برویم سراغ دیزاین‌ها.</p>
   </div>
@@ -934,13 +965,13 @@ button,input{font-family:inherit}
     <div class="kicker anim">DESIGNS <span class="fa">— خروجی‌های بصری تیم</span></div>
     <h2 class="anim">دیزاین‌ها را خودتان ورق بزنید.</h2>
     <p class="lead anim">دیجی‌مال را در فصل آذر با نسخهٔ زنده‌اش دیدید. حالا نوبت کارهایی است که همین حالا زنده‌اند: سولوشن و هایکا با ادیت یلدایی، لندینگ تعاملی الماس‌جین و بازی کمپین یلدای هورنو.</p>
-    <div class="cards c2 anim" style="margin-top:18px">
-      <div class="card"><h3>سولوشن — ادیت یلدایی</h3><p>سایت زندهٔ سولوشن با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
-      <div class="card"><h3>هایکا — ادیت یلدایی</h3><p>صفحهٔ کامل هایکا با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
-      <div class="card"><h3>الماس‌جین — لندینگ تعاملی</h3><p>فایل HTML کامل و قابل بازی با آن؛ استایلت را خودت بساز.</p></div>
-      <div class="card"><h3>کمپین یلدای هورنو + بازی آن</h3><p>بازی حافظهٔ کمپین یلدا؛ شش جفت کارت را پیدا کنید.</p></div>
-      <div class="card"><h3>سامانهٔ جامع هورنو</h3><p>داشبورد مدیریت سازمان، اعضا، نقش‌ها و مجوزهای تجاری.</p></div>
-      <div class="card"><h3>سولوکد — ویدیوی ترمینال</h3><p>اجرای واقعی سولوکد در ترمینال؛ در اسلاید خودش ببینید.</p></div>
+    <div class="egrid c2 anim" style="margin-top:20px">
+      <div class="eblock"><span class="eblock-idx">01</span><h3>سولوشن — ادیت یلدایی</h3><p>اسکرین‌شات کامل صفحهٔ سولوشن با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
+      <div class="eblock"><span class="eblock-idx">02</span><h3>هایکا — ادیت یلدایی</h3><p>اسکرین‌شات کامل صفحهٔ هایکا با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
+      <div class="eblock"><span class="eblock-idx">03</span><h3>الماس‌جین — لندینگ تعاملی</h3><p>فایل HTML کامل و قابل بازی با آن؛ استایلت را خودت بساز.</p></div>
+      <div class="eblock"><span class="eblock-idx">04</span><h3>کمپین یلدای هورنو + بازی آن</h3><p>بازی حافظهٔ کمپین یلدا؛ شش جفت کارت را پیدا کنید.</p></div>
+      <div class="eblock"><span class="eblock-idx">05</span><h3>سامانهٔ جامع هورنو</h3><p>داشبورد مدیریت سازمان، اعضا، نقش‌ها و مجوزهای تجاری.</p></div>
+      <div class="eblock"><span class="eblock-idx">06</span><h3>سولوکد — ویدیوی ترمینال</h3><p>اجرای واقعی سولوکد در ترمینال؛ در اسلاید خودش ببینید.</p></div>
     </div>
   </div>
 </section>
@@ -952,15 +983,15 @@ button,input{font-family:inherit}
     <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;flex:1;min-height:0;align-items:stretch" class="design-grid">
       <div style="display:flex;flex-direction:column;justify-content:center">
         <h2 class="anim">سولوشن،<br>با سفرهٔ یلدا.</h2>
-        <p class="lead anim">سایت سولوشن را زنده در قاب ببینید؛ با تم یلدا داخلش اسکرول کنید.</p>
-        <div class="chiprow anim"><span class="chip cy">live website</span><span class="chip">تم یلدا</span></div>
+        <p class="lead anim">ادیت یلدایی سولوشن؛ صفحهٔ کامل را در قاب مرورگر ببینید و از بالا تا پایین اسکرول کنید.</p>
+        <div class="chiprow anim"><span class="chip cy">full-page screenshot</span><span class="chip">تم یلدا</span></div>
       </div>
       <div class="anim" style="display:flex;flex-direction:column;min-height:0">
         <div class="browser" style="flex:1">
           <div class="browser-hd"><i></i><i></i><i></i><span class="url">https://solutionadsgroup.ir</span></div>
-          <div class="shot" data-scroll><iframe src="https://solutionadsgroup.ir" title="سایت سولوشن" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
+          <div class="shot" data-scroll><img src="assets/solution-full.jpg" alt="اسکرین‌شات کامل صفحهٔ سولوشن با تم یلدا"></div>
         </div>
-        <p class="hint">سایت زندهٔ سولوشن؛ داخل قاب اسکرول کنید — با ⛶ تمام‌صفحه و ⤡ تغییر اندازه.</p>
+        <p class="hint">اسکرین‌شات کامل صفحهٔ سولوشن؛ داخل قاب اسکرول کنید.</p>
       </div>
     </div>
   </div>
@@ -1038,7 +1069,7 @@ button,input{font-family:inherit}
     <p class="lead anim" style="margin:0 auto">بازی حافظهٔ کمپین یلدا؛ شش جفت کارت را پیدا کنید.</p>
     <div class="mem-panel anim" style="width:min(640px,94vw);margin-top:20px">
       <div class="mem-top">
-        <div class="mem-logo">هورنو<i>.</i></div>
+        <div class="mem-logo"><img src="assets/horno-logo.png" alt="هورنو" style="height:30px;width:auto;display:block"></div>
         <button class="mem-restart" id="memRestart" type="button">شروع دوباره</button>
       </div>
       <div class="mem-stats"><span id="memMoves">تعداد حرکت: ۰ از ۲۰</span><span id="memPairs">۰ از ۶ جفت</span></div>
@@ -1052,6 +1083,7 @@ button,input{font-family:inherit}
 <!-- 23 CLOSING -->
 <section class="slide" data-title="پایان — ممنون از تیم فنی">
   <div class="wrap" style="text-align:center;align-items:center">
+    <img class="anim" src="assets/horno-logo.png" alt="هورنو" style="height:52px;width:auto;margin-bottom:14px">
     <div class="kicker anim" style="text-align:center">EXIT_CODE <span class="fa">— پایان ارائه</span></div>
     <h2 class="anim" style="font-size:clamp(2.2rem,5vw,3.8rem)">از ۰ و ۱ شروع کردیم،<br>به <span class="grad">محصول</span> رسیدیم.</h2>
     <p class="lead anim" style="margin:0 auto">آذر را دیدید: دیجی‌مال، های‌فلو، یلدا و میرا. دی را هم خواهید دید: هورنو، پرفورمنس، پیکدونی، ایجنت‌ها، پلتفرم جامع با RabbitMQ و سولوکد. ممنون از تیم فنی هورنو که این‌ها را ساخت.</p>
@@ -1334,7 +1366,7 @@ if(memGrid){
     cloche:'<svg viewBox="0 0 64 64"><path d="M12 42 a20 15 0 0 1 40 0 z" fill="#c3ccd8" stroke="#5c6b7d" stroke-width="2.5"/><circle cx="32" cy="23" r="3.5" fill="#e8a33d"/><rect x="8" y="43" width="48" height="5" rx="2.5" fill="#e8a33d"/><path d="M51 12 l1.7 3.5 3.8.5 -2.7 2.7.6 3.8 -3.4-1.8 -3.4 1.8.6-3.8 -2.7-2.7 3.8-.5z" fill="#f2b544"/></svg>',
     plate:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#e2725b"/><circle cx="32" cy="32" r="16" fill="#fff7ec"/><circle cx="32" cy="32" r="7.5" fill="#f59e0b"/><circle cx="23" cy="40" r="2.6" fill="#3da324"/><circle cx="41" cy="25" r="2.6" fill="#3da324"/></svg>',
     ticket:'<svg viewBox="0 0 64 64"><path d="M10 22 a6 6 0 0 1 6-6 h32 a6 6 0 0 1 6 6 v3 a5 5 0 0 0 0 10 v3 a6 6 0 0 1 -6 6 H16 a6 6 0 0 1 -6-6 v-3 a5 5 0 0 0 0-10 z" fill="#d9043d"/><path d="M47 16 v32" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M28 24 l2.2 4.4 4.8.7 -3.5 3.4.8 4.8 -4.3-2.3 -4.3 2.3.8-4.8 -3.5-3.4 4.8-.7z" fill="#ffd166"/></svg>',
-    horno:'<svg viewBox="0 0 64 64"><path d="M22 14 q-7 6-1 12 q5 5 11 1 M42 30 q7-6 1-12 q-5-5-11-1" fill="none" stroke="#2f6fed" stroke-width="4" stroke-linecap="round"/><text x="32" y="53" text-anchor="middle" font-size="17" font-weight="900" fill="#14201a" font-family="Yekan Bakh,Vazirmatn,sans-serif">هورنو</text></svg>'
+    horno:'<img src="assets/horno-logo.png" alt="هورنو" style="width:84%;height:auto;display:block">'
   };
   var TYPES=Object.keys(ICONS);
   var first=null,second=null,lock=false,moves=0,pairs=0;
