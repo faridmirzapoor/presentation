@@ -430,7 +430,7 @@ button,input{font-family:inherit}
 .out-line{white-space:pre-wrap;word-break:break-word}
 .ascii-out{color:var(--lime);font-family:'JetBrains Mono',monospace;font-size:clamp(.6rem,1.3vw,.78rem);line-height:1.25;white-space:pre;overflow-x:auto;margin:6px 0;text-shadow:0 0 12px rgba(163,230,53,.35)}
 .term-flash{border-color:var(--lime)!important;box-shadow:0 0 44px rgba(163,230,53,.35)!important}
-.code-bit{position:fixed;z-index:80;font-family:'JetBrains Mono',monospace;font-weight:800;pointer-events:none}
+.code-bit{position:fixed;z-index:121;font-family:'JetBrains Mono',monospace;font-weight:800;pointer-events:none}
 
 
 /* ---------- editorial lists: no card boxes, minimal color ---------- */
@@ -507,10 +507,14 @@ button,input{font-family:inherit}
 .mq-strip-logo svg{width:76px;height:auto}
 .mq-strip-logo b{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#ff9a3c}
 .mq-strip-logo small{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted)}
-#hornoSplash{position:fixed;inset:0;z-index:95;display:grid;place-items:center;pointer-events:none}
-#hornoSplash img{width:min(430px,72vw);height:auto;opacity:0;filter:drop-shadow(0 24px 60px rgba(103,232,249,.35))}
-.horno-hue{animation:hornoHue 1.5s linear}
-@keyframes hornoHue{0%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(180deg)}100%{filter:hue-rotate(360deg)}}
+#hornoSplash{position:fixed;inset:0;z-index:120;display:grid;place-content:center;justify-items:center;gap:20px;overflow:hidden;background:radial-gradient(ellipse 95% 75% at 50% 42%,#ffffff 0%,#ffffff 55%,#edf1f6 100%);pointer-events:none;visibility:hidden;clip-path:circle(0% at 50% 50%)}
+#hornoSplash.on{pointer-events:auto}
+#hornoSplash img{width:min(580px,80vw);height:auto;opacity:0;will-change:transform,filter,opacity}
+.horno-ring{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;border:2px solid rgba(46,54,142,.4);opacity:0;pointer-events:none}
+.horno-ring.r2{border-color:rgba(245,158,11,.6)}
+.horno-splash-tag{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:#2e368e;opacity:0}
+#hornoSplash.fallback{transition:clip-path .75s cubic-bezier(.7,0,.3,1)}
+#hornoSplash.fallback img,#hornoSplash.fallback .horno-splash-tag{transition:opacity .5s ease,transform .5s ease}
 @media (max-width:980px){.mq-strip{flex-wrap:wrap;justify-content:center}.yalda-decor{width:118px;bottom:76px}}
 
 @media (max-width:980px){.egrid.c2,.egrid.c3{grid-template-columns:1fr}.erow{grid-template-columns:56px 1fr}.erow-arrow{display:none}}
@@ -1116,7 +1120,7 @@ button,input{font-family:inherit}
 
 </main>
 
-<div id="hornoSplash" aria-hidden="true"><img src="assets/horno-logo.png" alt=""></div>
+<div id="hornoSplash" aria-hidden="true"><span class="horno-ring"></span><span class="horno-ring r2"></span><img src="assets/horno-logo-splash.png" alt=""><span class="horno-splash-tag">system online</span></div>
 
 <nav id="controls" aria-label="کنترل ارائه">
   <button class="navbtn" id="btnPrev" title="اسلاید قبلی (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1556,7 +1560,7 @@ if(coverInput){
   function glyphBurst(){
     if(!window.gsap)return;
     var r=coverTerm.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-    var chars='{}[]<>/;=+*HORNO01$#',colors=['#67e8f9','#a3e635','#ffffff','#e879f9'];
+    var chars='{}[]<>/;=+*HORNO01$#',colors=['#2e368e','#f59e0b','#0284c7','#65a30d'];
     for(var i=0;i<44;i++){
       var s=document.createElement('span');
       s.className='code-bit';
@@ -1574,27 +1578,61 @@ if(coverInput){
       });
     }
   }
+  var hornoBusy=false;
   function hornoEvent(){
+    if(hornoBusy)return;
+    hornoBusy=true;
     window.dispatchEvent(new Event('horno-burst'));
     coverTerm.classList.add('term-flash');
-    setTimeout(function(){coverTerm.classList.remove('term-flash')},1100);
-    var deck=document.getElementById('deck');
-    deck.classList.add('horno-hue');
-    setTimeout(function(){deck.classList.remove('horno-hue')},1550);
+    setTimeout(function(){coverTerm.classList.remove('term-flash')},900);
     glyphBurst();
-    printAscii(120);
-    printLine('✓ root access granted','g',420);
-    printLine('✓ neural boost ×5 — welcome to horno_','g',640);
-    printLine('> launching next slide…','g',900);
+    printAscii(140);
+    printLine('✓ root access granted','g',380);
+    printLine('✓ neural boost ×5 — welcome to horno_','g',560);
+    printLine('> session restored — welcome back','g',2150);
     var splash=document.getElementById('hornoSplash');
     var simg=splash?splash.querySelector('img'):null;
+    var rings=splash?splash.querySelectorAll('.horno-ring'):null;
+    var stag=splash?splash.querySelector('.horno-splash-tag'):null;
+    function cleanup(){
+      if(splash){
+        splash.classList.remove('on','fallback');
+        splash.style.visibility='hidden';
+        splash.style.clipPath='circle(0% at 50% 50%)';
+      }
+      if(window.gsap){
+        if(simg)gsap.set(simg,{clearProps:'all'});
+        if(stag)gsap.set(stag,{clearProps:'all'});
+        if(rings&&rings.length)gsap.set(rings,{clearProps:'all'});
+      }
+      hornoBusy=false;
+    }
     if(splash&&simg&&window.gsap){
-      gsap.timeline({onComplete:function(){next();}})
-        .fromTo(simg,{opacity:0,scale:.5,rotate:-6},{opacity:1,scale:1,rotate:0,duration:.5,ease:'back.out(1.8)'})
-        .to(simg,{scale:1.06,duration:.65,ease:'power1.inOut'})
-        .to(simg,{scale:2.3,opacity:0,duration:.55,ease:'power2.in'});
+      gsap.timeline({onComplete:cleanup})
+        .set(splash,{visibility:'visible',clipPath:'circle(0% at 50% 50%)'})
+        .add(function(){splash.classList.add('on')})
+        .to(splash,{clipPath:'circle(142% at 50% 50%)',duration:.65,ease:'power3.inOut'})
+        .fromTo(simg,{opacity:0,scale:.66,rotate:-5,filter:'blur(16px)'},{opacity:1,scale:1,rotate:0,filter:'blur(0px)',duration:.7,ease:'back.out(1.6)'},'-=.15')
+        .fromTo(rings,{opacity:.6,scale:.35},{opacity:0,scale:2.7,duration:1.05,ease:'power2.out',stagger:.15},'<')
+        .fromTo(stag,{opacity:0,y:12,letterSpacing:'.72em'},{opacity:.85,y:0,letterSpacing:'.42em',duration:.55,ease:'power2.out'},'-=.4')
+        .to(simg,{scale:1.045,duration:.45,ease:'power1.inOut'},'+=.3')
+        .to([simg,stag],{scale:.32,opacity:0,filter:'blur(10px)',duration:.8,ease:'power3.inOut'},'+=.1')
+        .to(splash,{clipPath:'circle(0% at 50% 50%)',duration:.8,ease:'power3.inOut'},'<');
+    }else if(splash&&simg){
+      splash.classList.add('on','fallback');
+      splash.style.visibility='visible';
+      splash.style.clipPath='circle(142% at 50% 50%)';
+      simg.style.opacity='1';
+      if(stag)stag.style.opacity='.85';
+      setTimeout(function(){
+        splash.style.clipPath='circle(0% at 50% 50%)';
+        simg.style.opacity='0';
+        if(rings)for(var ri=0;ri<rings.length;ri++)rings[ri].style.opacity='0';
+        if(stag)stag.style.opacity='0';
+        setTimeout(cleanup,800);
+      },1700);
     }else{
-      setTimeout(function(){next();},1400);
+      hornoBusy=false;
     }
   }
   function gotoTitle(part){
