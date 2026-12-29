@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هورنو — ارائهٔ تیم فنی | از ۰ و ۱ تا محصول</title>
+<meta name="description" content="ارائهٔ تیم فنی هورنو: محصولات آذر و آنچه در دی خواهید دید. دیجی‌مال، های‌فلو، میرا، سولوکد و پلتفرم جامع هورنو با RabbitMQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04060c; --bg2:#070b16; --panel:rgba(13,19,34,.78); --panel2:rgba(18,26,44,.92);
+  --line:rgba(0,229,255,.18); --line2:rgba(148,190,255,.14);
+  --cyan:#00e5ff; --violet:#8b5cff; --lime:#b8ff3c; --pink:#ff4d8d; --amber:#ffb43c;
+  --text:#eaf6ff; --muted:#9db4cc; --muted2:#6d849e;
+  --shadow:0 30px 80px -20px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(1200px 800px at 80% -10%, rgba(139,92,255,.22), transparent 60%),
+             radial-gradient(1000px 700px at 10% 110%, rgba(0,229,255,.14), transparent 55%),
+             linear-gradient(160deg,var(--bg),var(--bg2) 60%,#030409);
+  color:var(--text); font-family:'Vazirmatn',system-ui,sans-serif; overflow:hidden;
+}
+::selection{background:var(--cyan);color:#001018}
+#bg3d{position:fixed;inset:0;z-index:0;opacity:.9}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+.binfield{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;font-family:'JetBrains Mono',monospace}
+.binfield span{position:absolute;color:rgba(0,229,255,.16);animation:binfloat linear infinite;user-select:none}
+@keyframes binfloat{from{transform:translateY(108vh)}to{transform:translateY(-12vh)}}
+
+/* ---------- top bar ---------- */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;pointer-events:none}
+#topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.05rem;letter-spacing:.02em;direction:ltr;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .logo b{color:var(--lime);-webkit-text-fill-color:var(--lime)}
+.brand small{color:var(--muted);font-size:.78rem;border-inline-start:1px solid var(--line2);padding-inline-start:12px}
+.top-actions{display:flex;align-items:center;gap:10px}
+#counter{font-family:'JetBrains Mono',monospace;direction:ltr;color:var(--muted);font-size:.85rem;background:rgba(10,16,28,.7);border:1px solid var(--line2);border-radius:999px;padding:7px 14px}
+#counter b{color:var(--cyan)}
+.tbtn{cursor:pointer;color:var(--text);background:rgba(10,16,28,.7);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-family:inherit;font-size:.8rem;transition:.25s}
+.tbtn:hover{border-color:var(--cyan);color:var(--cyan)}
+#progress{position:fixed;top:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--lime));width:0%;transition:width .5s cubic-bezier(.6,0,.2,1);box-shadow:0 0 12px rgba(0,229,255,.7)}
+
+/* ---------- slides ---------- */
+#deck{position:relative;z-index:2;height:100vh}
+.slide{position:absolute;inset:0;padding:88px 6vw 104px;opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .45s ease,visibility .45s,transform .45s ease;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:scale(1)}
+.wrap{max-width:1300px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-family:'JetBrains Mono',monospace;direction:ltr;text-align:right;color:var(--cyan);font-size:.82rem;letter-spacing:.14em;margin-bottom:14px}
+.kicker .fa{font-family:'Vazirmatn',sans-serif;letter-spacing:0;color:var(--muted)}
+h1{font-size:clamp(2.4rem,5.2vw,4.2rem);font-weight:900;line-height:1.25}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:900;line-height:1.35;margin-bottom:14px}
+h2 .en,.en{font-family:'JetBrains Mono',monospace;font-size:.55em;color:var(--cyan);direction:ltr;display:inline-block;vertical-align:middle;margin-inline-start:.5em;letter-spacing:.06em}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet) 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(1rem,1.5vw,1.22rem);line-height:2;max-width:62ch}
+.lead b{color:var(--text)}
+.term-key{font-family:'JetBrains Mono',monospace;direction:ltr;display:inline-block;background:rgba(0,229,255,.1);border:1px solid var(--line);color:var(--cyan);border-radius:8px;padding:1px 9px;font-size:.82em}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;width:100%}
+.grid2.rev{grid-template-columns:.95fr 1.05fr}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+.chiprow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{font-size:.85rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(13,19,34,.7);color:var(--muted)}
+.chip b{color:var(--text)}
+.chip.hot{border-color:rgba(184,255,60,.45);color:var(--lime);background:rgba(184,255,60,.07)}
+.chip.cy{border-color:rgba(0,229,255,.4);color:var(--cyan)}
+
+.cards{display:grid;gap:16px}
+.cards.c2{grid-template-columns:1fr 1fr}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:22px;backdrop-filter:blur(10px);transition:.3s;position:relative}
+.card:hover{border-color:rgba(0,229,255,.45);transform:translateY(-3px)}
+.card .ic{font-family:'JetBrains Mono',monospace;direction:ltr;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(139,92,255,.18));color:var(--cyan);border:1px solid var(--line)}
+.card h3{font-size:1.08rem;font-weight:800;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem;line-height:1.9}
+.card p b{color:#d6ecff}
+.num{font-family:'JetBrains Mono',monospace;direction:ltr;font-size:2.2rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--cyan);opacity:.9;line-height:1}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;padding:7px 14px;border-radius:999px}
+.badge.lime{background:rgba(184,255,60,.12);color:var(--lime);border:1px solid rgba(184,255,60,.4)}
+.badge.cy{background:rgba(0,229,255,.1);color:var(--cyan);border:1px solid rgba(0,229,255,.35)}
+.badge.pk{background:rgba(255,77,141,.12);color:#ff8ab5;border:1px solid rgba(255,77,141,.4)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* terminal */
+.term{background:#05080f;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);direction:ltr;text-align:left}
+.term-hd{display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line2)}
+.term-hd i{width:12px;height:12px;border-radius:50%}
+.term-hd i:nth-child(1){background:#ff5f57}.term-hd i:nth-child(2){background:#febc2e}.term-hd i:nth-child(3){background:#28c840}
+.term-hd span{margin-left:10px;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)}
+.term-bd{padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:.88rem;line-height:2.05;color:#bfe9ff;min-height:170px}
+.term-bd .g{color:var(--lime)} .term-bd .c{color:var(--cyan)} .term-bd .v{color:#c4a8ff} .term-bd .d{color:#5f7896}
+.caret::after{content:"▋";color:var(--lime);animation:pulse 1s infinite}
+
+/* browser mockup */
+.browser{background:#0a0f1c;border:1px solid var(--line2);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0}
+.browser-hd{display:flex;align-items:center;gap:7px;padding:11px 16px;background:rgba(255,255,255,.045);border-bottom:1px solid var(--line2)}
+.browser-hd i{width:11px;height:11px;border-radius:50%}
+.browser-hd i:nth-child(1){background:#ff5f57}.browser-hd i:nth-child(2){background:#febc2e}.browser-hd i:nth-child(3){background:#28c840}
+.url{margin-inline-start:10px;flex:1;font-family:'JetBrains Mono',monospace;direction:ltr;text-align:left;font-size:.72rem;color:var(--muted);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:8px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{overflow-y:auto;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:var(--cyan) transparent}
+.shot::-webkit-scrollbar{width:6px}.shot::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
+.shot img{width:100%;display:block}
+.shot iframe{width:100%;height:100%;min-height:380px;border:0;display:block;background:#fff}
+.hint{font-size:.75rem;color:var(--muted2);margin-top:10px;text-align:center}
+.hint .term-key{font-size:.95em}
+
+/* phone mockup (Digimal) */
+.phone{width:min(340px,86vw);margin:0 auto;background:#0a0f1c;border:1px solid var(--line);border-radius:38px;padding:14px;box-shadow:var(--shadow)}
+.phone .scr{background:linear-gradient(180deg,#0d1526,#090e1a);border-radius:28px;overflow:hidden;border:1px solid var(--line2)}
+.phone .notch{width:110px;height:22px;background:#000;border-radius:0 0 14px 14px;margin:0 auto}
+.dg-hd{padding:14px 18px 8px}
+.dg-hd .t{font-weight:900;font-size:1.15rem}
+.dg-hd .s{color:var(--muted);font-size:.72rem}
+.dg-search{margin:10px 18px;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:12px;padding:9px 12px;color:var(--muted2);font-size:.78rem}
+.dg-cats{display:flex;gap:7px;padding:2px 18px 12px;flex-wrap:wrap}
+.dg-cats span{font-size:.7rem;padding:5px 11px;border-radius:999px;background:rgba(0,229,255,.1);color:var(--cyan);border:1px solid rgba(0,229,255,.25)}
+.dg-cats span:first-child{background:var(--cyan);color:#00202b;font-weight:800}
+.dg-card{margin:0 18px 12px;background:rgba(255,255,255,.045);border:1px solid var(--line2);border-radius:16px;padding:12px;display:flex;gap:11px;align-items:center}
+.dg-thumb{width:52px;height:52px;border-radius:13px;flex:none;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:800;color:#05131c}
+.dg-card .n{font-size:.85rem;font-weight:700}
+.dg-card .m{font-size:.68rem;color:var(--muted)}
+.dg-card .p{font-size:.72rem;color:var(--lime);font-weight:800;margin-inline-start:auto;white-space:nowrap}
+.dg-map{margin:2px 18px 16px;height:74px;border-radius:16px;border:1px solid rgba(0,229,255,.3);position:relative;background:
+  radial-gradient(circle at 25% 60%,rgba(0,229,255,.5) 0 4px,transparent 5px),
+  radial-gradient(circle at 62% 30%,rgba(255,77,141,.55) 0 4px,transparent 5px),
+  radial-gradient(circle at 80% 72%,rgba(184,255,60,.5) 0 4px,transparent 5px),
+  linear-gradient(35deg,transparent 46%,rgba(148,190,255,.25) 47%,rgba(148,190,255,.25) 50%,transparent 51%),
+  linear-gradient(-20deg,transparent 60%,rgba(148,190,255,.2) 61%,rgba(148,190,255,.2) 63%,transparent 64%),
+  #0a1220}
+.dg-map span{position:absolute;bottom:7px;inset-inline-start:11px;font-size:.66rem;color:var(--cyan)}
+
+/* kanban */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kcol{background:rgba(9,14,26,.85);border:1px solid var(--line2);border-radius:18px;padding:14px;min-height:330px}
+.kcol h4{font-size:.9rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.kcol h4 i{width:9px;height:9px;border-radius:50%}
+.ktask{background:linear-gradient(160deg,#141e33,#0e1626);border:1px solid var(--line2);border-radius:13px;padding:12px 13px;margin-bottom:10px;font-size:.82rem;cursor:pointer;transition:.25s}
+.ktask:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.ktask small{display:block;color:var(--muted);margin-top:4px;font-size:.7rem;line-height:1.7}
+.ktask .tag{font-family:'JetBrains Mono',monospace;direction:ltr;font-size:.62rem;color:var(--violet);letter-spacing:.08em}
+.ktask.done{opacity:.65;border-color:rgba(184,255,60,.4)}
+.ktask.done .tag{color:var(--lime)}
+
+/* chat */
+.chat{background:#0a0f1c;border:1px solid var(--line2);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.chat-hd{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line2);padding-bottom:14px;margin-bottom:16px}
+.avatar{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:800;color:#03121c;font-size:1.1rem}
+.bubble{max-width:82%;padding:11px 15px;border-radius:17px;font-size:.9rem;line-height:1.85;margin-bottom:11px}
+.bubble.user{background:#1b2947;border:1px solid var(--line2);border-end-start-radius:4px;margin-inline-start:auto}
+.bubble.bot{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);border-end-end-radius:4px}
+.bubble small{display:block;color:var(--muted);font-size:.7rem;margin-top:3px}
+.typing{display:inline-flex;gap:5px;padding:12px 16px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.25);border-radius:17px;border-end-end-radius:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:ty 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+
+/* dashboard bars */
+.bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;height:100%;justify-content:flex-end}
+.bar .fill{width:100%;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,var(--cyan),var(--violet));box-shadow:0 0 18px rgba(0,229,255,.35);height:4%}
+.bar span{font-size:.68rem;color:var(--muted)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:6px}
+.kpi .k{background:rgba(9,14,26,.85);border:1px solid var(--line2);border-radius:16px;padding:16px;text-align:center}
+.kpi .k b{font-family:'JetBrains Mono',monospace;direction:ltr;font-size:1.5rem;color:var(--cyan);display:block}
+.kpi .k span{font-size:.75rem;color:var(--muted)}
+
+/* rabbitmq diagram */
+.diagram{background:var(--panel);border:1px solid var(--line2);border-radius:24px;padding:26px;backdrop-filter:blur(10px)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;direction:ltr}
+.flow .side{display:flex;flex-direction:column;gap:12px}
+.fnode{background:#0c1322;border:1px solid var(--line2);border-radius:14px;padding:11px 14px;font-size:.82rem;text-align:center}
+.fnode b{display:block;font-size:.88rem}
+.fnode span{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted);direction:ltr}
+.wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--cyan) 0 9px,transparent 9px 18px);opacity:.75;position:relative;overflow:visible}
+.wire::after{content:"";position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime);transform:translate(-50%,-50%);animation:packet 1.8s linear infinite}
+@keyframes packet{from{left:0}to{left:100%}}
+.rabbit-card{text-align:center;direction:ltr}
+.rabbit-card .rmq{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.05rem;color:var(--pink);margin-top:2px}
+.rabbit-card small{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:.66rem;letter-spacing:.14em}
+#rabbitSvg{width:190px;height:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.ear{transform-origin:50% 92%}
+@keyframes earwig{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-7deg)}96%{transform:rotate(5deg)}}
+
+/* agent network */
+.net{position:relative;height:400px;background:var(--panel);border:1px solid var(--line2);border-radius:24px;overflow:hidden}
+.net svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);background:#0c1322;border:1px solid rgba(0,229,255,.4);border-radius:14px;padding:9px 14px;font-size:.78rem;white-space:nowrap;box-shadow:0 0 18px rgba(0,229,255,.12)}
+.node.core{background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(139,92,255,.2));font-weight:800;border-color:var(--cyan)}
+.node i{font-family:'JetBrains Mono',monospace;font-style:normal;direction:ltr;color:var(--cyan);font-size:.65rem;display:block}
+
+/* game */
+.game-arena{position:relative;height:400px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:
+  radial-gradient(600px 300px at 50% 115%,rgba(255,45,85,.28),transparent 60%),
+  linear-gradient(180deg,#081020,#0a0d1c);cursor:none;direction:ltr}
+.drop{position:absolute;top:-40px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.9rem;transform:translateX(-50%);text-shadow:0 0 16px currentColor}
+.drop.good{color:var(--lime)} .drop.bad{color:#ff5470}
+.basket{position:absolute;bottom:16px;width:104px;height:52px;transform:translateX(-50%);
+  background:linear-gradient(180deg,#a33c54,#6d1830);border:2px solid #ff8fab;border-top:0;border-radius:8px 8px 26px 26px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.basket::before{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ff7d9c,#c21847 65%)}
+.game-hud{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.gbtn{cursor:pointer;font-family:inherit;font-weight:800;font-size:.9rem;padding:11px 24px;border-radius:999px;border:1px solid rgba(184,255,60,.5);background:rgba(184,255,60,.12);color:var(--lime);transition:.25s}
+.gbtn:hover{background:var(--lime);color:#122600}
+.gstat{font-family:'JetBrains Mono',monospace;direction:ltr;background:rgba(10,16,28,.8);border:1px solid var(--line2);border-radius:999px;padding:8px 16px;color:var(--muted);font-size:.85rem}
+.gstat b{color:var(--cyan)}
+.game-over{position:absolute;inset:0;display:none;place-items:center;background:rgba(3,6,12,.72);backdrop-filter:blur(3px);text-align:center;z-index:5}
+.game-over.show{display:grid}
+.game-over h3{font-size:1.6rem;margin-bottom:8px}
+.game-over p{font-family:'JetBrains Mono',monospace;direction:ltr;color:var(--cyan)}
+
+/* divider */
+.divider-num{font-family:'JetBrains Mono',monospace;direction:ltr;font-size:clamp(6rem,16vw,13rem);font-weight:800;line-height:.9;color:transparent;-webkit-text-stroke:2px rgba(0,229,255,.5);text-shadow:none;opacity:.85}
+.comment{font-family:'JetBrains Mono',monospace;direction:ltr;text-align:right;color:#4d7a68}
+.comment::before{content:"// "}
+
+/* bottom controls */
+#controls{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;direction:ltr;background:rgba(7,11,20,.82);border:1px solid var(--line2);border-radius:999px;padding:8px 10px;backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.navbtn{cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(0,229,255,.08);color:var(--cyan);display:grid;place-items:center;transition:.25s}
+.navbtn:hover{background:var(--cyan);color:#00202b;box-shadow:0 0 22px rgba(0,229,255,.6)}
+.navbtn:disabled{opacity:.3;cursor:default;box-shadow:none;background:transparent}
+.navbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#slideTitle{font-size:.8rem;color:var(--muted);min-width:170px;text-align:center;direction:rtl}
+#slideTitle b{color:var(--text);display:block;font-size:.85rem}
+.keys-hint{position:fixed;bottom:24px;inset-inline-start:22px;z-index:55;font-family:'JetBrains Mono',monospace;direction:ltr;font-size:.68rem;color:var(--muted2)}
+.keys-hint kbd{background:rgba(255,255,255,.07);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:2px 7px;font-family:inherit}
+
+/* overview */
+#overview{position:fixed;inset:0;z-index:90;background:rgba(3,5,10,.94);backdrop-filter:blur(10px);display:none;padding:90px 6vw 40px;overflow-y:auto}
+#overview.open{display:block}
+#overview h2{margin-bottom:22px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ov-item{cursor:pointer;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:18px;text-align:right;font-family:inherit;color:var(--text);transition:.25s}
+.ov-item:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.ov-item .no{font-family:'JetBrains Mono',monospace;direction:ltr;color:var(--cyan);font-size:.8rem;display:block;margin-bottom:8px}
+.ov-item.cur{border-color:var(--lime);background:rgba(184,255,60,.07)}
+
+.big-bin{font-family:'JetBrains Mono',monospace;direction:ltr;letter-spacing:.3em;color:rgba(0,229,255,.35);font-size:.9rem;word-break:break-all;line-height:2}
+.gallery-note{font-size:.8rem;color:var(--muted2);margin-top:12px}
+.open-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--cyan);text-decoration:none;font-size:.88rem;font-weight:700;border:1px solid var(--line);padding:10px 20px;border-radius:999px;transition:.25s}
+.open-link:hover{background:var(--cyan);color:#00202b}
+.open-link .mono{font-family:'JetBrains Mono',monospace;direction:ltr;font-size:.78rem}
+
+@media (max-width:980px){
+  .grid2,.grid2.rev{grid-template-columns:1fr;gap:26px}
+  .slide{overflow-y:auto;padding-top:96px}
+  .wrap{justify-content:flex-start}
+  .cards.c3,.board,.kpi{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .wire{width:4px;height:34px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--cyan) 0 9px,transparent 9px 18px)}
+  .wire::after{animation:packetv 1.8s linear infinite}
+  @keyframes packetv{from{top:0}to{top:100%}}
+  .keys-hint{display:none}
+  #slideTitle{min-width:110px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg3d"></canvas>
+<div class="binfield" id="binfield" aria-hidden="true"></div>
+<div class="vignette"></div>
+<div id="progress"></div>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="logo" dir="ltr">HORNO<b>_</b>&gt;_</span>
+    <small>ارائهٔ تیم فنی هورنو</small>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="btnOverview" title="نمای کلی همهٔ اسلایدها (O)">☰ نمای کلی</button>
+    <button class="tbtn" id="btnFull" title="تمام‌صفحه (F)">⛶ تمام‌صفحه</button>
+    <span id="counter"><b id="curNo">01</b> / <span id="totNo">23</span></span>
+  </div>
+</header>
+
+<main id="deck">
+
+<!-- 01 COVER -->
+<section class="slide" data-title="کاور — از ۰ و ۱ تا محصول">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <div class="kicker anim">HORNO // TECH_TEAM <span class="fa">— گزارش کار تیم فنی</span></div>
+        <h1 class="anim">از <span class="grad">۰ و ۱</span>،<br>محصول می‌سازیم.</h1>
+        <p class="lead anim" style="margin-top:18px">در آذر چند محصول را لانچ کردیم و یک کمپین را از صفر تا اجرا چیدیم. در دی، پلتفرم‌هایی را می‌بینید که روی همین زیرساخت سوار می‌شوند؛ از سایت جدید هورنو تا <b>سولوکد</b> و پلتفرم جامع هورنو.</p>
+        <div class="chiprow anim">
+          <span class="chip hot"><b>آذر:</b> دیجی‌مال • های‌فلو • یلدا • میرا</span>
+          <span class="chip cy"><b>دی:</b> هورنو • پرفورمنس • پیکدونی • ایجنت‌ها • سولوکد</span>
+        </div>
+      </div>
+      <div class="anim">
+        <div class="term">
+          <div class="term-hd"><i></i><i></i><i></i><span>horno@tech: ~/presentation</span></div>
+          <div class="term-bd">
+            <div><span class="d">$</span> whoami</div>
+            <div class="g">horno-tech-team</div>
+            <div><span class="d">$</span> ./run --season<span class="v"> azar</span></div>
+            <div><span class="c">✓ digimal</span> <span class="d">MVP shipped</span></div>
+            <div><span class="c">✓ hiflow</span> <span class="d">v1 shipped</span></div>
+            <div><span class="c">✓ yalda-campaign</span> <span class="d">first run</span></div>
+            <div><span class="c">✓ mira</span> <span class="d">live on solution</span></div>
+            <div><span class="d">$</span> ./run --season<span class="v"> dey</span> <span class="caret"></span></div>
+          </div>
+        </div>
+        <p class="big-bin" style="margin-top:18px">01001000 01101111 01110010 01101110 01101111</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ROADMAP -->
+<section class="slide" data-title="نقشهٔ راه ارائه">
+  <div class="wrap">
+    <div class="kicker anim">ROADMAP <span class="fa">— در این ارائه چه می‌بینید</span></div>
+    <h2 class="anim">دو فصل، یک مسیر</h2>
+    <div class="cards c2 anim">
+      <div class="card">
+        <div class="num">01</div>
+        <h3 style="margin-top:14px">آذر — ساخته شد و لانچ شد</h3>
+        <p>دیجی‌مال با معماری Microservice، نسخهٔ اول های‌فلو با ایجنت‌های تیم محتوا، کمپین یلدای هورنو و میرا؛ گفت‌وگوی هوشمند روی سایت سولوشن.</p>
+        <div class="chiprow"><span class="chip">دیجی‌مال</span><span class="chip">های‌فلو</span><span class="chip">کمپین یلدا</span><span class="chip">میرا</span></div>
+      </div>
+      <div class="card">
+        <div class="num" style="-webkit-text-stroke-color:var(--lime)">02</div>
+        <h3 style="margin-top:14px">دی — آنچه خواهید دید</h3>
+        <p>سایت جدید هورنو، پلتفرم پرفورمنس، مارکت‌پلیس پیکدونی، پلتفرم ایجنت‌ها، پلتفرم جامع هورنو با RabbitMQ و سولوکد؛ ترمینال کدنویسی هوشمندی که پروژه را می‌خواند.</p>
+        <div class="chiprow"><span class="chip hot">سولوکد</span><span class="chip">پلتفرم جامع</span><span class="chip">پیکدونی</span><span class="chip">و سورپرایزها</span></div>
+      </div>
+    </div>
+    <p class="gallery-note anim">در انتها هم سراغ دیزاین‌ها می‌رویم: سولوشن و هایکا با تم یلدا، لندینگ تعاملی الماس‌جین و بازی کمپین یلدا.</p>
+  </div>
+</section>
+
+<!-- 03 DIVIDER AZAR -->
+<section class="slide" data-title="فصل اول — آذر">
+  <div class="wrap">
+    <div class="divider-num anim">01</div>
+    <p class="comment anim" style="margin-top:10px">chapter_01 = "azar"</p>
+    <h2 class="anim" style="margin-top:12px">فصل یک: <span class="grad">آذر</span></h2>
+    <p class="lead anim">چهار خروجی، یک ماه. از یک MVP روی Microservice تا یک کمپین که همهٔ تیم‌های هورنو را دور یک هدف جمع کرد.</p>
+    <div class="chiprow anim">
+      <span class="chip cy">digimal</span><span class="chip">hiflow</span><span class="chip">yalda_campaign</span><span class="chip">mira</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 DIGIMAL -->
+<section class="slide" data-title="دیجی‌مال — هاب دیجیتال مال‌ها">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <div class="kicker anim">DIGIMAL <span class="fa">— هاب دیجیتال مال‌های شهر</span></div>
+        <h2 class="anim">قبل از رفتن به مال،<br>همه‌چیز را می‌بینی.</h2>
+        <p class="lead anim">کاربر فروشگاه‌ها و دسته‌بندی‌ها را پیدا می‌کند، محصول و خدمت هر کسب‌وکار را با قیمت می‌بیند، کمپین و مسیر خرید چندمرحله‌ای را دنبال می‌کند و با نقشهٔ تعاملی طبقات دقیقاً می‌داند هر واحد کجاست. خرید آنلاین و ارسال ندارد؛ همه‌چیز برای <b>خرید حضوری</b> طراحی شده و کسب‌وکارها با جایگاه ویژهٔ اسپانسرشده بیشتر دیده می‌شوند.</p>
+        <div class="chiprow anim">
+          <span class="badge lime"><span class="dot"></span> نسخهٔ MVP لانچ شد</span>
+          <span class="badge cy">اولین Microservice هورنو</span>
+        </div>
+        <div class="cards c3 anim" style="margin-top:18px">
+          <div class="card" style="padding:16px"><h3 style="font-size:.95rem">اکسپلور ویدیویی</h3><p>ویدیوهای مال و ویدیوهای اختصاصی فروشگاه‌ها برای کشف مال</p></div>
+          <div class="card" style="padding:16px"><h3 style="font-size:.95rem">رویدادها و کمپین‌ها</h3><p>کاربر از اتفاق‌های مال زودتر باخبر می‌شود</p></div>
+          <div class="card" style="padding:16px"><h3 style="font-size:.95rem">سرویس‌های مستقل</h3><p>کاتالوگ، فروشگاه، کمپین، رویداد، رسانه و نقشه؛ جدا و مستقل</p></div>
+        </div>
+      </div>
+      <div class="anim">
+        <div class="phone">
+          <div class="scr">
+            <div class="notch"></div>
+            <div class="dg-hd"><div class="t">دیجی‌مال</div><div class="s">مال‌های شهر را از همین‌جا کشف کن</div></div>
+            <div class="dg-search">دنبال چه چیزی می‌گردی؟</div>
+            <div class="dg-cats"><span>همه</span><span>پوشاک</span><span>رستوران</span><span>کافه</span><span>خدمات</span></div>
+            <div class="dg-card"><div class="dg-thumb" style="background:linear-gradient(135deg,#00e5ff,#7dd7ff)">A</div><div><div class="n">فروشگاه پوشاک آلفا</div><div class="m">طبقهٔ همکف • واحد ۱۲</div></div><div class="p">از ۸۹۰ هزار تومان</div></div>
+            <div class="dg-card"><div class="dg-thumb" style="background:linear-gradient(135deg,#ffb43c,#ff7d5c)">B</div><div><div class="n">کافه برگ</div><div class="m">طبقهٔ یک • روبه‌روی آسانسور</div></div><div class="p">منوی روز</div></div>
+            <div class="dg-map"><span>نقشهٔ تعاملی طبقات</span></div>
+          </div>
+        </div>
+        <p class="hint">ماکاپ رابط دیجی‌مال — اسکرین‌شات واقعی در بخش دیزاین‌ها جای این قاب می‌نشیند.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 HIFLOW -->
+<section class="slide" data-title="های‌فلو — مدیریت پروژهٔ تیم محتوا">
+  <div class="wrap">
+    <div class="kicker anim">HIFLOW <span class="fa">— مدیریت پروژه برای تیم‌های مارکتینگ و محتوا</span></div>
+    <div class="grid2 rev">
+      <div class="anim">
+        <div class="board" style="direction:rtl">
+          <div class="kcol" data-col="0">
+            <h4><i style="background:var(--violet)"></i> ایده</h4>
+            <div class="ktask">کمپین تابستانه<small>بریف اولیه از مشتری</small><span class="tag">BRIEF</span></div>
+            <div class="ktask">ریلز معرفی محصول<small>اسکریپت و اسکچ صحنه</small><span class="tag">VIDEO</span></div>
+          </div>
+          <div class="kcol" data-col="1">
+            <h4><i style="background:var(--cyan)"></i> در حال تولید</h4>
+            <div class="ktask">کپشن و کپی تبلیغ<small>نسخهٔ اول کپی‌رایتر</small><span class="tag">COPY</span></div>
+            <div class="ktask">طرح کاور<small>طراح گرافیک</small><span class="tag">DESIGN</span></div>
+          </div>
+          <div class="kcol" data-col="2">
+            <h4><i style="background:var(--lime)"></i> انتشار</h4>
+            <div class="ktask done">پست اینستاگرام<small>منتشر شد • تأیید مدیر</small><span class="tag">DONE</span></div>
+          </div>
+        </div>
+        <p class="hint">روی هر تسک کلیک کنید تا به ستون بعدی برود.</p>
+      </div>
+      <div>
+        <h2 class="anim">همهٔ مشتری‌ها و پروژه‌ها،<br>در یک پنل.</h2>
+        <p class="lead anim">تیم‌های مارکتینگ معمولاً هم‌زمان چند مشتری و کمپین دارند. در های‌فلو هر کدام یک پروژه است و کار از ایده تا انتشار قدم‌به‌قدم جلو می‌رود. بخش اعضا و ظرفیت، تقسیم کار را ساده می‌کند و اعلان‌ها تیم را در جریان رویدادها نگه می‌دارند.</p>
+        <div class="chiprow anim">
+          <span class="badge lime"><span class="dot"></span> نسخهٔ اول لانچ شده</span>
+          <span class="chip">مشتری‌ها</span><span class="chip">پروژه‌ها</span><span class="chip">تسک‌ها</span><span class="chip">اعضا و ظرفیت</span><span class="chip">اعلان‌ها</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 HIFLOW AGENTS -->
+<section class="slide" data-title="های‌فلو — ایجنت‌ها و شخصی‌سازی">
+  <div class="wrap">
+    <div class="kicker anim">HIFLOW // AGENTS <span class="fa">— ایجنت‌ها، دستیار تیم محتوا</span></div>
+    <h2 class="anim">ایجنت‌ها کار را شروع می‌کنند.<br>تصمیم نهایی با تیم است.</h2>
+    <div class="cards c3 anim" style="margin-top:8px">
+      <div class="card"><div class="ic">01</div><h3>اسکچ صحنه</h3><p>ایجنت برای کارگردان هنری اسکچ صحنه می‌زند تا ایده پیش از تولید دیده شود و تصمیم درباره‌اش راحت‌تر شود.</p></div>
+      <div class="card"><div class="ic">02</div><h3>تحلیل پیج و عملکرد</h3><p>پیج و عملکرد محتوا بررسی می‌شود تا تیم بداند کدام محتوا بهتر جواب داده و کجا باید تغییر کند.</p></div>
+      <div class="card"><div class="ic">03</div><h3>کپی‌رایتینگ</h3><p>از ایدهٔ اولیه تا متن کپشن و تبلیغ، ایجنت‌ها در تولید کپی کمک می‌کنند و وقت تیم برای خلاقیت و کیفیت می‌ماند.</p></div>
+    </div>
+    <div class="card anim" style="margin-top:18px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <h3>شخصی‌سازی، به اندازهٔ ساختار هر تیم</h3>
+        <p>نقش‌ها از تنظیمات پنل تعریف می‌شوند: کارگردان هنری، کپی‌رایتر، طراح، ادمین. هر کس می‌داند چه کاری با اوست و مدیر، تصویر روشنی از وضعیت پروژه‌ها دارد.</p>
+      </div>
+      <div class="chiprow" style="margin-top:0">
+        <span class="chip cy">کارگردان هنری</span><span class="chip">کپی‌رایتر</span><span class="chip">طراح</span><span class="chip">ادمین</span>
+      </div>
+    </div>
+    <p class="gallery-note anim">چشم‌انداز های‌فلو: ایجنت‌ها عمیق‌تر داخل گردش‌کار تیم محتوا می‌نشینند و از ساخت ایده تا انتشار، کنار تیم می‌مانند.</p>
+  </div>
+</section>
+
+<!-- 07 YALDA GOALS -->
+<section class="slide" data-title="کمپین یلدا — اهداف">
+  <div class="wrap">
+    <div class="kicker anim">YALDA_CAMPAIGN <span class="fa">— برای اولین بار در امسال</span></div>
+    <h2 class="anim">یلدا؛ وقتی همهٔ بخش‌های هورنو<br>یک هدف مشترک پیدا کردند.</h2>
+    <div class="cards c2 anim" style="margin-top:8px">
+      <div class="card"><div class="ic">A</div><h3>معرفی هورنو <span class="en">AWARENESS</span></h3><p>کمپین یلدا اولین قدم جدی برای دیده‌شدن برند هورنو بود؛ یک روایت واحد که انرژی همهٔ تیم‌ها را یک‌جا جمع کرد.</p></div>
+      <div class="card"><div class="ic">B</div><h3>گسترش خدمات در هایکا</h3><p>ساختن فروشگاه ابزارهای دیجیتال مارکتینگ در هایکا و آوردن خدمات هورنو به یک ویترین مشخص.</p></div>
+      <div class="card"><div class="ic">C</div><h3>جمع‌آوری لید با گیمیفیکیشن</h3><p>کسب‌وکارها با بازی کمپین وارد مسیر می‌شوند و لید جمع می‌شود؛ بدون تبلیغ خشک‌وخالی.</p></div>
+      <div class="card"><div class="ic">D</div><h3>چرخهٔ همکاری بین مشتری‌ها</h3><p>مجموعه‌هایی که با هورنو قرارداد دارند به هم وصل می‌شوند و از ظرفیت یکدیگر استفاده می‌کنند.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 YALDA ACTIONS -->
+<section class="slide" data-title="کمپین یلدا — اقدامات انجام‌شده">
+  <div class="wrap">
+    <div class="kicker anim">YALDA // EXECUTION <span class="fa">— اقدامات انجام‌شده</span></div>
+    <h2 class="anim">چهار کاری که کمپین را<br>از ایده به اجرا رساند</h2>
+    <div class="cards c2 anim" style="margin-top:6px">
+      <div class="card"><div class="num">1</div><h3 style="margin-top:10px">تبدیل اهداف پراکنده به یک استراتژی مشترک</h3><p>برندینگ، فروش، توسعهٔ محصول و جذب مشتری در قالب یک کمپین واحد به هم وصل شدند.</p></div>
+      <div class="card"><div class="num">2</div><h3 style="margin-top:10px">هم‌افزایی بین واحدهای سازمانی</h3><p>ظرفیت چند تیم به یک خروجی مشترک رسید، به‌جای فعالیت‌های جزیره‌ای هر واحد.</p></div>
+      <div class="card"><div class="num">3</div><h3 style="margin-top:10px">اتصال بازاریابی به توسعهٔ کسب‌وکار</h3><p>کمپین علاوه بر دیده‌شدن، مسیر فروش، لیدسازی و همکاری تجاری ساخت.</p></div>
+      <div class="card"><div class="num">4</div><h3 style="margin-top:10px">مدیریت اجرای یک پروژهٔ چندبخشی</h3><p>افراد، منابع، زمان‌بندی و خروجی‌ها برای یک هدف مشترک هم‌راستا شدند.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 MIRA -->
+<section class="slide" data-title="میرا — گفت‌وگوی هوشمند">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <div class="kicker anim">MIRA <span class="fa">— دستیار گفت‌وگوی هوشمند سولوشن</span></div>
+        <h2 class="anim">مکالمه‌ای سریع که مشتری را<br>به خرید می‌رساند.</h2>
+        <p class="lead anim">میرا بر اساس اطلاعات واقعی کسب‌وکار سولوشن گفت‌وگو می‌کند؛ آنی و سریع جواب می‌دهد و مشتری را قدم‌به‌قدم به سمت خرید خدمات سولوشن هدایت می‌کند. سرعت پاسخ و پایداری آن به مکالمهٔ انسانی نزدیک است.</p>
+        <div class="chiprow anim">
+          <span class="chip cy">گفت‌وگوی آنی</span><span class="chip">هدایت داخل صفحات سایت</span><span class="chip">ثبت درخواست و لید در فرم مجزا</span>
+          <span class="chip">اتصال به سایت سولوشن</span><span class="chip hot">Large Scale</span>
+        </div>
+      </div>
+      <div class="chat anim">
+        <div class="chat-hd">
+          <div class="avatar">M</div>
+          <div><b>میرا</b><div style="font-size:.72rem;color:var(--lime)">آنلاین • پاسخ در لحظه</div></div>
+          <span class="term-key" style="margin-inline-start:auto">chat://solution</span>
+        </div>
+        <div class="bubble user anim">سلام، برای تبلیغ کسب‌وکارم چه گزینه‌ای دارید؟<small>کاربر سایت سولوشن</small></div>
+        <div class="bubble bot anim">سلام. بر اساس شهر و نوع کسب‌وکارتان چند جایگاه مناسب پیدا می‌کنم. می‌خواهید تعرفه‌ها را در صفحهٔ مربوط نمایش دهم؟<small>میرا</small></div>
+        <div class="bubble user anim">بله، و یک درخواست هم ثبت کنید تا تماس بگیرند.</div>
+        <div class="bubble bot anim">انجام شد؛ درخواست در فرم مجزا ثبت شد و تیم فروش پیگیر می‌شود.<small>لید ثبت شد ✓</small></div>
+        <div class="typing anim" style="margin-top:4px"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 DIVIDER DEY -->
+<section class="slide" data-title="فصل دوم — دی، آنچه خواهید دید">
+  <div class="wrap">
+    <div class="divider-num anim" style="-webkit-text-stroke-color:rgba(184,255,60,.6)">02</div>
+    <p class="comment anim" style="margin-top:6px">chapter_02 = "dey" # what_you_will_see</p>
+    <h2 class="anim" style="margin-top:12px">فصل دو: <span class="grad">دی</span></h2>
+    <p class="lead anim">آنچه خواهید دید، روی همان تجربهٔ آذر بنا شده: Microservice جدی‌تر، ایجنت‌های بیشتر و یک پلتفرم جامع که همه را به هم وصل می‌کند.</p>
+    <div class="chiprow anim">
+      <span class="chip">سایت هورنو</span><span class="chip">پرفورمنس</span><span class="chip">پیکدونی</span><span class="chip">پلتفرم ایجنت‌ها</span><span class="chip cy">پلتفرم جامع + RabbitMQ</span><span class="chip hot">سولوکد</span>
+    </div>
+  </div>
+</section>
+
+<!-- 11 HORNO SITE -->
+<section class="slide" data-title="سایت جدید هورنو">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <div class="kicker anim">HORNO.COM <span class="fa">— برندینگ کل شرکت</span></div>
+        <h2 class="anim">آنچه خواهید دید…<br>خانهٔ جدید هورنو.</h2>
+        <p class="lead anim">سایت جدید هورنو جایی است که برند کل شرکت یک‌جا دیده می‌شود؛ از محصولات و خدمات تا روایت تیم‌ها. فعلاً در قاب «به‌زودی» هستیم، اما همین قاب، اولین تیزر آن است.</p>
+        <div class="chiprow anim"><span class="badge pk"><span class="dot"></span> در حال آماده‌سازی</span><span class="chip">برندینگ یکپارچهٔ شرکت</span></div>
+      </div>
+      <div class="anim">
+        <div class="browser" style="height:min(52vh,520px)">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">horno — coming soon</span></div>
+          <div class="shot"><img src="assets/horno-comingsoon.jpg" alt="تیزر سایت جدید هورنو"></div>
+        </div>
+        <p class="hint">اسکرین‌شات تیزر سایت هورنو</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 PERFORMANCE -->
+<section class="slide" data-title="پلتفرم پرفورمنس مارکتینگ">
+  <div class="wrap">
+    <div class="grid2 rev">
+      <div class="anim">
+        <div class="kpi">
+          <div class="k"><b><span data-count="25">0</span>+</b><span>ایجنت مستقل و وابسته</span></div>
+          <div class="k"><b>SEO</b><span>ایجنتیک مخصوص سئو</span></div>
+          <div class="k"><b><span data-count="100">0</span>%</b><span>داشبورد به تفکیک هر پروژه</span></div>
+        </div>
+        <div class="card" style="padding:18px 20px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:.9rem">داشبورد تحلیلی پروژه</b><span class="term-key">analytics://live</span></div>
+          <div class="bars">
+            <div class="bar"><div class="fill" data-w="42%"></div><span>شنبه</span></div>
+            <div class="bar"><div class="fill" data-w="63%"></div><span>یکشنبه</span></div>
+            <div class="bar"><div class="fill" data-w="55%"></div><span>دوشنبه</span></div>
+            <div class="bar"><div class="fill" data-w="78%"></div><span>سه‌شنبه</span></div>
+            <div class="bar"><div class="fill" data-w="70%"></div><span>چهارشنبه</span></div>
+            <div class="bar"><div class="fill" data-w="92%"></div><span>پنجشنبه</span></div>
+            <div class="bar"><div class="fill" data-w="84%"></div><span>جمعه</span></div>
+          </div>
+        </div>
+        <p class="hint">ماکاپ داشبورد — اعداد داخل نمودار تزئینی‌اند؛ عدد واقعی پلتفرم «۲۵+ ایجنت» است.</p>
+      </div>
+      <div>
+        <div class="kicker anim">PERFORMANCE <span class="fa">— پلتفرم پرفورمنس مارکتینگ</span></div>
+        <h2 class="anim">مدیریت پروژه و تیم پرفورمنس،<br>با بیش از ۲۵ ایجنت در کنار تیم.</h2>
+        <p class="lead anim">این پلتفرم برای مدیریت پروژه‌ها و تیم پرفورمنس مارکتینگ ساخته شده. قلب آن مجموعه‌ای از ایجنت‌های مستقل و وابسته است، مخصوصاً برای <b>SEO</b>، و یک داشبورد تحلیلی جامع که وضعیت را به تفکیک هر پروژه نشان می‌دهد.</p>
+        <div class="chiprow anim"><span class="chip cy">SEO agents</span><span class="chip">داشبورد هر پروژه</span><span class="chip">ایجنت‌های وابسته</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 PIKDOONI -->
+<section class="slide" data-title="مارکت‌پلیس پیکدونی">
+  <div class="wrap">
+    <div class="kicker anim">PIKDOONI.IR <span class="fa">— مارکت‌پلیس طراحان</span></div>
+    <div class="grid2" style="flex:1;min-height:0">
+      <div>
+        <h2 class="anim">جایی که طراح‌ها<br>از کارشان درآمد می‌سازند.</h2>
+        <p class="lead anim">در پیکدونی، طراح‌ها محصولات خودشان را می‌گذارند و می‌فروشند؛ از آیکون تا دارایی‌های دیجیتال دیگر. این قاب، سایت زنده است؛ داخلش اسکرول کنید.</p>
+        <a class="open-link anim" href="https://pikdooni.ir" target="_blank" rel="noopener">باز کردن سایت <span class="mono">pikdooni.ir ↗</span></a>
+        <div class="chiprow anim"><span class="chip">فروش آیکون</span><span class="chip">محصولات طراحان</span><span class="chip hot">درآمدزایی برای طراح</span></div>
+      </div>
+      <div class="anim" style="height:min(56vh,560px);display:flex;flex-direction:column">
+        <div class="browser" style="flex:1">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">https://pikdooni.ir</span></div>
+          <div class="shot" data-scroll><iframe src="https://pikdooni.ir" title="مارکت‌پلیس پیکدونی" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>
+        </div>
+        <p class="hint">اگر سایت اجازهٔ نمایش داخل قاب را ندهد، با دکمهٔ «باز کردن سایت» مستقیم بازش کنید.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 AGENT PLATFORM -->
+<section class="slide" data-title="پلتفرم ایجنت‌ها">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <div class="kicker anim">AGENT_PLATFORM <span class="fa">— پلتفرم ایجنت‌ها</span></div>
+        <h2 class="anim">ایجنت‌ها، کنار هم.<br>نه جزیره‌ای.</h2>
+        <p class="lead anim">در های‌فلو و پرفورمنس، ایجنت‌ها از قبل کنار تیم‌ها ایستاده‌اند. پلتفرم ایجنت‌ها خانهٔ مشترک آن‌هاست؛ جایی که ایجنت‌های مستقل و وابسته تعریف می‌شوند، به پروژه‌ها وصل می‌شوند و در کنار هم کار می‌کنند.</p>
+        <div class="chiprow anim"><span class="chip cy">ایجنت‌های مستقل</span><span class="chip">ایجنت‌های وابسته</span><span class="chip">SEO</span><span class="chip">محتوا و کپی</span></div>
+      </div>
+      <div class="net anim" id="agentNet">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="300" y1="200" x2="120" y2="80" stroke="rgba(0,229,255,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <line x1="300" y1="200" x2="480" y2="80" stroke="rgba(139,92,255,.5)" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <line x1="300" y1="200" x2="110" y2="320" stroke="rgba(184,255,60,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <line x1="300" y1="200" x2="490" y2="320" stroke="rgba(255,77,141,.45)" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <line x1="300" y1="200" x2="300" y2="52" stroke="rgba(0,229,255,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <line x1="300" y1="200" x2="300" y2="348" stroke="rgba(0,229,255,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
+        </svg>
+        <div class="node core" style="left:50%;top:50%">پلتفرم ایجنت‌ها<i>AGENT_PLATFORM</i></div>
+        <div class="node" style="left:20%;top:20%">ایجنت SEO<i>seo_agent</i></div>
+        <div class="node" style="left:80%;top:20%">ایجنت محتوا<i>content_agent</i></div>
+        <div class="node" style="left:18%;top:80%">اسکچ صحنه<i>sketch_agent</i></div>
+        <div class="node" style="left:82%;top:80%">تحلیل عملکرد<i>analytics_agent</i></div>
+        <div class="node" style="left:50%;top:13%">کپی‌رایتینگ<i>copy_agent</i></div>
+        <div class="node" style="left:50%;top:87%">های‌فلو • پرفورمنس<i>workspace</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 HORNO PLATFORM + RABBITMQ -->
+<section class="slide" data-title="پلتفرم جامع هورنو و RabbitMQ">
+  <div class="wrap">
+    <div class="kicker anim">HORNO_PLATFORM <span class="fa">— پلتفرم جامع هورنو</span></div>
+    <div class="grid2 rev">
+      <div class="anim">
+        <div class="diagram">
+          <div class="flow">
+            <div class="side">
+              <div class="fnode"><b>تولید</b><span>HiFlow</span></div>
+              <div class="fnode"><b>پرفورمنس</b><span>Performance</span></div>
+              <div class="fnode"><b>مارکتینگ و فروش</b><span>Marketing / Sales</span></div>
+            </div>
+            <div class="rabbit-card">
+              <svg id="rabbitSvg" viewBox="0 0 210 210" role="img" aria-label="خرگوش RabbitMQ">
+                <g class="ear ear-l"><ellipse cx="72" cy="52" rx="17" ry="46" fill="#f4f8ff" stroke="#0b1220" stroke-width="3" transform="rotate(-14 72 90)"/><ellipse cx="72" cy="56" rx="8" ry="32" fill="#ffb3cd" transform="rotate(-14 72 90)"/></g>
+                <g class="ear ear-r"><ellipse cx="138" cy="52" rx="17" ry="46" fill="#f4f8ff" stroke="#0b1220" stroke-width="3" transform="rotate(14 138 90)"/><ellipse cx="138" cy="56" rx="8" ry="32" fill="#ffb3cd" transform="rotate(14 138 90)"/></g>
+                <ellipse cx="105" cy="128" rx="62" ry="54" fill="#ffffff" stroke="#0b1220" stroke-width="3"/>
+                <circle cx="74" cy="150" r="8" fill="#ffc2d4" opacity=".85"/><circle cx="136" cy="150" r="8" fill="#ffc2d4" opacity=".85"/>
+                <circle cx="84" cy="120" r="5.5" fill="#0b1220"/><path d="M118 118 q7 6 14 0" stroke="#0b1220" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M98 136 h14 l-7 8 z" fill="#ff4d8d" stroke="#0b1220" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M105 144 v8 M105 152 q-4 8 -12 6 M105 152 q4 8 12 6" stroke="#0b1220" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <rect x="96" y="158" width="18" height="13" rx="3" fill="#fff" stroke="#0b1220" stroke-width="2.5"/>
+                <path d="M46 128 h-16 M48 140 l-15 4 M180 128 h16 M178 140 l15 4" stroke="#8fa3bd" stroke-width="2.5" stroke-linecap="round"/>
+                <g transform="rotate(-10 150 168)"><rect x="128" y="152" width="46" height="32" rx="5" fill="#ffb43c" stroke="#0b1220" stroke-width="3"/><path d="M130 156 l23 17 23-17" fill="none" stroke="#0b1220" stroke-width="3" stroke-linejoin="round"/></g>
+                <ellipse cx="76" cy="186" rx="22" ry="10" fill="#eef3fb" stroke="#0b1220" stroke-width="3"/>
+                <ellipse cx="138" cy="186" rx="22" ry="10" fill="#eef3fb" stroke="#0b1220" stroke-width="3"/>
+                <path d="M88 104 l8 -7 M122 100 l6 -8" stroke="#0b1220" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div class="rmq">RabbitMQ</div>
+              <small>EXCHANGE → QUEUE → DELIVER</small>
+            </div>
+            <div class="side">
+              <div class="fnode"><b>فنی</b><span>Tech / DevOps</span></div>
+              <div class="fnode"><b>اپ‌های مستقل</b><span>Sub-apps</span></div>
+              <div class="fnode"><b>ایجنت‌ها</b><span>Agents</span></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;direction:ltr">
+            <span class="wire" style="flex:1;min-width:90px"></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--lime)">event-driven messaging</span>
+            <span class="wire" style="flex:1;min-width:90px"></span>
+          </div>
+        </div>
+        <p class="hint">خرگوش RabbitMQ رسید؛ پیام‌ها را بین اپ‌ها جابه‌جا می‌کند. منتظر نوبت نمی‌ماند.</p>
+      </div>
+      <div>
+        <h2 class="anim">همهٔ پلتفرم‌ها،<br>زیر یک سقف هوشمند.</h2>
+        <p class="lead anim">پلتفرم جامع هورنو بخش‌های زیرمجموعه، از تولید و پرفورمنس تا مارکتینگ، فروش و فنی را به هم وصل می‌کند تا مدیریت کسب‌وکار ساده و <b>ایجنت‌محور</b> شود. اتصال بین اپ‌ها با <b>RabbitMQ</b> انجام می‌شود؛ تکنولوژی‌ای تازه در مهندسی نرم‌افزار که اینجا برای اولین بار به کار رفته است.</p>
+        <div class="cards anim" style="margin-top:16px;gap:12px">
+          <div class="card" style="padding:15px 18px"><h3 style="font-size:.98rem;margin-bottom:4px">چندمستاجری <span class="en">MULTI-TENANCY</span></h3><p>برای خود پلتفرم جامع و برای اپ‌های مستقل زیرمجموعهٔ آن.</p></div>
+          <div class="card" style="padding:15px 18px"><h3 style="font-size:.98rem;margin-bottom:4px">مدیریت ایجنت‌ها</h3><p>مدیریت ساده، اما در بهترین حالت؛ ایجنت‌ها در ابعاد مختلف کسب‌وکار کنار مدیر می‌ایستند.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 SOLOCODE -->
+<section class="slide" data-title="سولوکد — ترمینال کدنویسی">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <div class="kicker anim">SOLOCODE <span class="fa">— ترمینال کدنویسی هوشمند</span></div>
+        <h2 class="anim">سولوکد؛ ترمینالی که<br>پروژه را می‌خواند.</h2>
+        <p class="lead anim">مثل Claude Code، سولوکد به پروژه دسترسی دارد و کار برنامه‌نویس را از داخل ترمینال جلو می‌برد. مدل‌های رایگان کنار مدل‌های پولی می‌نشینند، برای هر برنامه‌نویس سهمیهٔ دلاری جدا تعریف می‌شود و مصرف پول و توکن جلوی چشم مدیر است.</p>
+        <div class="cards anim" style="margin-top:16px;gap:12px">
+          <div class="card" style="padding:14px 18px"><p><b>مدیریت کانتکست حرفه‌ای</b>، بسیار فراتر از نمونه‌های ایرانی مثل GapCode؛ با قابلیت کامپکت‌کردن کانتکست برای پروژه‌های بزرگ.</p></div>
+          <div class="card" style="padding:14px 18px"><p><b>دسترسی آنی به همهٔ مدل‌های روز جهان</b>، شخصی‌سازی برای هر برنامه‌نویس و مشاهدهٔ لحظه‌ای مصرف پول و توکن.</p></div>
+        </div>
+      </div>
+      <div class="anim">
+        <div class="term">
+          <div class="term-hd"><i></i><i></i><i></i><span>solocode — ~/horno/project</span></div>
+          <div class="term-bd" style="min-height:300px">
+            <div id="soloLines"></div>
+            <div><span class="d">$</span> <span id="soloType"></span><span class="caret"></span></div>
+          </div>
+        </div>
+        <div class="chiprow anim" style="justify-content:flex-end">
+          <span class="chip cy">free + paid models</span><span class="chip">$ per developer</span><span class="chip">context compact</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 SURPRISES / RECAP -->
+<section class="slide" data-title="سورپرایزهای دی و جمع‌بندی مسیر">
+  <div class="wrap">
+    <div class="kicker anim">DEY // WHAT_NEXT <span class="fa">— و چند سورپرایز</span></div>
+    <h2 class="anim">دی، فصل ساختن روی زیرساخت است.</h2>
+    <div class="cards c3 anim" style="margin-top:8px">
+      <div class="card"><div class="ic">01</div><h3>سایت جدید هورنو</h3><p>برندینگ کل شرکت، یک‌جا و یک‌دست.</p></div>
+      <div class="card"><div class="ic">02</div><h3>پرفورمنس و ایجنت‌ها</h3><p>بیش از ۲۵ ایجنت برای تیم پرفورمنس، مخصوصاً SEO.</p></div>
+      <div class="card"><div class="ic">03</div><h3>پیکدونی</h3><p>مارکت‌پلیس محصولات طراحان؛ آیکون و دارایی دیجیتال.</p></div>
+      <div class="card"><div class="ic">04</div><h3>پلتفرم جامع هورنو</h3><p>اتصال همهٔ بخش‌ها با RabbitMQ و Multi-tenancy.</p></div>
+      <div class="card"><div class="ic">05</div><h3>سولوکد</h3><p>ترمینال کدنویسی با مدل‌های روز، مدیریت مالی و کانتکست حرفه‌ای.</p></div>
+      <div class="card" style="border-color:rgba(255,77,141,.45);background:rgba(255,77,141,.07)"><div class="ic" style="color:#ff8ab5;border-color:rgba(255,77,141,.4)">?&nbsp;?</div><h3>سورپرایزها</h3><p>یک‌سری سورپرایز هم در راه است. جزئیاتش را همین‌جا، سر وقت، خواهید دید.</p></div>
+    </div>
+    <p class="gallery-note anim">حالا برویم سراغ خروجی‌هایی که می‌شود لمسشان کرد: دیزاین‌ها.</p>
+  </div>
+</section>
+
+<!-- 18 DIVIDER DESIGNS -->
+<section class="slide" data-title="بخش دیزاین‌ها">
+  <div class="wrap">
+    <div class="kicker anim">DESIGNS <span class="fa">— خروجی‌های بصری تیم</span></div>
+    <h2 class="anim">دیزاین‌ها را خودتان ورق بزنید.</h2>
+    <p class="lead anim">دیجی‌مال را در فصل آذر با ماکاپ دیدید. حالا نوبت کارهایی است که همین حالا زنده‌اند: سولوشن و هایکا با ادیت یلدایی، لندینگ تعاملی الماس‌جین و بازی کمپین یلدای هورنو.</p>
+    <div class="cards c2 anim" style="margin-top:18px">
+      <div class="card"><h3>سولوشن — ادیت یلدایی</h3><p>صفحهٔ کامل سولوشن با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
+      <div class="card"><h3>هایکا — ادیت یلدایی</h3><p>صفحهٔ کامل هایکا با تم یلدا؛ داخل قاب اسکرول کنید.</p></div>
+      <div class="card"><h3>الماس‌جین — لندینگ تعاملی</h3><p>فایل HTML کامل و قابل بازی با آن؛ استایلت را خودت بساز.</p></div>
+      <div class="card"><h3>کمپین یلدای هورنو + بازی آن</h3><p>یک بازی کوچک با تم ۰ و ۱ همین‌جا اجرا می‌شود.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 SOLUTION DESIGN -->
+<section class="slide" data-title="دیزاین سولوشن — تم یلدا">
+  <div class="wrap">
+    <div class="kicker anim">DESIGN // SOLUTION_YALDA <span class="fa">— ادیت سولوشن، تم یلدایی</span></div>
+    <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;flex:1;min-height:0;align-items:stretch" class="design-grid">
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <h2 class="anim">سولوشن،<br>با سفرهٔ یلدا.</h2>
+        <p class="lead anim">ادیت یلدایی سولوشن؛ صفحهٔ کامل را در قاب مرورگر ببینید. عکس را بکشید و از بالا تا پایین صفحه بیایید.</p>
+        <div class="chiprow anim"><span class="chip cy">full-page scroll</span><span class="chip">تم یلدا</span></div>
+      </div>
+      <div class="anim" style="display:flex;flex-direction:column;min-height:0">
+        <div class="browser" style="flex:1">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">solution — yalda edition (full page)</span></div>
+          <div class="shot" data-scroll><img src="assets/solution-full.jpg" alt="صفحهٔ کامل سولوشن با تم یلدا"></div>
+        </div>
+        <p class="hint">داخل قاب اسکرول کنید <span class="term-key">scroll ↓</span> برای برگشت به اسلاید بعدی از دکمه‌های پایین استفاده کنید.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 HAIKA DESIGN -->
+<section class="slide" data-title="دیزاین هایکا — تم یلدا">
+  <div class="wrap">
+    <div class="kicker anim">DESIGN // HAIKA_YALDA <span class="fa">— ادیت هایکا، تم یلدایی</span></div>
+    <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;flex:1;min-height:0;align-items:stretch" class="design-grid">
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <h2 class="anim">هایکا،<br>با طعم انار.</h2>
+        <p class="lead anim">ادیت یلدایی هایکا؛ همان صفحه‌ای که فروشگاه ابزارهای دیجیتال مارکتینگ را در کمپین یلدا جلو آورد. کل صفحه در یک قاب اسکرولی.</p>
+        <div class="chiprow anim"><span class="chip cy">full-page scroll</span><span class="chip">تم یلدا</span><span class="chip hot">فروشگاه ابزار مارکتینگ</span></div>
+      </div>
+      <div class="anim" style="display:flex;flex-direction:column;min-height:0">
+        <div class="browser" style="flex:1">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">haika — yalda edition (full page)</span></div>
+          <div class="shot" data-scroll><img src="assets/haika-yalda.jpg" alt="صفحهٔ کامل هایکا با تم یلدا"></div>
+        </div>
+        <p class="hint">داخل قاب اسکرول کنید.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 ALMASJEAN -->
+<section class="slide" data-title="لندینگ تعاملی الماس‌جین">
+  <div class="wrap">
+    <div class="kicker anim">DESIGN // ALMASJEAN <span class="fa">— اینترکتیو لندینگ الماس‌جین</span></div>
+    <div style="display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;flex:1;min-height:0;align-items:stretch" class="design-grid">
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <h2 class="anim">الماس‌جین؛<br>استایلت رو خودت بساز.</h2>
+        <p class="lead anim">این یک عکس نیست؛ فایل HTML کامل لندینگ تعاملی الماس‌جین است. داخل قاب کلیک کنید و استایل بسازید.</p>
+        <a class="open-link anim" href="assets/almasjean.html" target="_blank" rel="noopener">باز کردن تمام‌صفحه <span class="mono">almasjean.html ↗</span></a>
+        <div class="chiprow anim"><span class="chip hot">زنده و تعاملی</span><span class="chip">بدون نیاز به خرید، قرعه‌کشی</span></div>
+      </div>
+      <div class="anim" style="display:flex;flex-direction:column;min-height:0">
+        <div class="browser" style="flex:1">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">almasjean — interactive landing (live)</span></div>
+          <div class="shot" data-scroll><iframe src="assets/almasjean.html" title="لندینگ تعاملی الماس‌جین" loading="lazy"></iframe></div>
+        </div>
+        <p class="hint">داخل قاب تعامل کنید؛ برای جابه‌جایی بین اسلایدها از دکمه‌های پایین یا کلیدهای جهت‌دار استفاده کنید.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 YALDA GAME -->
+<section class="slide" data-title="بازی کمپین یلدای هورنو">
+  <div class="wrap">
+    <div class="kicker anim">YALDA_GAME <span class="fa">— بازی کمپین یلدای هورنو</span></div>
+    <div class="grid2" style="flex:1;min-height:0">
+      <div>
+        <h2 class="anim">۱ بگیر، ۰ نگیر.</h2>
+        <p class="lead anim">بازی کمپین یلدا همین‌جا زنده اجرا می‌شود. سبد را با موس یا کلیدهای جهت‌دار حرکت دهید؛ <b>۱</b> امتیاز دارد، <b>۰</b> امتیاز کم می‌کند. ۳۰ ثانیه وقت دارید.</p>
+        <div class="game-hud anim" style="margin-top:18px">
+          <button class="gbtn" id="gameStart">شروع بازی</button>
+          <span class="gstat">score <b id="gScore">0</b></span>
+          <span class="gstat">time <b id="gTime">30</b>s</span>
+        </div>
+        <div class="chiprow anim"><span class="chip">حرکت: موس ← →</span><span class="chip cy">۱ = ‎+10</span><span class="chip" style="border-color:rgba(255,84,112,.45);color:#ff8fa3">۰ = ‎-15</span></div>
+      </div>
+      <div class="anim">
+        <div class="game-arena" id="gameArena">
+          <div class="basket" id="basket" style="left:50%"></div>
+          <div class="game-over" id="gameOver">
+            <div><h3>وقت تمام شد</h3><p id="gameFinal">score: 0</p><p style="font-family:'Vazirmatn';direction:rtl;color:var(--muted);margin-top:8px;font-size:.9rem">دوباره بازی کنید؛ رکوردتان را بزنید.</p></div>
+          </div>
+        </div>
+        <p class="hint">دموی زندهٔ قابل بازیِ تجربهٔ بازی کمپین؛ فایل اصلی بازی را می‌توان جای این قاب گذاشت.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 CLOSING -->
+<section class="slide" data-title="پایان — ممنون از تیم فنی">
+  <div class="wrap" style="text-align:center;align-items:center">
+    <div class="kicker anim" style="text-align:center">EXIT_CODE <span class="fa">— پایان ارائه</span></div>
+    <h2 class="anim" style="font-size:clamp(2.2rem,5vw,3.8rem)">از ۰ و ۱ شروع کردیم،<br>به <span class="grad">محصول</span> رسیدیم.</h2>
+    <p class="lead anim" style="margin:0 auto">آذر را دیدید: دیجی‌مال، های‌فلو، یلدا و میرا. دی را هم خواهید دید: هورنو، پرفورمنس، پیکدونی، ایجنت‌ها، پلتفرم جامع با RabbitMQ و سولوکد. ممنون از تیم فنی هورنو که این‌ها را ساخت.</p>
+    <div class="term anim" style="width:min(620px,92vw);margin-top:28px">
+      <div class="term-bd" style="min-height:0;text-align:left">
+        <div><span class="d">$</span> git commit -m <span class="v">"azar: shipped"</span></div>
+        <div><span class="d">$</span> git push origin <span class="c">dey</span></div>
+        <div class="g">✓ everything up-to-date — مرسی از تیم فنی هورنو</div>
+        <div><span class="d">$</span> exit <span class="caret"></span></div>
+      </div>
+    </div>
+    <div class="chiprow anim" style="justify-content:center"><span class="chip hot">سؤال‌ها؟</span><span class="chip cy">HORNO_&gt;_</span></div>
+  </div>
+</section>
+
+</main>
+
+<nav id="controls" aria-label="کنترل ارائه">
+  <button class="navbtn" id="btnPrev" title="اسلاید قبلی (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="slideTitle"><b>کاور</b><span dir="ltr" style="font-family:'JetBrains Mono';font-size:.68rem">01 / 23</span></div>
+  <button class="navbtn" id="btnNext" title="اسلاید بعدی (← یا Space)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+</nav>
+<div class="keys-hint"><kbd>←</kbd> next · <kbd>→</kbd> prev · <kbd>O</kbd> overview · <kbd>F</kbd> fullscreen</div>
+
+<div id="overview" role="dialog" aria-label="نمای کلی اسلایدها">
+  <div class="kicker">OVERVIEW <span class="fa">— روی هر اسلاید کلیک کنید</span></div>
+  <h2>همهٔ اسلایدها</h2>
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+"use strict";
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var total=slides.length;
+document.getElementById('totNo').textContent=String(total).padStart(2,'0');
+var cur=0, overviewOpen=false;
+
+/* binary rain fallback decor */
+var bf=document.getElementById('binfield');
+for(var i=0;i<26;i++){
+  var s=document.createElement('span');
+  s.textContent=Array.from({length:22},function(){return Math.random()>.5?'1':'0'}).join('');
+  s.style.left=(Math.random()*98)+'%';
+  s.style.fontSize=(11+Math.random()*13)+'px';
+  s.style.writingMode='vertical-rl';
+  s.style.animationDuration=(16+Math.random()*22)+'s';
+  s.style.animationDelay=(-Math.random()*24)+'s';
+  s.style.opacity=(.25+Math.random()*.6);
+  bf.appendChild(s);
+}
+
+/* ---------- navigation ---------- */
+function pad(n){return String(n+1).padStart(2,'0')}
+function animateIn(){
+  var active=slides[cur];
+  if(window.gsap){
+    gsap.fromTo(active.querySelectorAll('.anim'),
+      {y:28,opacity:0},
+      {y:0,opacity:1,duration:.65,stagger:.07,ease:'power3.out',clearProps:'transform'});
+    active.querySelectorAll('.fill[data-w]').forEach(function(f){
+      gsap.fromTo(f,{height:'4%'},{height:f.getAttribute('data-w'),duration:1.1,ease:'power3.out',delay:.25});
+    });
+    active.querySelectorAll('[data-count]').forEach(function(el){
+      var target=+el.getAttribute('data-count'), obj={v:0};
+      gsap.to(obj,{v:target,duration:1.2,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(obj.v)}});
+    });
+  }
+  if(active.querySelector('#soloLines')) startSolo();
+  if(active.querySelector('#rabbitSvg') && window.gsap){
+    gsap.to('#rabbitSvg',{y:-10,rotation:-2,duration:.55,yoyo:true,repeat:-1,ease:'sine.inOut',overwrite:'auto'});
+  }
+}
+function go(n){
+  if(n<0||n>=total) return;
+  slides[cur].classList.remove('active');
+  cur=n;
+  slides[cur].classList.add('active');
+  document.getElementById('curNo').textContent=pad(cur);
+  document.getElementById('progress').style.width=((cur+1)/total*100)+'%';
+  var t=document.getElementById('slideTitle');
+  t.querySelector('b').textContent=slides[cur].getAttribute('data-title');
+  t.querySelector('span').textContent=pad(cur)+' / '+String(total).padStart(2,'0');
+  document.getElementById('btnPrev').disabled=(cur===0);
+  document.getElementById('btnNext').disabled=(cur===total-1);
+  document.querySelectorAll('.ov-item').forEach(function(el,idx){el.classList.toggle('cur',idx===cur)});
+  animateIn();
+}
+function next(){go(Math.min(total-1,cur+1))}
+function prev(){go(Math.max(0,cur-1))}
+document.getElementById('btnNext').addEventListener('click',next);
+document.getElementById('btnPrev').addEventListener('click',prev);
+
+/* overview */
+var ov=document.getElementById('overview'), ovGrid=document.getElementById('ovGrid');
+slides.forEach(function(sl,idx){
+  var b=document.createElement('button');
+  b.className='ov-item';
+  b.innerHTML='<span class="no">'+pad(idx)+'</span>'+sl.getAttribute('data-title');
+  b.addEventListener('click',function(){toggleOverview(false);go(idx)});
+  ovGrid.appendChild(b);
+});
+function toggleOverview(force){
+  overviewOpen=(typeof force==='boolean')?force:!overviewOpen;
+  ov.classList.toggle('open',overviewOpen);
+}
+document.getElementById('btnOverview').addEventListener('click',function(){toggleOverview()});
+function toggleFull(){
+  if(document.fullscreenElement){document.exitFullscreen()}
+  else{document.documentElement.requestFullscreen && document.documentElement.requestFullscreen()}
+}
+document.getElementById('btnFull').addEventListener('click',toggleFull);
+
+/* kanban click-to-advance */
+document.querySelectorAll('.ktask').forEach(function(task){
+  task.addEventListener('click',function(){
+    var col=task.parentElement, idx=+col.getAttribute('data-col');
+    if(idx>=2){task.classList.add('done');return}
+    var dest=document.querySelector('.kcol[data-col="'+(idx+1)+'"]');
+    if(dest){dest.appendChild(task);task.classList.remove('done');
+      if(window.gsap) gsap.from(task,{scale:.92,opacity:.4,duration:.35,ease:'back.out(2)'});
+    }
+  });
+});
+
+/* keyboard */
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){toggleOverview(false);return}
+  if(overviewOpen){return}
+  var tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea')return;
+  if(gameRunning && (e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();moveBasket(e.key==='ArrowLeft'?-1:1);return}
+  switch(e.key){
+    case 'ArrowLeft': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); next(); break;
+    case 'ArrowRight': case 'PageUp': e.preventDefault(); prev(); break;
+    case 'Home': go(0); break;
+    case 'End': go(total-1); break;
+    case 'o': case 'O': toggleOverview(true); break;
+    case 'f': case 'F': toggleFull(); break;
+  }
+});
+
+/* wheel (skip inside scrollable mockups / iframes) */
+var wheelLock=false;
+document.addEventListener('wheel',function(e){
+  if(overviewOpen||wheelLock)return;
+  if(e.target.closest && e.target.closest('[data-scroll]'))return;
+  if(e.target.closest && e.target.closest('.slide.active')) {
+    var sc=e.target.closest('.shot');
+    if(sc)return;
+  }
+  if(Math.abs(e.deltaY)<24)return;
+  wheelLock=true; setTimeout(function(){wheelLock=false},750);
+  if(e.deltaY>0)next();else prev();
+},{passive:true});
+
+/* touch swipe */
+var tx=null,ty=null;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(tx===null)return;
+  var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)){ if(dx<0)next(); else prev(); }
+  tx=null;
+},{passive:true});
+
+/* ---------- SoloCode typing ---------- */
+var soloTimer=null;
+var soloScript=[
+  {t:'<span class="c">$</span> solocode analyze ./horno-platform',d:26},
+  {t:'<span class="d">→ reading project… 1,284 files indexed</span>',d:16},
+  {t:'<span class="g">✓ context ready</span> <span class="d">(compacted −38%)</span>',d:16},
+  {t:'<span class="c">$</span> solocode run --model free-qwen',d:26},
+  {t:'<span class="v">agent:</span> refactor auth service → tests pass',d:16},
+  {t:'<span class="c">$</span> solocode budget --dev "@sara"',d:26},
+  {t:'<span class="d">allocated</span> $150 <span class="d">· used</span> <span class="g">$96.40</span> <span class="d">· tokens</span> 2.4M',d:16}
+];
+function startSolo(){
+  var box=document.getElementById('soloLines'), typeEl=document.getElementById('soloType');
+  if(!box)return;
+  if(soloTimer){clearInterval(soloTimer)}
+  box.innerHTML=''; typeEl.textContent='';
+  var li=0,ci=0,plain='';
+  function strip(html){var d=document.createElement('div');d.innerHTML=html;return d.textContent}
+  soloTimer=setInterval(function(){
+    if(li>=soloScript.length){clearInterval(soloTimer);soloTimer=null;return}
+    var line=soloScript[li];
+    if(ci===0){var div=document.createElement('div');div.innerHTML='';box.appendChild(div);plain='';}
+    var text=strip(line.t);
+    ci=Math.min(text.length,ci+2);
+    var div=box.lastChild;
+    /* render plain prefix inside colored spans roughly: keep raw html prefix by slicing tags is complex; use text with class by line */
+    div.textContent=text.slice(0,ci);
+    div.style.color= line.t.indexOf('class="g"')>-1 && ci<3 ? '#b8ff3c' : '';
+    if(ci>=text.length){li++;ci=0}
+  },38);
+}
+
+/* ---------- Yalda mini-game ---------- */
+var arena=document.getElementById('gameArena'),
+    basket=document.getElementById('basket'),
+    gScore=document.getElementById('gScore'),
+    gTime=document.getElementById('gTime'),
+    gOver=document.getElementById('gameOver'),
+    gFinal=document.getElementById('gameFinal');
+var gameRunning=false, gTimer=null, spawnTimer=null, rafId=null;
+var score=0, left=30, basketX=.5;
+function moveBasket(dir){ basketX=Math.max(.06,Math.min(.94,basketX+dir*.07)); basket.style.left=(basketX*100)+'%'; }
+arena.addEventListener('mousemove',function(e){
+  var r=arena.getBoundingClientRect();
+  basketX=Math.max(.06,Math.min(.94,(e.clientX-r.left)/r.width));
+  basket.style.left=(basketX*100)+'%';
+});
+arena.addEventListener('touchmove',function(e){
+  var r=arena.getBoundingClientRect();
+  basketX=Math.max(.06,Math.min(.94,(e.touches[0].clientX-r.left)/r.width));
+  basket.style.left=(basketX*100)+'%';
+},{passive:true});
+function endGame(){
+  gameRunning=false;
+  clearInterval(gTimer); clearInterval(spawnTimer); cancelAnimationFrame(rafId);
+  arena.querySelectorAll('.drop').forEach(function(d){d.remove()});
+  gFinal.textContent='score: '+score;
+  gOver.classList.add('show');
+  if(window.gsap) gsap.from(gOver.children,{scale:.85,opacity:0,duration:.45,ease:'back.out(1.8)'});
+}
+function spawnDrop(){
+  if(!gameRunning)return;
+  var good=Math.random()<.68;
+  var d=document.createElement('div');
+  d.className='drop '+(good?'good':'bad');
+  d.textContent=good?'1':'0';
+  d.style.left=(6+Math.random()*88)+'%';
+  d._vy=2+Math.random()*1.8+(30-left)*.05;
+  d._good=good;
+  arena.appendChild(d);
+}
+function gameLoop(){
+  if(!gameRunning)return;
+  var ah=arena.clientHeight, bh=basket.offsetTop;
+  arena.querySelectorAll('.drop').forEach(function(d){
+    var y=d.offsetTop+d._vy; d.style.top=y+'px';
+    var dx=Math.abs(d.offsetLeft-basket.offsetLeft);
+    if(y>=bh-14 && dx<62){
+      score+= d._good?10:-15;
+      gScore.textContent=score;
+      if(window.gsap) gsap.fromTo(d,{scale:1.5,opacity:1},{scale:.2,opacity:0,duration:.22,onComplete:function(){d.remove()}});
+      else d.remove();
+    }else if(y>ah+30){d.remove()}
+  });
+  rafId=requestAnimationFrame(gameLoop);
+}
+document.getElementById('gameStart').addEventListener('click',function(){
+  if(gameRunning)return;
+  score=0; left=30; basketX=.5;
+  gScore.textContent='0'; gTime.textContent='30';
+  basket.style.left='50%';
+  gOver.classList.remove('show');
+  arena.querySelectorAll('.drop').forEach(function(d){d.remove()});
+  gameRunning=true;
+  spawnDrop();
+  spawnTimer=setInterval(spawnDrop,620);
+  gTimer=setInterval(function(){
+    left--; gTime.textContent=Math.max(0,left);
+    if(left<=0)endGame();
+  },1000);
+  cancelAnimationFrame(rafId); rafId=requestAnimationFrame(gameLoop);
+});
+
+/* ---------- Three.js background: binary particle wave ---------- */
+try{
+  if(window.THREE){
+    var canvas=document.getElementById('bg3d');
+    var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.setSize(innerWidth,innerHeight);
+    var scene=new THREE.Scene();
+    scene.fog=new THREE.FogExp2(0x04060c,0.028);
+    var camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,200);
+    camera.position.set(0,7,27); camera.lookAt(0,0,0);
+
+    function glyphTexture(ch,color){
+      var c=document.createElement('canvas');c.width=c.height=128;
+      var x=c.getContext('2d');
+      x.font='800 92px "JetBrains Mono", monospace';
+      x.textAlign='center';x.textBaseline='middle';
+      x.shadowColor=color;x.shadowBlur=18;
+      x.fillStyle=color;x.fillText(ch,64,68);
+      var t=new THREE.CanvasTexture(c);return t;
+    }
+    function makeCloud(ch,color,count,size,opacity){
+      var geo=new THREE.BufferGeometry();
+      var pos=new Float32Array(count*3), seed=new Float32Array(count);
+      for(var i2=0;i2<count;i2++){
+        var gx=(i2%64)-32, gz=Math.floor(i2/64)-Math.floor(count/64)/2;
+        pos[i2*3]=gx*0.62+(Math.random()-.5)*.3;
+        pos[i2*3+1]=0;
+        pos[i2*3+2]=gz*0.62+(Math.random()-.5)*.3;
+        seed[i2]=Math.random()*Math.PI*2;
+      }
+      geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+      var mat=new THREE.PointsMaterial({size:size,map:glyphTexture(ch,color),transparent:true,opacity:opacity,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffffff});
+      var pts=new THREE.Points(geo,mat);
+      pts.userData={seed:seed,base:pos.slice()};
+      return pts;
+    }
+    var ones=makeCloud('1','#00e5ff',2600,1.15,.85);
+    var zeros=makeCloud('0','#8b5cff',2200,1.15,.75);
+    var group=new THREE.Group();
+    group.add(ones);group.add(zeros);
+    var grid=new THREE.GridHelper(70,46,0x00e5ff,0x16263f);
+    grid.position.y=-7.5;
+    grid.material.transparent=true; grid.material.opacity=.22;
+    scene.add(group); scene.add(grid);
+
+    var mx=0,my=0,tmx=0,tmy=0;
+    document.addEventListener('mousemove',function(e){
+      tmx=(e.clientX/innerWidth-.5)*2; tmy=(e.clientY/innerHeight-.5)*2;
+    });
+    var clock=new THREE.Clock();
+    (function animate3d(){
+      requestAnimationFrame(animate3d);
+      var t=clock.getElapsedTime();
+      [ones,zeros].forEach(function(pts,pi){
+        var p=pts.geometry.attributes.position.array,
+            b=pts.userData.base, sd=pts.userData.seed;
+        for(var i2=0;i2<p.length;i2+=3){
+          var bx=b[i2],bz=b[i2+2];
+          p[i2+1]=Math.sin(bx*.32+t*1.15+sd[i2/3])*1.25+Math.cos(bz*.4+t*.8)*1.1;
+        }
+        pts.geometry.attributes.position.needsUpdate=true;
+      });
+      mx+=(tmx-mx)*.04; my+=(tmy-my)*.04;
+      group.rotation.y=mx*.22+Math.sin(t*.05)*.05;
+      group.rotation.x=my*.1;
+      camera.position.x=mx*2.2; camera.position.y=7-my*1.6;
+      camera.lookAt(0,0,0);
+      grid.position.z=(t*.7)%1.53;
+      renderer.render(scene,camera);
+    })();
+    window.addEventListener('resize',function(){
+      camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth,innerHeight);
+    });
+  }
+}catch(err){ /* canvas decor is optional; CSS gradient remains */ }
+
+/* design grids stack on small screens via CSS override */
+var style=document.createElement('style');
+style.textContent='@media (max-width:980px){.design-grid{grid-template-columns:1fr!important}}';
+document.head.appendChild(style);
+
+/* init */
+slides[0].classList.add('active');
+go(0);
+})();
+</script>
+</body>
+</html>
