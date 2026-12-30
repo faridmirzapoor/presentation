@@ -967,24 +967,14 @@ button,input{font-family:inherit}
         <h2 class="anim">ایجنت‌ها، کنار هم.<br>نه جزیره‌ای.</h2>
         <p class="lead anim">پلتفرم ایجنت‌های هورنو روی Dify ساخته شده؛ ایجنت‌ها اینجا تعریف و وصل می‌شوند و در های‌فلو و پرفورمنس کنار تیم کار می‌کنند.</p>
         <div class="chiprow anim"><span class="chip cy">ایجنت‌های مستقل</span><span class="chip">ایجنت‌های وابسته</span><span class="chip">SEO</span><span class="chip">محتوا و کپی</span></div>
-        <a class="open-link anim" href="https://github.com/langgenius/dify" target="_blank" rel="noopener"><img class="dify-logo" src="assets/dify-logo.svg" alt="Dify"><span class="mono">langgenius/dify ↗</span></a>
+        <a class="open-link anim" href="http://192.168.140.220/agents" target="_blank" rel="noopener"><img class="dify-logo" src="assets/dify-logo.svg" alt="Dify"><span class="mono">http://192.168.140.220/agents ↗</span></a>
       </div>
-      <div class="net anim" id="agentNet">
-        <svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="300" y1="200" x2="120" y2="80" stroke="rgba(0,229,255,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
-          <line x1="300" y1="200" x2="480" y2="80" stroke="rgba(139,92,255,.5)" stroke-width="1.5" stroke-dasharray="5 6"/>
-          <line x1="300" y1="200" x2="110" y2="320" stroke="rgba(184,255,60,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
-          <line x1="300" y1="200" x2="490" y2="320" stroke="rgba(255,77,141,.45)" stroke-width="1.5" stroke-dasharray="5 6"/>
-          <line x1="300" y1="200" x2="300" y2="52" stroke="rgba(0,229,255,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
-          <line x1="300" y1="200" x2="300" y2="348" stroke="rgba(0,229,255,.4)" stroke-width="1.5" stroke-dasharray="5 6"/>
-        </svg>
-        <div class="node core" style="left:50%;top:50%">ایجنت‌های Dify<i>DIFY • AGENT_PLATFORM</i></div>
-        <div class="node" style="left:20%;top:20%">ایجنت محتوا<i>content_agent</i></div>
-        <div class="node" style="left:80%;top:20%">ایجنت تحقیق<i>research_agent</i></div>
-        <div class="node" style="left:18%;top:80%">ایجنت خلاقیت<i>creative_agent</i></div>
-        <div class="node" style="left:82%;top:80%">کنترل کیفیت<i>qa_agent</i></div>
-        <div class="node" style="left:50%;top:13%">سئو و پرفورمنس<i>seo_agent</i></div>
-        <div class="node" style="left:50%;top:87%">های‌فلو<i>hiflow</i></div>
+      <div class="anim">
+        <div class="browser" style="height:min(52vh,520px)">
+          <div class="browser-hd"><i></i><i></i><i></i><span class="url">http://192.168.140.220/agents</span></div>
+          <div class="shot"><iframe src="http://192.168.140.220/agents" title="Dify — نسخهٔ زنده" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
+        </div>
+        <p class="hint">خودِ Dify از 192.168.140.220/agents بالا می‌آید؛ روی شبکهٔ داخلی لود می‌شود، در غیر این صورت با لینک Dify در همین اسلاید بازش کنید.</p>
       </div>
     </div>
   </div>
@@ -1217,7 +1207,7 @@ button,input{font-family:inherit}
         <span class="tkn-photo"><img src="assets/team/zahra.jpg" alt=""></span>
         <span class="tkn-name"><b>زهرا فرحبخش</b><span>DEF</span></span>
       </button>
-      <button type="button" class="tkn" style="--posc:#00e5ff;left:74%;top:70%" data-slug="erfan" data-name="عرفان ایلاقی" data-role="تیم‌لید" data-pos="دفاع وسط" data-code="DEF" data-ovr="99" data-color="#00e5ff" aria-label="عرفان ایلاقی، دفاع وسط">
+      <button type="button" class="tkn" style="--posc:#00e5ff;left:74%;top:70%" data-slug="erfan" data-name="عرفان ایلاقی" data-role="تک‌لید" data-pos="دفاع وسط" data-code="DEF" data-ovr="99" data-color="#00e5ff" aria-label="عرفان ایلاقی، دفاع وسط">
         <span class="tkn-ovr">99</span>
         <span class="tkn-photo"><img src="assets/team/erfan.jpg" alt=""></span>
         <span class="tkn-name"><b>عرفان ایلاقی</b><span>DEF</span></span>
@@ -1328,7 +1318,7 @@ button,input{font-family:inherit}
       <div class="intro-panel-meta">
         <span class="intro-panel-num">03</span>
         <h3 class="intro-panel-name">عرفان ایلاقی</h3>
-        <span class="intro-panel-role">تیم‌لید</span>
+        <span class="intro-panel-role">تک‌لید</span>
         <span class="intro-panel-code" dir="ltr" data-text="HORNO://MEMBER_03">HORNO://MEMBER_03</span>
       </div>
       <span class="intro-panel-accent"></span>
@@ -1845,17 +1835,9 @@ if(coverInput){
     }
   }
   var hornoBusy=false;
-  function hornoEvent(){
+  function playHornoSplash(){
     if(hornoBusy)return;
     hornoBusy=true;
-    window.dispatchEvent(new Event('horno-burst'));
-    coverTerm.classList.add('term-flash');
-    setTimeout(function(){coverTerm.classList.remove('term-flash')},900);
-    glyphBurst();
-    printAscii(140);
-    printLine('✓ root access granted','g',380);
-    printLine('✓ neural boost ×5 — welcome to horno_','g',560);
-    printLine('> session restored — welcome back','g',2150);
     var splash=document.getElementById('hornoSplash');
     var simg=splash?splash.querySelector('img'):null;
     var rings=splash?splash.querySelectorAll('.horno-ring'):null;
@@ -1900,6 +1882,19 @@ if(coverInput){
     }else{
       hornoBusy=false;
     }
+  }
+  window.playHornoSplash=playHornoSplash;
+  function hornoEvent(){
+    if(hornoBusy)return;
+    window.dispatchEvent(new Event('horno-burst'));
+    coverTerm.classList.add('term-flash');
+    setTimeout(function(){coverTerm.classList.remove('term-flash')},900);
+    glyphBurst();
+    printAscii(140);
+    printLine('✓ root access granted','g',380);
+    printLine('✓ neural boost ×5 — welcome to horno_','g',560);
+    printLine('> session restored — welcome back','g',2150);
+    playHornoSplash();
   }
   function gotoTitle(part){
     for(var i=0;i<slides.length;i++){
@@ -1952,7 +1947,7 @@ if(coverInput){
   var members=[
     {slug:'zahra',name:'زهرا فرحبخش',role:'مدیر تیم فنی',acc:0x22d3ee,accCss:'#22d3ee',code:'HORNO://MEMBER_01'},
     {slug:'asal',name:'عسل مهراب',role:'مدیر محصول',acc:0xb8ff3c,accCss:'#b8ff3c',code:'HORNO://MEMBER_02'},
-    {slug:'erfan',name:'عرفان ایلاقی',role:'تیم‌لید',acc:0xf59e0b,accCss:'#f59e0b',code:'HORNO://MEMBER_03'},
+    {slug:'erfan',name:'عرفان ایلاقی',role:'تک‌لید',acc:0xf59e0b,accCss:'#f59e0b',code:'HORNO://MEMBER_03'},
     {slug:'farid',name:'فرید میرزاپور',role:'عضو تیم فنی',acc:0x22d3ee,accCss:'#22d3ee',code:'HORNO://MEMBER_04'},
     {slug:'amir',name:'امیرعباس سالاری',role:'عضو تیم فنی',acc:0xf43f5e,accCss:'#f43f5e',code:'HORNO://MEMBER_05'},
     {slug:'pedram',name:'پدرام جلالی',role:'عضو تیم فنی',acc:0xb8ff3c,accCss:'#b8ff3c',code:'HORNO://MEMBER_06'},
@@ -1962,7 +1957,7 @@ if(coverInput){
     {name:'دیجی‌مال',color:0x22d3ee},{name:'های‌فلو',color:0xb8ff3c},{name:'هایکا',color:0xf59e0b},
     {name:'پیکدونی',color:0xf43f5e},{name:'پلتفرم جامع',color:0x22d3ee},{name:'سولوکد',color:0xb8ff3c},{name:'تستر',color:0xf59e0b}
   ];
-  var finished=false, skipFlag=false, ivs=[], tlMaster=null, tlThree=null;
+  var finished=false, skipFlag=false, splashPlayed=false, ivs=[], tlMaster=null, tlThree=null;
   var renderer=null, scene=null, camera=null;
   var reducedMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setPhase(t){ if(phaseEl)phaseEl.textContent=t; }
@@ -2025,6 +2020,7 @@ if(coverInput){
     }
     if(intro.parentNode)intro.parentNode.removeChild(intro);
     go(cur);
+    if(!splashPlayed){ splashPlayed=true; try{ if(window.playHornoSplash)window.playHornoSplash(); }catch(e){} }
   }
   function onResize(){
     if(!renderer||!camera)return;
