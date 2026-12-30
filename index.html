@@ -571,6 +571,26 @@ button,input{font-family:inherit}
   .intro-hub{width:76px;height:76px;margin:-38px 0 0 -38px}
 }
 
+
+#introSvg .orbit{fill:none;stroke:rgba(103,232,249,.45);stroke-width:1.4;stroke-dasharray:6 10;opacity:0;transform-box:fill-box;transform-origin:center;animation:introSpin 26s linear infinite}
+#introSvg .orbit.o2{stroke:rgba(245,158,11,.55);animation-duration:42s;animation-direction:reverse}
+@keyframes introSpin{to{transform:rotate(360deg)}}
+.intro-yalda{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0}
+.intro-yalda i{position:absolute;top:-4%;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e11d48;animation:introSeedFall linear infinite}
+@keyframes introSeedFall{to{transform:translateY(112vh) rotate(330deg)}}
+.intro-pom{position:absolute;left:50%;top:50%;width:150px;margin:-86px 0 0 -75px;text-align:center;opacity:0;pointer-events:none;z-index:6}
+.intro-pom svg{width:150px;height:auto;display:block;filter:drop-shadow(0 16px 30px rgba(225,29,72,.35))}
+.intro-pom span{display:block;margin-top:2px;color:#fda4af;font-weight:800;font-size:1.05rem}
+.intro-seedbit{position:absolute;left:0;top:0;width:9px;height:12px;margin:-6px 0 0 -4px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e11d48;pointer-events:none;z-index:7}
+.intro-flow{width:min(620px,88vw);margin-top:14px}
+.intro-flow-line{position:relative;height:2px;background:rgba(103,232,249,.25);margin:0 12px}
+.intro-flow-line i{position:absolute;top:50%;left:0;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--cyan);animation:introFlowRun 3.4s linear infinite}
+.intro-flow-line i:nth-child(2){background:var(--lime);animation-delay:-1.15s}
+.intro-flow-line i:nth-child(3){background:var(--amber);animation-delay:-2.3s}
+@keyframes introFlowRun{from{left:0}to{left:calc(100% - 7px)}}
+.intro-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.intro-chips span{font-size:.72rem;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:5px 12px;background:rgba(6,11,20,.55)}
+
 </style>
 </head>
 <body>
@@ -1163,11 +1183,24 @@ button,input{font-family:inherit}
 <div id="hornoSplash" aria-hidden="true"><span class="horno-ring"></span><span class="horno-ring r2"></span><img src="assets/horno-logo-splash.png" alt=""><span class="horno-splash-tag">system online</span></div>
 
 <div id="teamIntro" aria-hidden="true">
+  <div class="intro-yalda" id="introYalda"></div>
   <div class="intro-box">
     <div class="intro-title">HORNO TECH TEAM <span>— تیم فنی هورنو</span></div>
     <div class="intro-stage" id="introStage">
       <svg id="introSvg" preserveAspectRatio="none"></svg>
       <div class="intro-hub" id="introHub"><img src="assets/horno-logo-splash.png" alt=""></div>
+      <div class="intro-pom" id="introPom">
+        <svg viewBox="0 0 140 132" aria-hidden="true">
+          <path d="M74 20c-2-9-10-15-20-16 2 9 7 16 14 20z" fill="#3f9d4e"/>
+          <path d="M62 22h17l-3 15H65z" fill="#8f1029"/>
+          <circle cx="70" cy="80" r="47" fill="#cf1838"/>
+          <circle cx="50" cy="64" r="5.5" fill="#ff8fa3"/><circle cx="68" cy="56" r="5" fill="#ff8fa3"/><circle cx="86" cy="66" r="5.5" fill="#ff8fa3"/>
+          <circle cx="44" cy="84" r="5" fill="#ff8fa3"/><circle cx="64" cy="80" r="6" fill="#ffb3c2"/><circle cx="84" cy="88" r="5" fill="#ff8fa3"/>
+          <circle cx="56" cy="102" r="5" fill="#ff8fa3"/><circle cx="76" cy="104" r="4.5" fill="#ffb3c2"/>
+          <path d="M36 62c4-12 14-21 28-24" stroke="#ff9db0" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span>یلدا مبارک</span>
+      </div>
       <div class="intro-node"><div class="intro-in"><img src="assets/team/zahra.jpg" alt=""><span>زهرا فرحبخش</span></div></div>
       <div class="intro-node"><div class="intro-in"><img src="assets/team/asal.jpg" alt=""><span>عسل مهراب</span></div></div>
       <div class="intro-node"><div class="intro-in"><img src="assets/team/erfan.jpg" alt=""><span>عرفان ایلاقی</span></div></div>
@@ -1175,6 +1208,10 @@ button,input{font-family:inherit}
       <div class="intro-node"><div class="intro-in"><img src="assets/team/amir.jpg" alt=""><span>امیرعباس سالاری</span></div></div>
       <div class="intro-node"><div class="intro-in"><img src="assets/team/pedram.jpg" alt=""><span>پدرام جلالی</span></div></div>
       <div class="intro-node"><div class="intro-in"><img src="assets/team/amir-nakhaei.jpg" alt=""><span>امیر نخعی</span></div></div>
+    </div>
+    <div class="intro-flow">
+      <div class="intro-flow-line"><i></i><i></i><i></i></div>
+      <div class="intro-chips" id="introChips"><span>دیجی‌مال</span><span>های‌فلو</span><span>هایکا</span><span>پیکدونی</span><span>پلتفرم جامع</span><span>سولوکد</span><span>تستر</span></div>
     </div>
     <div class="intro-bar"><i id="introBarFill"></i></div>
     <div class="intro-status"><span id="introPct">0%</span> · در حال اتصال اعضای تیم…</div>
@@ -1722,22 +1759,45 @@ if(coverInput){
 
 
 
-/* ---------- team intro loader: members connect & packets flow ---------- */
+/* ---------- team intro loader: ~1min cinematic network + Yalda show ---------- */
 (function(){
   var intro=document.getElementById('teamIntro');
   if(!intro)return;
   var stage=document.getElementById('introStage'),
       svg=document.getElementById('introSvg'),
       hub=document.getElementById('introHub'),
+      pom=document.getElementById('introPom'),
+      yaldaLayer=document.getElementById('introYalda'),
+      chips=[].slice.call(document.querySelectorAll('#introChips span')),
       fill=document.getElementById('introBarFill'),
       pct=document.getElementById('introPct'),
+      statusEl=intro.querySelector('.intro-status'),
       nodes=[].slice.call(stage.querySelectorAll('.intro-node')),
       NS='http://www.w3.org/2000/svg',
-      finished=false, tickerFn=null;
+      finished=false, tickerFn=null, floatTweens=[], lastPhase=-1, tl=null;
+  /* falling Yalda seeds across the whole intro */
+  if(yaldaLayer){
+    for(var si=0;si<26;si++){
+      var seed=document.createElement('i');
+      var sz=6+Math.random()*7;
+      seed.style.left=(Math.random()*98)+'%';
+      seed.style.width=sz+'px'; seed.style.height=(sz*1.35)+'px';
+      seed.style.background=['#e11d48','#f43f5e','#fb7185','#f59e0b'][si%4];
+      seed.style.animationDuration=(6+Math.random()*7)+'s';
+      seed.style.animationDelay=(-Math.random()*12)+'s';
+      yaldaLayer.appendChild(seed);
+    }
+  }
   function layout(){
     var w=stage.clientWidth, hgt=stage.clientHeight;
     var cx=w/2, cy=hgt/2, rx=w*0.415, ry=hgt*0.385;
     svg.setAttribute('viewBox','0 0 '+w+' '+hgt);
+    [118,150].forEach(function(r,oi){
+      var orb=document.createElementNS(NS,'circle');
+      orb.setAttribute('cx',cx); orb.setAttribute('cy',cy); orb.setAttribute('r',r);
+      orb.setAttribute('class','orbit'+(oi?' o2':''));
+      svg.appendChild(orb);
+    });
     return nodes.map(function(node,i){
       var a=(-90+i*(360/nodes.length))*Math.PI/180;
       var x=cx+rx*Math.cos(a), y=cy+ry*Math.sin(a);
@@ -1775,32 +1835,83 @@ if(coverInput){
       });
     });
   }
+  function seedBurst(){
+    if(!window.gsap||!stage)return;
+    var cx=stage.clientWidth/2, cy=stage.clientHeight/2;
+    for(var i=0;i<16;i++){
+      var sd=document.createElement('span');
+      sd.className='intro-seedbit';
+      stage.appendChild(sd);
+      var ang=(i/16)*Math.PI*2+Math.random()*0.4, dist=95+Math.random()*120;
+      gsap.fromTo(sd,{x:cx,y:cy,opacity:1,scale:1},{
+        x:cx+Math.cos(ang)*dist,y:cy+Math.sin(ang)*dist,opacity:0,scale:.4,
+        rotation:Math.random()*280,duration:1+Math.random()*0.5,ease:'power2.out',
+        onComplete:(function(el){return function(){el.remove()}})(sd)
+      });
+    }
+  }
+  function startFloat(){
+    nodes.forEach(function(n,i){
+      floatTweens.push(gsap.to(n.querySelector('.intro-in'),{
+        y:-6,duration:1.5+i*0.07,yoyo:true,repeat:-1,ease:'sine.inOut',delay:i*0.12
+      }));
+    });
+  }
+  function setPhase(p){
+    if(p===lastPhase)return; lastPhase=p;
+    var texts=['بوت سیستم هورنو…','اتصال اعضای تیم فنی…','بارش دانه‌های یلدا…','همگام‌سازی محصولات…','لمس نهایی…','آماده‌ایم'];
+    statusEl.innerHTML='<span id="introPct">'+pct.textContent+'</span> · '+texts[p];
+    pct=document.getElementById('introPct');
+  }
+  function skipIntro(){ if(tl)tl.progress(1); }
   function finish(){
     if(finished)return; finished=true;
+    document.removeEventListener('keydown',skipIntro);
     if(tickerFn&&window.gsap)gsap.ticker.remove(tickerFn);
+    floatTweens.forEach(function(tw){tw.kill();});
+    if(window.gsap)gsap.killTweensOf(intro.querySelectorAll('.intro-in,.intro-hub,.intro-pom,.intro-chips span'));
     if(intro.parentNode)intro.parentNode.removeChild(intro);
     go(cur);
   }
-  setTimeout(function(){ if(!finished){finished=true; if(intro.parentNode)intro.parentNode.removeChild(intro); go(cur);} },6000);
-  if(!window.gsap){ setTimeout(finish,900); return; }
+  setTimeout(finish,80000);
+  intro.addEventListener('click',skipIntro);
+  document.addEventListener('keydown',skipIntro);
+  if(!window.gsap){ setTimeout(finish,1200); return; }
   tickerFn=packetStep;
   gsap.ticker.add(tickerFn);
   var obj={v:0};
-  var tl=gsap.timeline({onComplete:finish});
-  tl.fromTo('.intro-title',{opacity:0,y:10},{opacity:1,y:0,duration:.45,ease:'power2.out'},0)
-    .fromTo(hub,{opacity:0,scale:.5},{opacity:1,scale:1,duration:.6,ease:'back.out(1.8)'},0.05)
-    .to(obj,{v:100,duration:2.5,ease:'power1.inOut',onUpdate:function(){var pp=Math.round(obj.v);fill.style.width=pp+'%';pct.textContent=pp+'%';}},0.1);
+  tl=gsap.timeline({onComplete:finish});
+  tl.fromTo('.intro-title',{opacity:0,y:10},{opacity:1,y:0,duration:.6,ease:'power2.out'},0)
+    .fromTo(hub,{opacity:0,scale:.5},{opacity:1,scale:1,duration:.7,ease:'back.out(1.8)'},0.1)
+    .to(obj,{v:100,duration:52,ease:'power1.inOut',onUpdate:function(){
+        var pp=Math.round(obj.v);
+        fill.style.width=pp+'%'; pct.textContent=pp+'%';
+        setPhase(pp<12?0:pp<35?1:pp<55?2:pp<75?3:pp<97?4:5);
+      }},0.15)
+    .fromTo('#introSvg .orbit',{opacity:0},{opacity:.5,duration:1.2,ease:'power2.out'},1.6)
+    .call(startFloat,null,3.2)
+    .to(yaldaLayer,{opacity:1,duration:3,ease:'power1.inOut'},9);
   links.forEach(function(L,i){
-    var t=0.35+i*0.16;
-    tl.fromTo(L.node.querySelector('.intro-in'),{opacity:0,scale:.4,rotate:-8},{opacity:1,scale:1,rotate:0,duration:.5,ease:'back.out(1.9)'},t)
-      .to(L.path,{strokeDashoffset:0,duration:.55,ease:'power2.out'},t+0.08)
-      .add(function(){L.packets.forEach(function(c){c.setAttribute('opacity','0.95')});},t+0.55);
+    var t=0.45+i*0.22;
+    tl.fromTo(L.node.querySelector('.intro-in'),{opacity:0,scale:.4,rotate:-8},{opacity:1,scale:1,rotate:0,duration:.55,ease:'back.out(1.9)'},t)
+      .to(L.path,{strokeDashoffset:0,duration:.6,ease:'power2.out'},t+0.1)
+      .add(function(){L.packets.forEach(function(c){c.setAttribute('opacity','0.95')});},t+0.65);
   });
-  tl.to(hub,{scale:1.12,duration:.22,yoyo:true,repeat:1,ease:'power1.inOut'},2.55)
-    .to(intro,{clipPath:'circle(0% at 50% 50%)',duration:.75,ease:'power3.inOut'},2.85)
-    .to(hub,{scale:.4,opacity:0,duration:.6,ease:'power2.in'},2.85);
-  intro.addEventListener('click',function(){tl.progress(1);});
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)tl.timeScale(3);
+  tl.to(hub,{scale:1.08,duration:.5,yoyo:true,repeat:1,ease:'power1.inOut'},5.5);
+  chips.forEach(function(chip,i){
+    tl.fromTo(chip,{scale:1},{scale:1.14,borderColor:'rgba(0,229,255,.9)',color:'#67e8f9',backgroundColor:'rgba(0,229,255,.12)',boxShadow:'0 0 18px rgba(0,229,255,.35)',duration:.45,ease:'back.out(2)'},6+i*5)
+      .to(chip,{scale:1,duration:.3},6+i*5+0.5);
+  });
+  tl.to(hub,{scale:.7,opacity:0,duration:.45,ease:'back.in(1.6)'},31.5)
+    .fromTo(pom,{opacity:0,scale:.5,rotate:-6},{opacity:1,scale:1,rotate:0,duration:.7,ease:'back.out(1.7)'},32)
+    .call(seedBurst,null,32.15)
+    .to(pom,{scale:.5,opacity:0,rotate:5,duration:.5,ease:'back.in(1.5)'},40.3)
+    .to(hub,{scale:1,opacity:1,duration:.6,ease:'back.out(1.8)'},41);
+  tl.to(hub,{scale:1.15,duration:.25,yoyo:true,repeat:1,ease:'power1.inOut'},52.4)
+    .to(chips,{scale:1.1,duration:.18,yoyo:true,repeat:1,stagger:.06,ease:'power1.inOut'},52.5)
+    .to(intro,{clipPath:'circle(0% at 50% 50%)',duration:.9,ease:'power3.inOut'},54.6)
+    .to(hub,{scale:.4,opacity:0,duration:.75,ease:'power2.in'},54.6);
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)tl.timeScale(8);
 })();
 
 /* init */
