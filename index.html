@@ -2483,8 +2483,8 @@ go(0);
     return {src:src,g:g};
   });
   /* real audio files in assets/ — fall back to the synth loops above if a file is missing/unplayable */
-  var gtaFile=new Audio('assets/gta.mp3'); gtaFile.preload='auto'; gtaFile.loop=true; gtaFile.volume=.9;
-  var ftFile=new Audio('assets/football.mp3'); ftFile.preload='auto'; ftFile.loop=true; ftFile.volume=.9;
+  var gtaFile=new Audio('assets/GTA Loading Theme.mp3'); gtaFile.preload='auto'; gtaFile.loop=true; gtaFile.volume=.9;
+  var ftFile=new Audio('assets/football_ow_ow 128.mp3'); ftFile.preload='auto'; ftFile.loop=true; ftFile.volume=.9;
   var gtaFileBad=false, ftFileBad=false, pendingGtaFile=false, pendingFtFile=false;
   gtaFile.addEventListener('error',function(){ gtaFileBad=true; });
   ftFile.addEventListener('error',function(){ ftFileBad=true; });
