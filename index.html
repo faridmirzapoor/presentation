@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>هورنو — ارائهٔ تیم فنی | از ۰ و ۱ تا محصول</title>
-<meta name="description" content="ارائهٔ تیم فنی هورنو: محصولات آذر و آنچه در دی خواهید دید. دیجی‌مال، های‌فلو، میرا، سولوکد و پلتفرم جامع هورنو با RabbitMQ.">
+<meta name="description" content="ارائهٔ تیم فنی هورنو: محصولات آذر و آنچه در دی خواهید دید. دیجی‌مال، های‌فلو، سولوکد و پلتفرم جامع هورنو با RabbitMQ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
@@ -474,21 +474,6 @@ button,input{font-family:inherit}
 .tl-body h3{font-size:1.12rem;margin-bottom:6px}
 .tl-body p{color:var(--muted);line-height:1.9;font-size:.95rem}
 
-.mira-voice{display:flex;align-items:center;gap:18px;margin-top:22px;border-top:2px solid var(--line2);padding-top:18px;position:relative}
-.mira-orb{position:relative;width:62px;height:62px;flex:none;border-radius:50%;background:var(--cyan);color:#00202b;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.4rem;transition:background .3s}
-.mira-orb::before,.mira-orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(103,232,249,.55);opacity:0;pointer-events:none}
-.mira-voice.speaking .mira-orb{background:var(--lime)}
-.mira-voice.speaking .mira-orb::before{animation:ringPulse 1.6s ease-out infinite}
-.mira-voice.speaking .mira-orb::after{animation:ringPulse 1.6s .55s ease-out infinite}
-@keyframes ringPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
-.mira-wave{display:flex;align-items:center;gap:4px;height:52px;flex:1;min-width:120px}
-.mira-wave i{flex:1;max-width:7px;height:100%;border-radius:99px;background:var(--cyan);transform-origin:center;transform:scaleY(.18)}
-.mira-play{flex:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:.88rem;border:1px solid var(--line);background:rgba(0,229,255,.08);color:var(--cyan);border-radius:999px;padding:11px 20px;transition:.25s}
-.mira-play:hover{background:var(--cyan);color:#00202b}
-.mira-voice.speaking .mira-play{background:var(--lime);color:#142600;border-color:var(--lime)}
-@media (max-width:640px){.mira-voice{flex-wrap:wrap}.mira-wave{order:3;flex-basis:100%}}
-
-
 .yalda-word{position:absolute;z-index:0;top:9%;inset-inline-end:1vw;font-size:clamp(6.5rem,16vw,13rem);font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(225,29,72,.16);pointer-events:none;user-select:none}
 .yalda-decor{position:absolute;z-index:0;bottom:58px;inset-inline-end:1.6vw;width:clamp(120px,15vw,185px);pointer-events:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4))}
 .yalda-decor svg{width:100%;height:auto;display:block;overflow:visible}
@@ -593,7 +578,7 @@ button,input{font-family:inherit}
         <p class="lead anim" style="margin-top:18px">در آذر چند محصول را لانچ کردیم و یک کمپین را از صفر تا اجرا چیدیم. در دی، پلتفرم‌هایی را می‌بینید که روی همین زیرساخت سوار می‌شوند؛ از سایت جدید هورنو تا <b>سولوکد</b> و پلتفرم جامع هورنو.</p>
         <div class="chiprow anim">
           <span class="chip hot"><b>آذر:</b> دیجی‌مال • های‌فلو • یلدا</span>
-          <span class="chip cy"><b>دی:</b> هورنو • پرفورمنس • پیکدونی • ایجنت‌ها • سولوکد • میرا</span>
+          <span class="chip cy"><b>دی:</b> هورنو • پرفورمنس • پیکدونی • ایجنت‌ها • سولوکد</span>
         </div>
               </div>
       <div class="anim">
@@ -607,7 +592,6 @@ button,input{font-family:inherit}
             <div><span class="c">✓ hiflow</span> <span class="d">v1 shipped</span></div>
             <div><span class="c">✓ yalda-campaign</span> <span class="d">first run</span></div>
                         <div><span class="d">$</span> <input id="coverInput" class="term-input" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="./run --season dey"></div>
-            <div><span class="c">✓ mira</span> <span class="d">live on solution</span></div>
             <div id="coverOut"></div>
           </div>
         </div>
@@ -625,7 +609,7 @@ button,input{font-family:inherit}
     <h2 class="anim">دو فصل، یک مسیر</h2>
     <div class="elist anim">
       <div class="erow"><span class="erow-idx">01</span><div class="erow-main"><h3><span class="month-badge sm">آذر</span> — ساخته شد و لانچ شد</h3><p>دیجی‌مال با معماری Microservice، نسخهٔ اول های‌فلو با ایجنت‌های تیم محتوا و کمپین یلدا.</p><div class="chiprow" style="margin-top:10px"><span class="chip">دیجی‌مال</span><span class="chip">های‌فلو</span><span class="chip">کمپین یلدا</span></div></div><span class="erow-arrow">←</span></div>
-      <div class="erow"><span class="erow-idx">02</span><div class="erow-main"><h3><span class="month-badge dey sm">دی</span> — آنچه خواهید دید</h3><p>سایت جدید هورنو، پرفورمنس، پیکدونی، ایجنت‌ها، پلتفرم جامع با RabbitMQ، سولوکد، تستر و میرا.</p><div class="chiprow" style="margin-top:10px"><span class="chip hot">سولوکد</span><span class="chip">پلتفرم جامع</span><span class="chip">تستر</span><span class="chip cy">میرا</span><span class="chip">پیکدونی</span><span class="chip">و سورپرایزها</span></div></div><span class="erow-arrow">←</span></div>
+      <div class="erow"><span class="erow-idx">02</span><div class="erow-main"><h3><span class="month-badge dey sm">دی</span> — آنچه خواهید دید</h3><p>سایت جدید هورنو، پرفورمنس، پیکدونی، ایجنت‌ها، پلتفرم جامع با RabbitMQ، سولوکد و تستر.</p><div class="chiprow" style="margin-top:10px"><span class="chip hot">سولوکد</span><span class="chip">پلتفرم جامع</span><span class="chip">تستر</span><span class="chip">پیکدونی</span><span class="chip">و سورپرایزها</span></div></div><span class="erow-arrow">←</span></div>
     </div>
   </div>
 </section>
@@ -760,39 +744,7 @@ button,input{font-family:inherit}
     <h2 class="anim" style="margin-top:12px">فصل دو: <span class="month-badge dey">دی</span></h2>
     <p class="lead anim">آنچه خواهید دید، روی همان تجربهٔ آذر بنا شده: Microservice جدی‌تر، ایجنت‌های بیشتر و یک پلتفرم جامع که همه را به هم وصل می‌کند.</p>
     <div class="chiprow anim">
-      <span class="chip">سایت هورنو</span><span class="chip">پرفورمنس</span><span class="chip">پیکدونی</span><span class="chip">پلتفرم ایجنت‌ها</span><span class="chip cy">پلتفرم جامع + RabbitMQ</span><span class="chip">تستر</span><span class="chip cy">میرا</span><span class="chip hot">سولوکد</span>
-    </div>
-  </div>
-</section>
-
-<!-- 09 MIRA -->
-<section class="slide" data-title="میرا — گفت‌وگوی هوشمند">
-  <div class="wrap">
-    <div class="grid2">
-      <div>
-        <div class="kicker anim">MIRA <span class="fa">— دستیار گفت‌وگوی هوشمند سولوشن</span></div>
-        <h2 class="anim">مکالمه‌ای سریع که مشتری را<br>به خرید می‌رساند.</h2>
-        <p class="lead anim">میرا روی سایت سولوشن است؛ سریع و بر اساس اطلاعات واقعی کسب‌وکار جواب می‌دهد و مشتری را تا خرید و ثبت لید هدایت می‌کند.</p>
-        <div class="chiprow anim">
-          <span class="chip cy">گفت‌وگوی آنی</span><span class="chip">هدایت داخل صفحات سایت</span><span class="chip">ثبت درخواست و لید در فرم مجزا</span>
-          <span class="chip">اتصال به سایت سولوشن</span><span class="chip hot">Large Scale</span>
-        </div>
-        <a class="open-link anim" href="https://solutionadsgroup.ir" target="_blank" rel="noopener">سایت سولوشن <span class="mono">https://solutionadsgroup.ir ↗</span></a>
-        <div class="mira-voice anim" id="miraVoice">
-          <div class="mira-orb">M</div>
-          <div class="mira-wave" id="miraWave" aria-hidden="true"></div>
-          <button class="mira-play" id="miraPlay" type="button">▶ پخش صدای میرا</button>
-        </div>
-        <p class="hint anim" style="text-align:start;margin-top:8px">میرای صوتی؛ با موج صدای ایجنت‌های هوش مصنوعی حرف می‌زند.</p>
-      </div>
-      <div class="anim" style="display:flex;flex-direction:column;min-height:0;position:relative">
-        <div class="browser" style="height:min(58vh,560px)">
-          <div class="browser-hd"><i></i><i></i><i></i><span class="url">https://solutionadsgroup.ir</span></div>
-          <div class="shot" data-scroll><iframe src="https://solutionadsgroup.ir" title="سایت سولوشن؛ میرا" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
-          <span class="float-badge" style="top:56px;inset-inline-start:12px;pointer-events:none">میرا آنلاین • پاسخ آنی</span>
-        </div>
-        <p class="hint">سایت زندهٔ سولوشن؛ میرا همین‌جا جواب می‌دهد. با ⛶ تمام‌صفحه، با ⤡ اندازهٔ قاب را عوض کنید.</p>
-      </div>
+      <span class="chip">سایت هورنو</span><span class="chip">پرفورمنس</span><span class="chip">پیکدونی</span><span class="chip">پلتفرم ایجنت‌ها</span><span class="chip cy">پلتفرم جامع + RabbitMQ</span><span class="chip">تستر</span><span class="chip hot">سولوکد</span>
     </div>
   </div>
 </section>
@@ -1014,10 +966,9 @@ button,input{font-family:inherit}
       <div class="erow"><span class="erow-idx">03</span><div class="erow-main"><h3>پیکدونی</h3><p>مارکت‌پلیس محصولات طراحان؛ آیکون و دارایی دیجیتال.</p></div><span class="erow-arrow">←</span></div>
       <div class="erow"><span class="erow-idx">04</span><div class="erow-main"><h3>پلتفرم جامع هورنو</h3><p>اتصال همهٔ بخش‌ها با RabbitMQ و Multi-tenancy.</p></div><span class="erow-arrow">←</span></div>
       <div class="erow"><span class="erow-idx">05</span><div class="erow-main"><h3>سولوکد</h3><p>ترمینال کدنویسی با مدل‌های روز، مدیریت مالی و کانتکست حرفه‌ای.</p></div><span class="erow-arrow">←</span></div>
-      <div class="erow"><span class="erow-idx">06</span><div class="erow-main"><h3>میرا</h3><p>گفت‌وگوی هوشمند روی سایت سولوشن؛ سریع، با ثبت لید.</p></div><span class="erow-arrow">←</span></div>
-      <div class="erow hot"><span class="erow-idx">؟</span><div class="erow-main"><h3>سورپرایزها</h3><p>یک‌سری سورپرایز هم در راه است. جزئیاتش را همین‌جا، سر وقت، خواهید دید.</p></div><span class="erow-arrow">←</span></div>
+            <div class="erow hot"><span class="erow-idx">؟</span><div class="erow-main"><h3>سورپرایزها</h3><p>یک‌سری سورپرایز هم در راه است. جزئیاتش را همین‌جا، سر وقت، خواهید دید.</p></div><span class="erow-arrow">←</span></div>
     </div>
-    <p class="gallery-note anim">میرا را هم در همین فصل دیدید؛ روی سایت سولوشن زنده است. حالا برویم سراغ دیزاین‌ها.</p>
+    <p class="gallery-note anim">حالا برویم سراغ دیزاین‌ها.</p>
   </div>
 </section>
 
@@ -1166,7 +1117,7 @@ button,input{font-family:inherit}
     <img class="anim" src="assets/horno-logo.png" alt="هورنو" style="height:52px;width:auto;margin-bottom:14px">
     <div class="kicker anim" style="text-align:center">EXIT_CODE <span class="fa">— پایان ارائه</span></div>
     <h2 class="anim" style="font-size:clamp(2.2rem,5vw,3.8rem)">از ۰ و ۱ شروع کردیم،<br>به <span class="grad">محصول</span> رسیدیم.</h2>
-    <p class="lead anim" style="margin:0 auto">آذر را دیدید: دیجی‌مال، های‌فلو، یلدا و میرا. دی را هم خواهید دید: هورنو، پرفورمنس، پیکدونی، ایجنت‌ها، پلتفرم جامع با RabbitMQ و سولوکد. ممنون از تیم فنی هورنو که این‌ها را ساخت.</p>
+    <p class="lead anim" style="margin:0 auto">آذر را دیدید: دیجی‌مال، های‌فلو و یلدا. دی را هم خواهید دید: هورنو، پرفورمنس، پیکدونی، ایجنت‌ها، پلتفرم جامع با RabbitMQ و سولوکد. ممنون از تیم فنی هورنو که این‌ها را ساخت.</p>
     <div class="term anim" style="width:min(620px,92vw);margin-top:28px">
       <div class="term-bd" style="min-height:0;text-align:left">
         <div><span class="d">$</span> git commit -m <span class="v">"azar: shipped"</span></div>
@@ -1714,65 +1665,12 @@ if(coverInput){
     else if(cmd==='dey'){printLine('> jumping to chapter 02 — dey','g');setTimeout(function(){gotoTitle('فصل دوم')},450);}
     else if(cmd==='azar'){printLine('> jumping to chapter 01 — azar','g');setTimeout(function(){gotoTitle('فصل اول')},450);}
     else if(cmd==='whoami'){printLine('horno-tech-team');}
-    else if(cmd==='ls'){printLine('digimal/  hiflow/  mira/  solocode/  tester/  horno-platform/');}
+    else if(cmd==='ls'){printLine('digimal/  hiflow/  solocode/  tester/  horno-platform/');}
     else if(cmd==='sudo'){printLine('permission denied: nice try.');}
     else if(cmd){printLine('command not found: '+cmd+' — type "help"');}
   });
 }
 
-
-/* ---------- Mira voice: wavy AI voice widget ---------- */
-var miraWave=document.getElementById('miraWave');
-if(miraWave){
-  var bars=[];
-  for(var wi=0;wi<26;wi++){var wb=document.createElement('i');miraWave.appendChild(wb);bars.push(wb);}
-  var speaking=false,
-      miraWidget=document.getElementById('miraVoice'),
-      miraBtn=document.getElementById('miraPlay');
-  function setSpeaking(on){
-    speaking=on;
-    miraWidget.classList.toggle('speaking',on);
-    miraBtn.textContent=on?'■ در حال پخش…':'▶ پخش صدای میرا';
-  }
-  (function waveLoop(t){
-    t=t||0;
-    for(var j=0;j<bars.length;j++){
-      var amp=speaking?1:.22;
-      var v=.18+amp*(.55*Math.abs(Math.sin(t/240+j*.55))+.3*Math.abs(Math.sin(t/97+j*1.7)));
-      if(speaking)v*=(0.75+0.45*Math.abs(Math.sin(t/310+j)));
-      bars[j].style.transform='scaleY('+Math.min(1,v).toFixed(3)+')';
-    }
-    requestAnimationFrame(waveLoop);
-  })(0);
-  miraBtn.addEventListener('click',function(){
-    if(speaking){
-      if('speechSynthesis' in window)speechSynthesis.cancel();
-      setSpeaking(false);
-      return;
-    }
-    if(!('speechSynthesis' in window)){
-      setSpeaking(true);
-      setTimeout(function(){setSpeaking(false)},3200);
-      return;
-    }
-    speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance('سلام! من میرا هستم، دستیار هوشمند سولوشن. چطور می‌توانم کمکتان کنم؟');
-    u.lang='fa-IR'; u.rate=1; u.pitch=1.05;
-    try{
-      var vs=speechSynthesis.getVoices()||[];
-      for(var k=0;k<vs.length;k++){
-        if(vs[k].lang&&vs[k].lang.toLowerCase().indexOf('fa')===0){u.voice=vs[k];break;}
-      }
-    }catch(e){}
-    u.onstart=function(){setSpeaking(true)};
-    u.onend=function(){setSpeaking(false)};
-    u.onerror=function(){setSpeaking(false)};
-    speechSynthesis.speak(u);
-    setTimeout(function(){
-      if(!speechSynthesis.speaking&&!speechSynthesis.pending)setSpeaking(false);
-    },700);
-  });
-}
 
 /* init */
 slides[0].classList.add('active');
