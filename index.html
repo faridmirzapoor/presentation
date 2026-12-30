@@ -625,11 +625,6 @@ button,input{font-family:inherit}
 .intro-chips2 span{font-size:.74rem;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:6px 14px;background:rgba(6,11,20,.6)}
 .intro-seedbit{position:absolute;left:0;top:0;width:9px;height:12px;margin:-6px 0 0 -4px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e11d48;pointer-events:none;z-index:7}
 .intro-shock{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--cyan);pointer-events:none;z-index:6}
-.intro-lockup-wrap{position:absolute;inset:0;display:grid;place-items:center;z-index:8;pointer-events:none}
-.intro-lockup{text-align:center;opacity:0}
-.intro-lockup-pill{background:#fff;border-radius:22px;padding:18px 28px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
-.intro-lockup-pill img{width:min(360px,68vw);height:auto;display:block}
-.intro-lockup-tag{margin-top:16px;color:var(--cyan);font-weight:800;font-size:1.05rem;opacity:0}
 @media (max-width:640px){
   .intro-panels{height:46vh;min-height:280px}
   .intro-panel-meta{padding:20px}
@@ -1369,7 +1364,6 @@ button,input{font-family:inherit}
       <div class="intro-flow2-line" id="introFlowLine"><i id="introFlowDot"></i></div>
       <div class="intro-chips2" id="introChips2"><span>دیجی‌مال</span><span>های‌فلو</span><span>هایکا</span><span>پیکدونی</span><span>پلتفرم جامع</span><span>سولوکد</span><span>تستر</span></div>
     </div>
-    <div class="intro-lockup-wrap"><div class="intro-lockup" id="introLockup"><div class="intro-lockup-pill"><img src="assets/horno-logo-splash.png" alt=""></div><div class="intro-lockup-tag" id="introLockTag">از ۰ و ۱ تا محصول</div></div></div>
   </div>
   <div id="introLabels"></div>
   <div class="intro-caption-wrap"><div id="introCaption"><span id="capCode" dir="ltr"></span><span id="capName"></span><span id="capRole"></span></div></div>
@@ -1835,8 +1829,10 @@ if(coverInput){
     }
   }
   var hornoBusy=false;
-  function playHornoSplash(){
-    if(hornoBusy)return;
+  function playHornoSplash(onCover){
+    var coverFired=false;
+    function fireCover(){ if(coverFired)return; coverFired=true; if(onCover)try{onCover();}catch(e){} }
+    if(hornoBusy){ fireCover(); return; }
     hornoBusy=true;
     var splash=document.getElementById('hornoSplash');
     var simg=splash?splash.querySelector('img'):null;
@@ -1860,6 +1856,7 @@ if(coverInput){
         .set(splash,{visibility:'visible',clipPath:'circle(0% at 50% 50%)'})
         .add(function(){splash.classList.add('on')})
         .to(splash,{clipPath:'circle(142% at 50% 50%)',duration:.65,ease:'power3.inOut'})
+        .call(fireCover)
         .fromTo(simg,{opacity:0,scale:.66,rotate:-5,filter:'blur(16px)'},{opacity:1,scale:1,rotate:0,filter:'blur(0px)',duration:.7,ease:'back.out(1.6)'},'-=.15')
         .fromTo(rings,{opacity:.6,scale:.35},{opacity:0,scale:2.7,duration:1.05,ease:'power2.out',stagger:.15},'<')
         .fromTo(stag,{opacity:0,y:12,letterSpacing:'.72em'},{opacity:.85,y:0,letterSpacing:'.42em',duration:.55,ease:'power2.out'},'-=.4')
@@ -1870,6 +1867,7 @@ if(coverInput){
       splash.classList.add('on','fallback');
       splash.style.visibility='visible';
       splash.style.clipPath='circle(142% at 50% 50%)';
+      fireCover();
       simg.style.opacity='1';
       if(stag)stag.style.opacity='.85';
       setTimeout(function(){
@@ -1881,6 +1879,7 @@ if(coverInput){
       },1700);
     }else{
       hornoBusy=false;
+      fireCover();
     }
   }
   window.playHornoSplash=playHornoSplash;
@@ -1931,8 +1930,6 @@ if(coverInput){
       glitch=document.getElementById('introGlitch'),
       flash=document.getElementById('introFlash'),
       yaldaLayer=document.getElementById('introYalda'),
-      lockup=document.getElementById('introLockup'),
-      lockTag=document.getElementById('introLockTag'),
       fill=document.getElementById('introBarFill'),
       pct=document.getElementById('introPct'),
       phaseEl=document.getElementById('introPhase'),
@@ -1996,7 +1993,8 @@ if(coverInput){
   }
   function skipIntro(){
     skipFlag=true;
-    if(tlThree)tlThree.progress(1);
+    if(splashPlayed)return;
+    if(tlThree)playFinalSplash();
     else if(tlMaster)tlMaster.progress(1);
   }
   function finish(){
@@ -2020,7 +2018,15 @@ if(coverInput){
     }
     if(intro.parentNode)intro.parentNode.removeChild(intro);
     go(cur);
-    if(!splashPlayed){ splashPlayed=true; try{ if(window.playHornoSplash)window.playHornoSplash(); }catch(e){} }
+  }
+  function playFinalSplash(){
+    if(splashPlayed)return; splashPlayed=true;
+    if(tlMaster)tlMaster.kill();
+    if(tlThree)tlThree.kill();
+    try{
+      if(window.playHornoSplash)window.playHornoSplash(function(){finish();});
+      else finish();
+    }catch(e){ finish(); }
   }
   function onResize(){
     if(!renderer||!camera)return;
@@ -2262,10 +2268,7 @@ if(coverInput){
       .to(lines.map(function(Ln){return Ln.el;}),{opacity:0,duration:.6,ease:'power2.in'},17.9)
       .to(svg.querySelectorAll('.pring'),{opacity:0,duration:.6,ease:'power2.in'},17.9)
       .to(hub,{scale:1.25,opacity:0,duration:.6,ease:'power2.in'},18.6)
-      .fromTo(lockup,{opacity:0,y:22},{opacity:1,y:0,duration:.9,ease:'power2.out'},19.4)
-      .fromTo(lockTag,{opacity:0,y:12},{opacity:1,y:0,duration:.5,ease:'power2.out'},20.1)
-      .to(intro,{clipPath:'circle(0% at 50% 50%)',duration:.9,ease:'power3.inOut'},21.7)
-      .to(lockup,{scale:.5,opacity:0,duration:.7,ease:'power2.in'},21.7);
+      .call(playFinalSplash,null,19.4);
     if(reducedMotion)tlThree.timeScale(2.2);
   }
 })();
