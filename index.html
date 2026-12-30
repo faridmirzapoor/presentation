@@ -541,6 +541,13 @@ button,input{font-family:inherit}
 .tkn-name b{display:block;font-size:.88rem;font-weight:800;color:#fff;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.8);white-space:nowrap}
 .tkn-name span{display:block;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.14em;color:var(--posc,#00e5ff);margin-top:1px}
 .team-hint{text-align:center;color:var(--muted2);font-size:.82rem;margin-top:14px}
+.ball{position:absolute;left:0;top:0;width:36px;height:36px;z-index:5;pointer-events:none;visibility:hidden}
+.ball i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffffff,#dbe2ef 58%,#aeb9cf);box-shadow:0 6px 14px rgba(0,0,0,.45),inset -4px -6px 10px rgba(20,30,60,.25);position:relative}
+.ball i::before{content:'';position:absolute;left:50%;top:50%;width:13px;height:13px;background:#131b2e;transform:translate(-50%,-50%);clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%)}
+.ball i::after{content:'';position:absolute;left:6px;top:14px;width:7px;height:7px;border-radius:50%;background:#131b2e}
+.ball-bubble{position:absolute;left:0;top:0;z-index:6;max-width:244px;min-width:110px;background:#fff;color:#0a1220;border-radius:14px;padding:9px 13px;font-size:.88rem;font-weight:800;line-height:1.75;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;visibility:hidden;pointer-events:none}
+.ball-bubble::after{content:'';position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.ball-bubble.below::after{bottom:auto;top:-7px}
 .team-card-wrap{position:absolute;inset:0;z-index:60;display:grid;place-items:center;visibility:hidden;opacity:0;pointer-events:none}
 .team-card-wrap.open{visibility:visible;opacity:1;pointer-events:auto}
 .team-card-backdrop{position:absolute;inset:0;background:rgba(3,5,9,.62)}
@@ -2298,6 +2305,7 @@ if(coverInput){
   var current=null, animating=false;
   function openCard(btn){
     if(!btn||animating)return;
+    try{hideBubble();}catch(e){}
     var slug=btn.getAttribute('data-slug');
     var color=btn.getAttribute('data-color')||'#00e5ff';
     var photo=document.getElementById('tcPhoto');
@@ -2349,6 +2357,114 @@ if(coverInput){
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&current){ e.preventDefault(); e.stopPropagation(); closeCard(); }
   },true);
+  /* ---------- ball rally + funny dialogues on the pitch (no goals, readable pace) ---------- */
+  var LINES=[
+    ['farid','بچه‌ها، بازی رو آروم و با اعتمادبه‌نفس از عقب شروع می‌کنیم!'],
+    ['zahra','اعتمادبه‌نفس خوبه؛ ولی برنامهٔ تحویل دست شماست، یادتون نره.'],
+    ['erfan','کد تمیز، پاس تمیز. بفرست بره.'],
+    ['pedram','من آمادهٔ سانترم... فقط سانترها رو دقیق بفرستین دیگه!'],
+    ['asal','از دید محصول، این توپ باید تا آخر هفته به دروازه برسه.'],
+    ['amir-nakhaei','از نظر UI، توپ الان تو قشنگ‌ترین حالت ممکنشه.'],
+    ['amir','هرچی پاس بدین برمی‌گرده پیش من؛ من دروازه‌ام، فرار نمی‌کنم.'],
+    ['farid','آفرین! همین آرامش خط دفاعه که تیم رو می‌سازه.'],
+    ['erfan','یه لحظه صبر کن... کسی بک‌آپ گرفته؟'],
+    ['zahra','بک‌آپ؟ ما اصلاً بازی رو بدون بک‌آپ شروع نکردیم.'],
+    ['pedram','توپ رو نگه دارین، دارم از جناح چپ نزدیک می‌شم!'],
+    ['asal','نزدیک شدن مهم نیست؛ مهم اینه KPI گل چیه؟'],
+    ['amir-nakhaei','اگه گل بزنیم، سلیقه‌م از همه بالاتره.'],
+    ['amir','گل که بزنین من اینجام، خیالتون راحت.'],
+    ['farid','امروز قرار نیست گل بزنیم؛ امروز قراره تیم باشیم.'],
+    ['zahra','دقیقاً. پاس، پاس، پاس... تا محصول آماده بشه.']
+  ];
+  var bySlug={};
+  tokens.forEach(function(t){ bySlug[t.getAttribute('data-slug')]=t; });
+  var bubble=document.createElement('div');
+  bubble.className='ball-bubble'; bubble.id='ballBubble';
+  var bubbleText=document.createElement('span');
+  bubble.appendChild(bubbleText);
+  pitch.appendChild(bubble);
+  var ballEl=document.createElement('div');
+  ballEl.className='ball';
+  var ballInner=document.createElement('i');
+  ballEl.appendChild(ballInner);
+  pitch.appendChild(ballEl);
+  var ballRunning=false, ballPlaced=false, ballTimer=null, lineIdx=0;
+  var reducedBall=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function clampN(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function tokenCenter(tok){
+    return { x: tok.offsetLeft+tok.offsetWidth/2, y: tok.offsetTop+tok.offsetHeight/2 };
+  }
+  function placeBall(x,y){
+    gsap.set(ballEl,{xPercent:-50,yPercent:-50,x:x,y:y});
+    ballPlaced=true;
+  }
+  function hideBubble(){
+    if(!bubble)return;
+    try{ gsap.killTweensOf(bubble); gsap.to(bubble,{autoAlpha:0,scale:.9,duration:.22,ease:'power1.in'}); }catch(e){}
+  }
+  function showBubble(tok,text){
+    bubbleText.textContent=text;
+    var c=tokenCenter(tok), tr=tok.offsetWidth/2;
+    var bw=bubble.offsetWidth||200, bh=bubble.offsetHeight||60;
+    var pw=pitch.clientWidth||800;
+    var x=clampN(c.x-bw/2,8,Math.max(8,pw-bw-8));
+    var y=c.y-tr-bh-16, below=false;
+    if(y<8){ y=c.y+tr+16; below=true; }
+    bubble.classList.toggle('below',below);
+    gsap.killTweensOf(bubble);
+    gsap.fromTo(bubble,{x:x,y:y,autoAlpha:0,scale:.85},{autoAlpha:1,scale:1,duration:.35,ease:'back.out(1.7)',transformOrigin: below?'50% 0%':'50% 100%'});
+  }
+  function passTo(tok,done){
+    var sx=gsap.getProperty(ballEl,'x')||0, sy=gsap.getProperty(ballEl,'y')||0;
+    var c=tokenCenter(tok);
+    var dx=sx-c.x, dy=sy-c.y, dist=Math.sqrt(dx*dx+dy*dy);
+    var tr=tok.offsetWidth/2, br=(ballEl.offsetWidth||36)/2;
+    var tx=c.x, ty=c.y;
+    if(dist>1){ tx=c.x+dx/dist*(tr+br+2); ty=c.y+dy/dist*(tr+br+2); }
+    else tx=c.x+tr+br+2;
+    var dur=clampN(dist/320,.45,1.15);
+    gsap.killTweensOf(ballEl); gsap.killTweensOf(ballInner);
+    gsap.set(ballInner,{y:0});
+    gsap.to(ballEl,{x:tx,y:ty,duration:dur,ease:'power1.inOut',onComplete:function(){ if(done)done(); }});
+    gsap.fromTo(ballInner,{y:0},{y:-Math.min(26,Math.max(8,dist*.10)),duration:dur/2,yoyo:true,repeat:1,ease:'power1.out'});
+    gsap.to(ballInner,{rotation:'+='+(tx<sx?-540:540),duration:dur,ease:'none'});
+  }
+  function ballStep(){
+    if(!ballRunning)return;
+    if(current||animating){ hideBubble(); ballTimer=setTimeout(ballStep,700); return; }
+    var line=LINES[lineIdx%LINES.length]; lineIdx++;
+    var tok=bySlug[line[0]];
+    if(!tok){ ballTimer=setTimeout(ballStep,300); return; }
+    passTo(tok,function(){
+      if(!ballRunning)return;
+      if(current||animating){ hideBubble(); ballTimer=setTimeout(ballStep,700); return; }
+      showBubble(tok,line[1]);
+      var wait=clampN(1000+line[1].length*55,2600,4200);
+      ballTimer=setTimeout(function(){
+        hideBubble();
+        ballTimer=setTimeout(ballStep,450);
+      },wait);
+    });
+  }
+  function ballSet(on){
+    if(on===ballRunning)return;
+    ballRunning=on;
+    if(on){
+      ballEl.style.visibility='visible';
+      if(!ballPlaced)placeBall((pitch.clientWidth||800)/2,(pitch.clientHeight||520)/2);
+      if(!reducedBall)ballStep();
+    }else{
+      if(ballTimer)clearTimeout(ballTimer);
+      try{ gsap.killTweensOf(ballEl); gsap.killTweensOf(ballInner); }catch(e){}
+      hideBubble();
+    }
+  }
+  var teamSlide=pitch.closest?pitch.closest('.slide'):null;
+  if(teamSlide&&window.MutationObserver){
+    new MutationObserver(function(){ ballSet(teamSlide.classList.contains('active')); })
+      .observe(teamSlide,{attributes:true,attributeFilter:['class']});
+    ballSet(teamSlide.classList.contains('active'));
+  }
 })();
 
 /* init */
@@ -2483,7 +2599,7 @@ go(0);
     return {src:src,g:g};
   });
   /* real audio files in assets/ — fall back to the synth loops above if a file is missing/unplayable */
-  var gtaFile=new Audio('assets/GTA Loading Theme.mp3'); gtaFile.preload='auto'; gtaFile.loop=true; gtaFile.volume=.9;
+  var gtaFile=new Audio('assets/GTALoadingTheme.mp3'); gtaFile.preload='auto'; gtaFile.loop=true; gtaFile.volume=.9;
   var ftFile=new Audio('assets/football_ow_ow 128.mp3'); ftFile.preload='auto'; ftFile.loop=true; ftFile.volume=.9;
   var gtaFileBad=false, ftFileBad=false, pendingGtaFile=false, pendingFtFile=false;
   gtaFile.addEventListener('error',function(){ gtaFileBad=true; });
