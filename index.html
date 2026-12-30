@@ -976,6 +976,7 @@ button,input{font-family:inherit}
       <div class="anim">
         <div class="browser" style="height:min(52vh,520px)">
           <div class="browser-hd"><i></i><i></i><i></i><span class="url">http://192.168.140.220</span></div>
+          <!-- Dify console sends X-Frame-Options: DENY + CSP frame-ancestors 'none' from its Next.js middleware, so browsers refuse to frame it (HiFlow allows framing). To load live here, strip those headers at Dify's nginx on 192.168.140.220 (proxy_hide_header X-Frame-Options / Content-Security-Policy + add_header Content-Security-Policy "frame-ancestors *" always;) and restart the nginx container. Until then the fallback layer below stays visible. -->
           <div class="shot shot-live"><iframe id="difyFrame" src="http://192.168.140.220" title="Dify — نسخهٔ زنده" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals allow-downloads"></iframe>
             <div class="dify-fallback" id="difyFallback">
               <div class="dify-fb-pill"><img src="assets/dify-logo.svg" alt="Dify"></div>
