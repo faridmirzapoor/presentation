@@ -603,10 +603,19 @@ button,input{font-family:inherit}
 
 @keyframes introSpin{to{transform:rotate(360deg)}}
 #postSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#postSvg line{stroke:rgba(103,232,249,.55);stroke-width:1.6}
-#postSvg .pring{fill:none;stroke:rgba(103,232,249,.4);stroke-width:1.4;stroke-dasharray:6 10;transform-box:fill-box;transform-origin:center;animation:introSpin 18s linear infinite}
-#postSvg .pring.o2{stroke:rgba(244,63,94,.5);animation-duration:28s;animation-direction:reverse}
+#postSvg line{stroke:rgba(0,229,255,.32);stroke-width:1.2}
+#postSvg .pring{fill:none;stroke:rgba(0,229,255,.22);stroke-width:1.4;stroke-dasharray:6 10;transform-box:fill-box;transform-origin:center;animation:introSpin 18s linear infinite}
+#postSvg .pring.o2{stroke:rgba(180,203,228,.35);animation-duration:28s;animation-direction:reverse}
 #burstLayer{position:absolute;inset:0;pointer-events:none;z-index:5}
+.post-hub{position:absolute;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 20px 55px rgba(0,0,0,.55);opacity:0}
+.post-hub img{width:66px;height:auto;display:block}
+.post-prod{position:absolute;left:0;top:0;width:158px;margin:-35px 0 0 -79px;padding:11px 14px 10px;border-radius:16px;background:rgba(10,17,30,.94);border:1px solid rgba(170,205,255,.35);color:#fff;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45);opacity:0}
+.post-prod b{display:block;font-size:1rem;font-weight:800;line-height:1.3}
+.post-prod small{display:block;font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.24em;color:#b4cbe4;margin-top:2px}
+.post-prod-dot{display:block;width:8px;height:8px;border-radius:50%;margin:0 auto 6px}
+.post-lab{position:absolute;left:0;top:0;width:150px;margin:-24px 0 0 -75px;text-align:center;pointer-events:none;opacity:0}
+.post-lab b{display:block;font-size:1.02rem;font-weight:800;color:#fff;line-height:1.35;text-shadow:0 3px 16px rgba(0,0,0,.9)}
+.post-lab span{display:block;font-size:.74rem;font-weight:600;color:#b4cbe4;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 .burst-card{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:16px;overflow:hidden;border:2px solid var(--acc,#22d3ee);box-shadow:0 14px 34px rgba(0,0,0,.55);opacity:0;background:#0a1220}
 .burst-card img{width:100%;height:100%;object-fit:cover;display:block}
 .spoke-dot{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(184,255,60,.85);pointer-events:none;z-index:6}
@@ -616,8 +625,6 @@ button,input{font-family:inherit}
 .intro-chips2 span{position:absolute;left:50%;top:42%;white-space:nowrap}
 
 /* three-act additions (labels/caption/canvas over lineup base) */
-#intro3d{position:absolute;inset:0;z-index:1;opacity:0}
-#intro3d canvas{display:block}
 #introLabels{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
   .intro-lab{position:absolute;left:0;top:0;transform:translate(-50%,-155%);font-size:1.02rem;font-weight:700;color:#ffffff;background:transparent;border:0;padding:0;white-space:nowrap;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.85)}
 .intro-lab.prod{color:#b4cbe4;font-size:.94rem;font-weight:600}
@@ -1220,7 +1227,6 @@ button,input{font-family:inherit}
 <div id="hornoSplash" aria-hidden="true"><span class="horno-ring"></span><span class="horno-ring r2"></span><img src="assets/horno-logo-splash.png" alt=""><span class="horno-splash-tag">system online</span></div>
 
 <div id="teamIntro" aria-hidden="true">
-  <div id="intro3d"></div>
   <div class="intro-gridbg"></div>
   <div class="intro-yalda" id="introYalda"></div>
   <div class="intro-bar-top"><span dir="ltr">HORNO // TECH TEAM INTRO</span><span><span id="introPhase">BOOT</span> · <span id="introPct">0%</span></span></div>
@@ -1329,7 +1335,6 @@ button,input{font-family:inherit}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1971,7 +1976,7 @@ if(coverInput){
   }
   /* ============ PHASE A: slide lineup (member panels) ============ */
   tlMaster=gsap.timeline({onComplete:function(){
-    if(skipFlag){ finish(); } else { try{ startThree(); }catch(e){ finish(); } }
+    if(skipFlag){ finish(); } else { try{ startPost(); }catch(e){ finish(); } }
   }});
   tlMaster.fromTo(flash,{opacity:0},{opacity:.7,duration:.07,yoyo:true,repeat:1},0)
     .set(panels,{autoAlpha:0},0)
@@ -2012,1387 +2017,177 @@ if(coverInput){
     .call(function(){setPhase('CPU // BOOT');},null,27.5);
   if(reducedMotion)tlMaster.timeScale(3);
 
-  /* ============ PHASE B: Three.js motherboard ============ */
-  function startThree(){
+  /* ============ PHASE B: 2D constellation outro (GSAP, no WebGL) ============ */
+  function startPost(){
     if(finished)return;
-    if(!window.THREE){ finish(); return; }
-    gsap.fromTo(canvasBox,{opacity:0},{opacity:1,duration:.6,ease:'power2.out'});
-    try{
-      renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-    }catch(err){ finish(); return; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-    renderer.setSize(intro.clientWidth,intro.clientHeight);
-    renderer.outputEncoding=THREE.sRGBEncoding;
-    renderer.toneMapping=THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.12;
-    renderer.shadowMap.enabled=true;
-    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    canvasBox.appendChild(renderer.domElement);
-    window.addEventListener('resize',onResize);
-    scene=new THREE.Scene();
-    scene.environment=(function(){
-      function face(top,mid,bot,sx,sx2){
-        var c=document.createElement('canvas'); c.width=c.height=256;
-        var g=c.getContext('2d'); if(!g)return c;
-        var gr=g.createLinearGradient(0,0,0,256);
-        gr.addColorStop(0,top); gr.addColorStop(.55,mid); gr.addColorStop(1,bot);
-        g.fillStyle=gr; g.fillRect(0,0,256,256);
-        if(sx!=null){g.fillStyle='rgba(255,255,255,.85)';g.fillRect(sx,30,34,110);}
-        if(sx2!=null){g.fillStyle='rgba(160,225,255,.55)';g.fillRect(sx2,60,20,80);}
-        return c;
-      }
-      var t=new THREE.CubeTexture([
-        face('#5b7fa6','#1d2f47','#05070c',120,170),
-        face('#4a6b8f','#16263c','#05070c',60,200),
-        face('#d7e9fa','#5f83a8','#22384f',null,null),
-        face('#16263c','#0d1828','#04060a',null,null),
-        face('#52799e','#1a2b42','#05070c',180,70),
-        face('#46688c','#122034','#05070c',40,150)]);
-      t.encoding=THREE.sRGBEncoding;
-      t.needsUpdate=true; return t;
-    })();
-    scene.fog=new THREE.Fog(0x05070c,42,100);
-    camera=new THREE.PerspectiveCamera(55,intro.clientWidth/intro.clientHeight,0.1,140);
-    camera.position.set(8.5,22,8.5);
-    var targetObj={x:0,y:0.2,z:0};
-    var spinObj={v:.4}, speedObj={m:1}, powerObj={v:0}, camOrbit={a:Math.PI/4,r:9,y:17.5}, camMode='free';
-    scene.add(new THREE.HemisphereLight(0xbdd8f2,0x0a1220,.55));
-    scene.add(new THREE.AmbientLight(0x8fb4d8,.2));
-    var dirLight=new THREE.DirectionalLight(0xffffff,1.45); dirLight.position.set(8,17,6); dirLight.castShadow=true;
-    dirLight.shadow.mapSize.set(4096,4096);
-    dirLight.shadow.camera.left=-14.5; dirLight.shadow.camera.right=14.5; dirLight.shadow.camera.top=14.5; dirLight.shadow.camera.bottom=-14.5;
-    dirLight.shadow.camera.near=2; dirLight.shadow.camera.far=48; dirLight.shadow.bias=-0.0004; dirLight.shadow.normalBias=0.02;
-    scene.add(dirLight);
-    var rimLight=new THREE.DirectionalLight(0x00c8e8,.5); rimLight.position.set(-9,6,-8); scene.add(rimLight);
-    var coreLight=new THREE.PointLight(0x9fd8f2,0,28); coreLight.position.set(2.9,3.2,0.4); scene.add(coreLight);
-    var yaldaLight=new THREE.PointLight(0xd98a5a,0,26); yaldaLight.position.set(0,5,2); scene.add(yaldaLight);
-    var texLoader=new THREE.TextureLoader();
-    function photoTexture(slug){
-      if(!slug)return null;
-      var t=texLoader.load('assets/team/'+slug+'.jpg');
-      t.encoding=THREE.sRGBEncoding; t.anisotropy=8;
-      return t;
+    var svg=document.getElementById('postSvg'), layer=document.getElementById('burstLayer');
+    if(!svg||!layer||!window.gsap){ finish(); return; }
+    var w=main.clientWidth||window.innerWidth||1200, h=main.clientHeight||window.innerHeight||700;
+    var cx=w/2, cy=h*0.44;
+    var R=Math.max(140,Math.min(w,h)*.32);
+    var svgNS='http://www.w3.org/2000/svg';
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    svg.setAttribute('preserveAspectRatio','none');
+    function mkLine(x1,y1,x2,y2,op){
+      var ln=document.createElementNS(svgNS,'line');
+      ln.setAttribute('x1',x1); ln.setAttribute('y1',y1);
+      ln.setAttribute('x2',x2); ln.setAttribute('y2',y2);
+      ln.setAttribute('stroke-opacity',op);
+      svg.appendChild(ln); return ln;
     }
-    function boardTexture(){
-      var cv=document.createElement('canvas'); cv.width=1024; cv.height=692;
-      var g=cv.getContext('2d');
-      g.fillStyle='#070b15'; g.fillRect(0,0,1024,692);
-      g.fillStyle='rgba(103,232,249,.14)';
-      for(var x=32;x<1024;x+=64)for(var y=32;y<692;y+=64){g.beginPath();g.arc(x,y,2.2,0,7);g.fill();}
-      for(var i=0;i<90;i++){
-        var px=Math.random()*1024, py=Math.random()*692;
-        g.strokeStyle='rgba(34,211,238,'+(0.08+Math.random()*0.22).toFixed(2)+')';
-        g.lineWidth=3; g.beginPath(); g.moveTo(px,py);
-        var steps=3+(Math.random()*4|0);
-        for(var s=0;s<steps;s++){
-          if(Math.random()<.5)px+=(Math.random()*280-140); else py+=(Math.random()*240-120);
-          g.lineTo(px,py);
-        }
-        g.stroke();
-        g.fillStyle='rgba(163,230,53,.5)';
-        g.beginPath(); g.arc(px,py,4.5,0,7); g.fill();
-      }
-      g.strokeStyle='rgba(230,246,255,.35)'; g.lineWidth=2;
-      g.strokeRect(392,206,240,240);
-      for(var r=0;r<4;r++)g.strokeRect(660,90+r*86,44,70);
-      g.strokeRect(300,520,420,30);
-      g.fillStyle='rgba(230,246,255,.55)'; g.font='700 22px monospace';
-      g.fillText('HORNO X670E // TECH TEAM',28,664);
-      g.fillText('AM4',400,196);
-      return new THREE.CanvasTexture(cv);
+    function ringPt(i,rad,squash){
+      var a=-Math.PI/2+i*(Math.PI*2/7);
+      return {x:cx+Math.cos(a)*rad, y:cy+Math.sin(a)*rad*(squash||1), a:a};
     }
-    function chipTexture(){
-      var cv=document.createElement('canvas'); cv.width=cv.height=256;
-      var g=cv.getContext('2d');
-      g.fillStyle='#0b1526'; g.fillRect(0,0,256,256);
-      g.strokeStyle='#22d3ee'; g.lineWidth=6; g.strokeRect(10,10,236,236);
-      g.fillStyle='#e6f6ff'; g.font='800 46px monospace'; g.textAlign='center';
-      g.fillText('HORNO',128,116);
-      g.fillStyle='#b8ff3c'; g.font='700 24px monospace';
-      g.fillText('CORE-01',128,158);
-      g.fillStyle='#5f7896'; g.font='16px monospace';
-      g.fillText('TECH TEAM // 7 NODES',128,196);
-      g.fillStyle='#f59e0b'; g.fillRect(88,214,80,8);
-      return new THREE.CanvasTexture(cv);
-    }
-    var darkMetal=new THREE.MeshStandardMaterial({color:0x111a2b,metalness:.6,roughness:.4});
-    var slotMat=new THREE.MeshStandardMaterial({color:0x05080f,metalness:.3,roughness:.7});
-    var silverMat=new THREE.MeshStandardMaterial({color:0x9fb3c8,metalness:.85,roughness:.3});
-    var copperMat=new THREE.MeshStandardMaterial({color:0xb87333,metalness:.8,roughness:.35});
-    var goldMat=new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.8,roughness:.35});
-    /* ===== PC Anatomy elements, ported faithfully (Yoosseph/pc-anatomy, MIT) =====
-       Board furniture follows lib/mainboard.ts (ASUS X670E-style ATX, AM5),
-       parts.ts (slots, capacitors, chokes, chips, headers, screws), pcb.ts
-       (routed board texture) and surfaces.ts. Units: millimetres / 22. */
-    var U=function(n){return n/22;};
-    var matCache={};
-    function std(col,metal,rough){
-      var k=col+'|'+metal+'|'+rough;
-      if(!matCache[k])matCache[k]=new THREE.MeshStandardMaterial({color:col,metalness:metal==null?.55:metal,roughness:rough==null?.42:rough,envMapIntensity:(metal==null?.55:metal)>.7?.85:.45});
-      return matCache[k];
-    }
-    var _surfCache={};
-    function surfaceTex(kind){
-      if(_surfCache[kind])return _surfCache[kind];
-      var cv=document.createElement('canvas'); cv.width=cv.height=256;
-      var c=cv.getContext('2d'); var pixels=c.createImageData(256,256);
-      var seed=7201;
-      function rnd2(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
-      for(var yy=0;yy<256;yy++){
-        var linev=rnd2()*30;
-        for(var xx=0;xx<256;xx++){
-          var vv=kind==='brushed'?145+linev+rnd2()*12:130+rnd2()*65;
-          var off=(yy*256+xx)*4;
-          pixels.data[off]=pixels.data[off+1]=pixels.data[off+2]=vv; pixels.data[off+3]=255;
-        }
-      }
-      c.putImageData(pixels,0,0);
-      var tex=new THREE.CanvasTexture(cv);
-      tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
-      tex.repeat.set(kind==='brushed'?3:5,5);
-      _surfCache[kind]=tex; return tex;
-    }
-    function glowStd(col,intensity,opacity){
-      return new THREE.MeshStandardMaterial({color:'#0b0c0d',emissive:col,emissiveIntensity:intensity,roughness:.45,metalness:0,transparent:opacity<1,opacity:opacity==null?1:opacity,side:opacity<1?THREE.DoubleSide:THREE.FrontSide});
-    }
-    function putB(parent,obj,x,y,z){obj.position.set(U(x),U(y),U(z));parent.add(obj);return obj;}
-    function blkB(parent,w,h,d,mat,x,y,z,ry){
-      var m=new THREE.Mesh(new THREE.BoxGeometry(U(w),U(h),U(d)),mat);
-      m.position.set(U(x||0),U(y||0),U(z||0)); if(ry)m.rotation.y=ry;
-      parent.add(m); return m;
-    }
-    function cylB(parent,rt,rb,h,mat,x,y,z,seg,open){
-      var m=new THREE.Mesh(new THREE.CylinderGeometry(U(rt),U(rb),U(h),seg||18,1,!!open),mat);
-      m.position.set(U(x||0),U(y||0),U(z||0)); parent.add(m); return m;
-    }
-    function plateB(pts,h,mat){
-      var s=new THREE.Shape();
-      pts.forEach(function(p,i){ if(i)s.lineTo(U(p[0]),-U(p[1])); else s.moveTo(U(p[0]),-U(p[1])); });
-      s.closePath();
-      var g=new THREE.ExtrudeGeometry(s,{depth:U(h),bevelEnabled:true,bevelSize:U(.25),bevelThickness:U(.2),bevelSegments:1,steps:1,curveSegments:6});
-      g.rotateX(-Math.PI/2);
-      return new THREE.Mesh(g,mat);
-    }
-    function tubeB(parent,pts,rMm,mat,seg){
-      var curve=new THREE.CatmullRomCurve3(pts.map(function(p){return new THREE.Vector3(U(p[0]),U(p[1]),U(p[2]));}));
-      var m=new THREE.Mesh(new THREE.TubeGeometry(curve,seg||24,U(rMm),10,false),mat);
-      parent.add(m); return m;
-    }
-    function txtPlane(text,wMm,color,weight){
-      var cv=document.createElement('canvas'); cv.width=1024; cv.height=192;
-      var c=cv.getContext('2d');
-      c.font=(weight||900)+' 118px sans-serif'; c.fillStyle=color; c.textAlign='center'; c.textBaseline='middle';
-      var measured=0; try{measured=c.measureText(text).width;}catch(e){}
-      c.save(); c.translate(512,100); if(measured>0)c.scale(Math.min(1,940/measured),1);
-      c.fillText(text,0,0); c.restore();
-      var tex=new THREE.CanvasTexture(cv); tex.encoding=THREE.sRGBEncoding; tex.anisotropy=4;
-      var w=U(wMm);
-      var m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*192/1024),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,toneMapped:false}));
-      m.userData.noCast=true;
-      return m;
-    }
-    function flatTxt(parent,text,wMm,x,y,z,color,weight){
-      var m=txtPlane(text,wMm,color,weight);
-      m.rotation.x=-Math.PI/2; m.position.set(U(x),U(y),U(z)); parent.add(m); return m;
-    }
-    function shadowify(gr){
-      gr.traverse(function(o){
-        if(o.isMesh){
-          o.receiveShadow=true;
-          if(!o.userData.noCast&&!(o.material&&o.material.transparent))o.castShadow=true;
-        }
-      });
-    }
-    /* small part kit, after lib/parts.ts */
-    function screwB(parent,x,y,z,rMm){
-      var g=new THREE.Group();
-      var head=new THREE.Mesh(new THREE.CylinderGeometry(U(rMm),U(rMm*.86),U(rMm*.6),16),std('#9fa7ab',.92,.24)); g.add(head);
-      var slot=new THREE.Mesh(new THREE.BoxGeometry(U(rMm*1.25),U(rMm*.14),U(rMm*.26)),std('#585f63',.82,.38));
-      slot.position.y=U(rMm*.3); g.add(slot);
-      g.position.set(U(x),U(y),U(z)); parent.add(g); return g;
-    }
-    function capB(parent,x,y,z,rMm,hMm,color){
-      var g=new THREE.Group();
-      var can=new THREE.Mesh(new THREE.CylinderGeometry(U(rMm),U(rMm),U(hMm),18),std(color,.45,.42)); g.add(can);
-      var top=new THREE.Mesh(new THREE.CylinderGeometry(U(rMm*.97),U(rMm*.97),U(hMm*.04),18),std('#8a9297',.9,.3));
-      top.position.y=U(hMm/2); g.add(top);
-      var scoreGeo=new THREE.BoxGeometry(U(rMm*1.7),U(hMm*.05),U(rMm*.12));
-      var scoreMat=std('#3f474c',.7,.5);
-      for(var i=0;i<3;i++){
-        var line=new THREE.Mesh(scoreGeo,scoreMat);
-        line.position.y=U(hMm/2+hMm*.012); line.rotation.y=(i/3)*Math.PI; g.add(line);
-      }
-      g.position.set(U(x),U(y),U(z)); parent.add(g); return g;
-    }
-    function chokeB(parent,x,y,z,sizeMm,hMm,color){
-      var g=new THREE.Group();
-      var body=new THREE.Mesh(new THREE.BoxGeometry(U(sizeMm),U(hMm),U(sizeMm)),std(color||'#26292c',.26,.62)); g.add(body);
-      var padGeo=new THREE.BoxGeometry(U(sizeMm*.26),U(hMm*.34),U(sizeMm*1.02));
-      var padMat=std('#a8763f',.92,.3);
-      [-1,1].forEach(function(sd){
-        var term=new THREE.Mesh(padGeo,padMat);
-        term.position.set(sd*U(sizeMm*.37),-U(hMm*.33),0); g.add(term);
-      });
-      g.position.set(U(x),U(y),U(z)); parent.add(g); return g;
-    }
-    function chipB(parent,x,y,z,w,h,d,pins,four,color){
-      var g=new THREE.Group();
-      var body=new THREE.Mesh(new THREE.BoxGeometry(U(w),U(h),U(d)),std(color||'#17191b',.1,.55)); g.add(body);
-      var leadGeo=new THREE.BoxGeometry(U(w/pins/2.4),U(h*.22),U(d*.2));
-      var leadMat=std('#aab1b5',.92,.28);
-      var edges=four?4:2;
-      for(var e=0;e<edges;e++)for(var i=0;i<pins;i++){
-        var pin=new THREE.Mesh(leadGeo,leadMat);
-        var along=((i+.5)/pins-.5)*(e<2?w:d)*.88;
-        var out=(e%2?1:-1)*(e<2?d:w)*.56;
-        if(e<2)pin.position.set(U(along),-U(h*.34),U(out));
-        else{pin.rotation.y=Math.PI/2;pin.position.set(U(out),-U(h*.34),U(along));}
-        g.add(pin);
-      }
-      g.position.set(U(x),U(y),U(z)); parent.add(g); return g;
-    }
-    function headerB(parent,x,y,z,cols,rows,pitchMm,hMm,color,ry){
-      var g=new THREE.Group();
-      var width=cols*pitchMm+1.0, depth=rows*pitchMm+1.0;
-      var shellMat=std(color||'#1b1d20',.05,.66);
-      [[width,.5,0,depth/2],[width,.5,0,-depth/2],[.5,depth,width/2,0],[.5,depth,-width/2,0]].forEach(function(wall){
-        var wm=new THREE.Mesh(new THREE.BoxGeometry(U(wall[0]),U(hMm),U(wall[1])),shellMat);
-        wm.position.set(U(wall[2]),0,U(wall[3])); g.add(wm);
-      });
-      var base=new THREE.Mesh(new THREE.BoxGeometry(U(width),U(hMm*.2),U(depth)),std('#101214',.05,.7));
-      g.add(base);
-      var pinGeo=new THREE.BoxGeometry(U(pitchMm*.26),U(hMm*.74),U(pitchMm*.26));
-      var pins=new THREE.InstancedMesh(pinGeo,std('#c8a95a',.94,.22),cols*rows);
-      var m4=new THREE.Matrix4(), idx=0;
-      for(var cix=0;cix<cols;cix++)for(var rix=0;rix<rows;rix++){
-        m4.makeTranslation(U((cix-(cols-1)/2)*pitchMm),U(hMm*.18),U((rix-(rows-1)/2)*pitchMm));
-        pins.setMatrixAt(idx++,m4);
-      }
-      pins.userData.noCast=true; g.add(pins);
-      g.position.set(U(x),U(y),U(z)); if(ry)g.rotation.y=ry;
-      parent.add(g); return g;
-    }
-    function slotB(parent,x,y,z,lenMm,color,opts){
-      opts=opts||{};
-      var width=opts.width||6.5, height=opts.height||6, notch=opts.notch==null?.5:opts.notch;
-      var g=new THREE.Group(); var body=std(color,.08,.58);
-      [-1,1].forEach(function(sd){
-        var rail=new THREE.Mesh(new THREE.BoxGeometry(U(lenMm),U(height),U(width*.32)),body);
-        rail.position.set(0,0,U(sd*width/3)); g.add(rail);
-      });
-      [-1,1].forEach(function(sd){
-        var end=new THREE.Mesh(new THREE.BoxGeometry(U(width*.5),U(height),U(width)),body);
-        end.position.set(U(sd*(lenMm-width*.5)/2),0,0); g.add(end);
-      });
-      var key=new THREE.Mesh(new THREE.BoxGeometry(U(width*.38),U(height*.82),U(width)),body);
-      key.position.set(U(lenMm*(notch-.5)),-U(height*.05),0); g.add(key);
-      var gold=std('#c2a457',.93,.26);
-      var contactGeo=new THREE.BoxGeometry(U(lenMm*.94),U(height*.12),U(width*.055));
-      [-1,1].forEach(function(sd){
-        var row=new THREE.Mesh(contactGeo,gold);
-        row.position.set(0,-U(height*.18),U(sd*width*.11)); g.add(row);
-      });
-      if(opts.latch){
-        var ends=opts.latchEnds==='right'?[1]:[-1,1];
-        ends.forEach(function(sd){
-          var clip=new THREE.Mesh(new THREE.BoxGeometry(U(width*.55),U(height*1.5),U(width*.72)),std(opts.latchColor||'#d8dce0',.2,.5));
-          clip.position.set(U(sd*(lenMm+width*.5)/2),U(height*.35),0); g.add(clip);
-        });
-      }
-      if(opts.armour){
-        var shell=std('#b6bdc2',.93,.24);
-        [-1,1].forEach(function(sd){
-          var wall=new THREE.Mesh(new THREE.BoxGeometry(U(lenMm+width*.9),U(height*1.12),U(width*.1)),shell);
-          wall.position.set(0,U(height*.06),U(sd*width*.62)); g.add(wall);
-          var cap=new THREE.Mesh(new THREE.BoxGeometry(U(width*.1),U(height*1.12),U(width*1.3)),shell);
-          cap.position.set(U(sd*(lenMm+width*.9)/2),U(height*.06),0); g.add(cap);
-        });
-      }
-      if(opts.ry)g.rotation.y=opts.ry;
-      g.position.set(U(x),U(y),U(z)); parent.add(g); return g;
-    }
-    /* routed motherboard texture, after lib/pcb.ts motherboard variant */
-    function motherboardTexture(){
-      var W=2048,H=2560;
-      var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
-      var c=cv.getContext('2d');
-      function mX(mm){return (mm+122)/244*W;} function mZ(mm2){return (mm2+152.5)/305*H;}
-      var seed=9137;
-      function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
-      c.fillStyle='#141517'; c.fillRect(0,0,W,H);
-      c.fillStyle='#1c1f22';
-      for(var i=0;i<9;i++)c.fillRect(rnd()*W*.75,rnd()*H*.8,W*(.12+rnd()*.3),H*(.1+rnd()*.26));
-      c.strokeStyle='#0c0e11'; c.lineWidth=1; c.globalAlpha=.5;
-      for(var d=-H;d<W;d+=9){c.beginPath();c.moveTo(d,0);c.lineTo(d+H,H);c.stroke();}
-      c.globalAlpha=1;
-      for(var b=0;b<52;b++){
-        var top=rnd()>.5, x0=rnd()*W*.8, y0=top?rnd()*H*.3:H-rnd()*H*.3, dir=top?1:-1;
-        var lanes=3+Math.floor(rnd()*9), bright=rnd()>.7;
-        c.strokeStyle=bright?'#3a3f45':'#26292e'; c.lineWidth=rnd()>.85?3.2:1.6;
-        for(var l=0;l<lanes;l++){
-          var y=y0+dir*l*(c.lineWidth+3.4), bend=40+rnd()*80;
-          c.beginPath(); c.moveTo(x0,y); c.lineTo(x0+bend,y); c.lineTo(x0+bend+46,y+dir*46); c.lineTo(x0+bend+46+W*(.1+rnd()*.3),y+dir*46); c.stroke();
-        }
-      }
-      c.strokeStyle='#6b6d63'; c.lineWidth=1.6;
-      for(var v2=0;v2<540;v2++){c.beginPath();c.arc(rnd()*W,rnd()*H,2.2,0,6.3);c.stroke();}
-      c.fillStyle='rgba(230,246,255,.05)';
-      for(var gx=12;gx<W;gx+=24)for(var gy=12;gy<H;gy+=24){c.beginPath();c.arc(gx,gy,1.4,0,6.3);c.fill();}
-      c.strokeStyle='rgba(154,161,167,.8)'; c.lineWidth=2; c.fillStyle='#9aa1a7'; c.font='700 21px monospace';
-      function silk(x,z,w,d2,label){
-        c.strokeRect(mX(x),mZ(z),mX(x+w)-mX(x),mZ(z+d2)-mZ(z));
-        if(label)c.fillText(label,mX(x)+4,mZ(z)-6);
-      }
-      silk(-25,-104,66,80,'AM5');
-      ['DIMM_A1','DIMM_A2','DIMM_B1','DIMM_B2'].forEach(function(t2,i){silk(58+i*10,-124,7,132,t2);});
-      silk(-81,27,100,10,'PCIE16_1'); silk(-81,128,100,10,'PCIE16_2');
-      silk(-71,1,122,20,'M2_1'); silk(-68,103,174,22,'M2_2');
-      silk(-96,42,191,54,'HORNO X670E');
-      silk(-114,100,32,44,'AUDIO');
-      for(var s2=0;s2<4;s2++)c.fillText('SATA6G_'+(s2+1),mX(96),mZ(38+s2*9));
-      c.font='700 15px monospace';
-      c.fillText('CHA_FAN1',mX(60),mZ(-146)); c.fillText('CPU_FAN1',mX(-40),mZ(-146));
-      c.fillText('F_PANEL1',mX(-80),mZ(142)); c.fillText('USB3_12',mX(30),mZ(142));
-      c.font='900 52px monospace'; c.fillStyle='#6e7479';
-      c.fillText('HORNO X670E // TECH TEAM',mX(-116),mZ(66));
-      c.font='700 20px monospace';
-      c.fillText('REV 02 · ATX · AM5 · DDR5',mX(-116),mZ(78));
-      for(var spk=0;spk<9000;spk++){
-        c.fillStyle=rnd()>.5?'rgba(255,255,255,.05)':'rgba(0,0,0,.16)';
-        c.fillRect(rnd()*W,rnd()*H,2.4,2.4);
-      }
-      var tex=new THREE.CanvasTexture(cv); tex.encoding=THREE.sRGBEncoding; tex.anisotropy=16;
-      return tex;
-    }
-    var brushedTex=surfaceTex('brushed'), moldedTex=surfaceTex('molded');
-    var armourMat=new THREE.MeshStandardMaterial({color:'#0a0a0b',metalness:.55,roughness:.82,roughnessMap:brushedTex,bumpMap:brushedTex,bumpScale:.01,envMapIntensity:.5});
-    var trimMat=new THREE.MeshStandardMaterial({color:'#151518',metalness:.6,roughness:.68,roughnessMap:brushedTex,bumpMap:brushedTex,bumpScale:.008,envMapIntensity:.45});
-    var steelMat=new THREE.MeshStandardMaterial({color:'#8f9296',metalness:.85,roughness:.34,roughnessMap:brushedTex,bumpMap:brushedTex,bumpScale:.006,envMapIntensity:.9});
-    var darkSlotMat=std('#1d2023',.08,.58);
-    /* motherboard, ASUS X670E-style ATX layout after lib/mainboard.ts */
-    var boardGroup=new THREE.Group(); boardGroup.rotation.y=-Math.PI/2; scene.add(boardGroup);
-    var groundPlane=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:'#070b16',roughness:.95,metalness:0}));
-    groundPlane.rotation.x=-Math.PI/2; groundPlane.position.y=-.16; groundPlane.receiveShadow=true; scene.add(groundPlane);
-    var pcbBase=new THREE.Mesh(new THREE.BoxGeometry(U(244),U(1.6),U(305)),std('#0b0e12',.3,.7));
-    pcbBase.position.y=-U(.8); boardGroup.add(pcbBase);
-    var pcbTexTop=motherboardTexture();
-    var pcbTop=new THREE.Mesh(new THREE.PlaneGeometry(U(244),U(305)),new THREE.MeshStandardMaterial({map:pcbTexTop,bumpMap:pcbTexTop,bumpScale:.012,metalness:.22,roughness:.58}));
-    pcbTop.rotation.x=-Math.PI/2; pcbTop.position.y=U(.05); pcbTop.userData.noCast=true; pcbTop.receiveShadow=true; pcbBase.castShadow=true; boardGroup.add(pcbTop);
-    [[-113,-145],[43,-145],[114,-145],[-113,10],[114,10],[-113,141],[42,141],[114,141]].forEach(function(mt){
-      var ring=new THREE.Mesh(new THREE.TorusGeometry(U(3.5),U(.75),6,20),steelMat);
-      ring.rotation.x=Math.PI/2; ring.position.set(U(mt[0]),U(1),U(mt[1])); boardGroup.add(ring);
-      var disc=new THREE.Mesh(new THREE.CylinderGeometry(U(2.4),U(2.4),U(.2),16),armourMat);
-      disc.position.set(U(mt[0]),U(1),U(mt[1])); boardGroup.add(disc);
+    [R*1.02,R*1.24].forEach(function(rr,ri){
+      var ci=document.createElementNS(svgNS,'circle');
+      ci.setAttribute('cx',cx); ci.setAttribute('cy',cy); ci.setAttribute('r',rr);
+      ci.setAttribute('class','pring'+(ri?' o2':''));
+      svg.appendChild(ci);
     });
-    for(var hz=0;hz<6;hz++){
-      var hm=blkB(boardGroup,1.8,.25,14,std(hz<3?'#b48c28':'#bb5423',.2,.5),119,1,81+hz*4,-.45);
-      hm.userData.noCast=true;
-    }
-    /* AM5 socket: pin field, retention frame, lever (lib/mainboard.ts) */
-    var socketGrp=new THREE.Group(); putB(boardGroup,socketGrp,8,2.4,-64);
-    blkB(socketGrp,58,3,72,std('#25272a',.14,.6),0,0,0);
-    var pinGeo=new THREE.BoxGeometry(U(.5),U(.35),U(.5));
-    var pinMatB=std('#958667',.75,.65);
-    var pinList=[];
-    for(var px=0;px<40;px++)for(var pz=0;pz<40;pz++){
-      if(px>14&&px<25&&pz>14&&pz<25)continue;
-      pinList.push([px-19.5,pz-19.5]);
-    }
-    var pinsMesh=new THREE.InstancedMesh(pinGeo,pinMatB,pinList.length);
-    var _m4=new THREE.Matrix4();
-    pinList.forEach(function(p,i){_m4.makeTranslation(U(p[0]),U(1.7),U(p[1]));pinsMesh.setMatrixAt(i,_m4);});
-    pinsMesh.userData.noCast=true; socketGrp.add(pinsMesh);
-    [-1,1].forEach(function(sd){
-      blkB(socketGrp,4,2.4,66,steelMat,sd*26,4.1,0);
-      blkB(socketGrp,48,2.4,8,steelMat,0,4.1,sd*29);
-      blkB(socketGrp,62,5,8,armourMat,0,1,sd*45);
-      [-24,24].forEach(function(sx2){screwB(socketGrp,sx2,5.5,sd*29,2.6);});
-      [-27,27].forEach(function(sx2){screwB(socketGrp,sx2,4.4,sd*45,3.2);});
+    var mPos=members.map(function(m,i){return ringPt(i,R,.94);});
+    var prodEn=['DIGIMAL','HIFLOW','HAIKA','PIKDOONI','PLATFORM','SOLOCODE','TESTER'];
+    var pPos=products.map(function(pr,j){return ringPt(j+.5,R*1.66,.8);});
+    var lines=[];
+    function addLine(p1,p2,op){var ln=mkLine(p1.x,p1.y,p2.x,p2.y,op);lines.push({el:ln,a:p1,b:p2});return ln;}
+    members.forEach(function(m,i){ addLine(mPos[i],mPos[(i+1)%members.length],.5); });
+    members.forEach(function(m,i){ addLine({x:cx,y:cy},mPos[i],.28); });
+    products.forEach(function(pr,j){ addLine(pPos[j],mPos[j],.35); });
+    lines.forEach(function(L){
+      var dx=L.b.x-L.a.x, dy=L.b.y-L.a.y, len=Math.sqrt(dx*dx+dy*dy);
+      L.el.setAttribute('stroke-dasharray',len);
+      L.el.setAttribute('stroke-dashoffset',len);
     });
-    tubeB(socketGrp,[[31,4,-31],[34,4,-24],[34,4,26],[30,4,32]],1,steelMat,28);
-    flatTxt(socketGrp,'AM5',16,0,5.4,29,'#53595c');
-    /* the CPU itself arrives as a member component (see builders) */
-    var dieTopMat=new THREE.MeshStandardMaterial({color:'#9aa2a7',metalness:.9,roughness:.3,emissive:'#ffffff',emissiveIntensity:0});
-    var ihsPts=[[-18,-18],[-8,-18],[-8,-14],[8,-14],[8,-18],[18,-18],[18,-8],[14,-8],[14,8],[18,8],[18,18],[8,18],[8,14],[-8,14],[-8,18],[-18,18],[-18,8],[-14,8],[-14,-8],[-18,-8]];
-    /* CPU glow helpers, placed in world space over the socket */
-    var pinGlowMat=new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:0});
-    var ringGroup=new THREE.Group(); ringGroup.position.set(2.91,.75,.36); scene.add(ringGroup);
-    var ring1=new THREE.Mesh(new THREE.TorusGeometry(3.05,.035,8,90),pinGlowMat);
-    ring1.material.opacity=.55; ring1.rotation.x=Math.PI/2; ring1.visible=false; ringGroup.add(ring1);
-    var ringGroup2=new THREE.Group(); ringGroup2.position.set(2.91,1.0,.36); scene.add(ringGroup2);
-    var ring2=new THREE.Mesh(new THREE.TorusGeometry(3.65,.025,8,90),new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:.45}));
-    ring2.rotation.x=Math.PI/2+.35; ring2.visible=false; ringGroup2.add(ring2);
-    var coreGlow=new THREE.Mesh(new THREE.CircleGeometry(3.0,40),new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
-    coreGlow.rotation.x=-Math.PI/2; coreGlow.position.set(2.91,.55,.36); coreGlow.userData.noCast=true; coreGlow.visible=false; scene.add(coreGlow);
-    /* DIMM slots x4 with latches (key notch at DDR5 key) */
-    [63,73,83,93].forEach(function(x){
-      slotB(boardGroup,x,4,-58,133,'#1d2023',{width:6.5,height:6,notch:.551,latch:true,latchColor:'#34383b',ry:Math.PI/2});
+    var hub=document.createElement('div'); hub.className='post-hub';
+    var him=document.createElement('img'); him.src='assets/horno-logo-splash.png'; him.alt='';
+    hub.appendChild(him); layer.appendChild(hub);
+    gsap.set(hub,{x:cx,y:cy,scale:.4,opacity:0});
+    gsap.set(main,{transformOrigin:'50% 50%'});
+    var avatars=[], labels=[], prodCards=[];
+    members.forEach(function(m,i){
+      var card=document.createElement('div');
+      card.className='burst-card';
+      card.style.setProperty('--acc',m.accCss);
+      var im=document.createElement('img'); im.src='assets/team/'+m.slug+'.jpg'; im.alt='';
+      card.appendChild(im); layer.appendChild(card);
+      gsap.set(card,{x:cx,y:cy,scale:.3,opacity:0,rotation:(i%2?7:-7)});
+      avatars.push(card);
+      var lab=document.createElement('div'); lab.className='post-lab';
+      lab.innerHTML='<b></b><span></span>';
+      lab.children[0].textContent=m.name;
+      lab.children[1].textContent=m.role;
+      layer.appendChild(lab);
+      var lp={x:mPos[i].x+Math.cos(mPos[i].a)*48, y:mPos[i].y+Math.sin(mPos[i].a)*48};
+      gsap.set(lab,{x:lp.x,y:lp.y+10,opacity:0});
+      labels.push({el:lab,lp:lp});
     });
-    /* VRM devices: chokes, chips, capacitors (14 phases) */
-    for(var vi=0;vi<8;vi++){
-      var vx=-42+vi*11;
-      chokeB(boardGroup,vx,3.6,-117,8,5);
-      chipB(boardGroup,vx,2,-129,6,1.8,6,4,true);
-      capB(boardGroup,vx,4,-106,2.8,6,'#202326');
-    }
-    for(var vj=0;vj<10;vj++){
-      chokeB(boardGroup,-54,3.6,-100+vj*8.5,7,5);
-      capB(boardGroup,-44,4,-100+vj*8.5,2.6,6,'#202326');
-    }
-    [[104,-118],[104,-108],[104,-98],[69,95],[87,95],[105,124]].forEach(function(cp){
-      capB(boardGroup,cp[0],4,cp[1],2.8,6,'#25272a');
+    products.forEach(function(pr,j){
+      var card=document.createElement('div'); card.className='post-prod';
+      var dot=document.createElement('span'); dot.className='post-prod-dot';
+      dot.style.background='#'+pr.color.toString(16).padStart(6,'0');
+      var b=document.createElement('b'); b.textContent=pr.name;
+      var sm=document.createElement('small'); sm.textContent=prodEn[j]||'';
+      card.appendChild(dot); card.appendChild(b); card.appendChild(sm);
+      layer.appendChild(card);
+      var sx=(j%2? -190 : w+190);
+      gsap.set(card,{x:sx,y:cy+(j-3)*44,scale:.85,opacity:0,rotation:(j%2?-10:10)});
+      prodCards.push({el:card,base:pPos[j]});
     });
-    /* VRM heatsinks, TUF five-blade style */
-    var topSink=new THREE.Group(); putB(boardGroup,topSink,6,7.8,-131);
-    blkB(topSink,96,5,28,armourMat,0,2.5,0);
-    for(var fbi=0;fbi<5;fbi++){
-      var bladeX=-38+fbi*19;
-      putB(topSink,plateB([[-9,-14],[9,-14],[9,10],[6,14],[-9,14]],9,armourMat),bladeX,5,0);
-      blkB(topSink,16,.7,24,trimMat,bladeX,14.5,0);
+    var dots=[];
+    function mkDot(p1,p2,rev,dur){
+      var d=document.createElement('div');
+      d.className='spoke-dot';
+      d.style.background='#00e5ff';
+      d.style.boxShadow='0 0 8px rgba(0,229,255,.7)';
+      d.style.opacity='0';
+      layer.appendChild(d);
+      dots.push({el:d,a:p1,b:p2,rev:!!rev,dur:dur});
     }
-    var sideSink=new THREE.Group(); putB(boardGroup,sideSink,-67,7.8,-69);
-    blkB(sideSink,32,5,113,armourMat,0,2.5,0);
-    for(var sbi=0;sbi<5;sbi++)blkB(sideSink,32,10,20,armourMat,0,10,-45+sbi*23);
-    /* chipset armour plate (TUF outline) with branding */
-    var chipsetGrp=new THREE.Group(); putB(boardGroup,chipsetGrp,6,1.2,65);
-    blkB(chipsetGrp,28,2,28,std('#202326',.12,.6),54,1,0);
-    putB(chipsetGrp,plateB([[-90,-19],[91,-19],[95,-15],[95,11],[85,15],[-23,15],[-34,27],[-73,27],[-90,13]],5,armourMat),0,4,0);
-    screwB(chipsetGrp,-80,10,-13,2); screwB(chipsetGrp,87,10,9,2);
-    (function(){
-      var cv=document.createElement('canvas'); cv.width=1536; cv.height=384;
-      var c=cv.getContext('2d');
-      c.strokeStyle='#34393d'; c.lineWidth=2;
-      for(var gx=12;gx<1510;gx+=38){c.beginPath();c.moveTo(gx,20);c.lineTo(gx,365);c.stroke();}
-      for(var gz=20;gz<380;gz+=38){c.beginPath();c.moveTo(12,gz);c.lineTo(1510,gz);c.stroke();}
-      c.fillStyle='#0b0d10'; c.fillRect(790,20,736,345);
-      c.fillStyle='#919797'; c.font='900 290px sans-serif'; c.textAlign='left';
-      c.fillText('HORNO',800,312,320);
-      c.font='900 116px sans-serif'; c.fillText('X670E',1140,177,365);
-      c.font='700 33px sans-serif'; c.fillText('TECH TEAM // 7 NODES',1140,263,365);
-      c.strokeStyle='#a5a9a4'; c.lineWidth=5; c.strokeRect(14,15,1508,350);
-      var tex=new THREE.CanvasTexture(cv); tex.encoding=THREE.sRGBEncoding; tex.anisotropy=8;
-      var m=new THREE.Mesh(new THREE.PlaneGeometry(U(171),U(25)),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,toneMapped:false}));
-      m.rotation.x=-Math.PI/2; m.userData.noCast=true;
-      m.position.set(U(1),U(9.35),U(-2)); chipsetGrp.add(m);
-    })();
-    /* controllers: UEFI, LAN, Super IO */
-    function controllerChip(text,x,z,size){
-      var g=new THREE.Group(); putB(boardGroup,g,x,2,z);
-      chipB(g,0,0,0,size,2,size,6,true);
-      flatTxt(g,text,size*.8,0,1.15,0,'#7e8587');
-    }
-    controllerChip('UEFI',102,28,7);
-    controllerChip('LAN',-109,30,10);
-    controllerChip('IO',92,135,11);
-    (function(){
-      var sd4=777;
-      function sr4(){sd4=(Math.imul(sd4,1664525)+1013904223)>>>0;return sd4/4294967296;}
-      for(var sc4=0;sc4<54;sc4++){
-        var sx4=-104+sr4()*208, sz4=94+sr4()*52;
-        if(Math.hypot(sx4+89,sz4-113)<16)continue;
-        if(Math.hypot(sx4-92,sz4-135)<14)continue;
-        if(sx4<-84&&sz4>100)continue;
-        if(Math.abs(sx4-19)<24&&Math.abs(sz4-114)<8)continue;
-        if(Math.abs(sz4-134)<7&&sx4>-84&&sx4<22)continue;
-        if(sr4()>.45)capB(boardGroup,sx4,1.6,sz4,1.1+sr4()*1.4,2.2+sr4()*2.4,sr4()>.7?'#8a6d34':'#23262a');
-        else chipB(boardGroup,sx4,1.3,sz4,2+sr4()*2.6,1.1,1.6+sr4()*2,4,true);
-      }
-    })();
-    /* audio codec corner with gold capacitors */
-    var audioGrp=new THREE.Group(); putB(boardGroup,audioGrp,-108,1,119);
-    chipB(audioGrp,0,1,-10,12,2,12,7,true);
-    for(var ar=0;ar<3;ar++)[-5,3].forEach(function(ax){capB(audioGrp,ax,4,10+ar*8,2.8,7,'#a78b4c');});
-    flatTxt(audioGrp,'AUDIO',10,0,2.3,-10,'#939991');
-    /* CMOS battery */
-    var battGrp=new THREE.Group(); putB(boardGroup,battGrp,-89,3,113);
-    cylB(battGrp,11,11,3,armourMat,0,0,0,32);
-    cylB(battGrp,9.8,9.8,2.8,steelMat,0,1,0,32);
-    blkB(battGrp,4,.8,4,steelMat,-8.5,2.7,0);
-    flatTxt(battGrp,'+ CR2032',17,0,2.55,0,'#53595d');
-    /* PCIe slots: two x16 (primary armoured), two x1 */
-    [32,134].forEach(function(z,i){
-      slotB(boardGroup,-31,5,z,100,'#202326',{width:7.5,height:8,notch:.14,latch:true,armour:i===0,latchColor:'#3a3e42',latchEnds:'right'});
-    });
-    [59,84].forEach(function(z){
-      slotB(boardGroup,-108,4.5,z,20,'#202326',{width:6,height:7,notch:.2});
-    });
-    /* M.2 sockets; slot 1 stays open for the NVMe module, slot 2 keeps its cover */
-    function m2Socket(x,z){
-      var g=new THREE.Group(); putB(boardGroup,g,x,2.8,z);
-      blkB(g,4,3,22,armourMat,-41,0,0);
-      blkB(g,1,.6,19,std('#958667',.75,.65),-39,1.5,0);
-      screwB(g,39,2,0,2);
-      return g;
-    }
-    m2Socket(-10,11);
-    m2Socket(19,114);
-    var m2cover=new THREE.Group(); putB(boardGroup,m2cover,19,7.4,114);
-    putB(m2cover,plateB([[-87,-11],[83,-11],[87,-7],[87,11],[-83,11],[-87,7]],4,armourMat),0,0,0);
-    screwB(m2cover,-81,4.8,0,2.3); screwB(m2cover,81,4.8,0,2.3);
-    blkB(m2cover,150,.2,1.4,trimMat,0,4.3,8);
-    flatTxt(m2cover,'M.2 PCIe 5.0',48,-12,4.4,-1,'#8b9192');
-    /* power connectors: ATX 24-pin, EPS 8-pin x2 */
-    function powerB(parent,x,y,z,cols,ry){
-      var g=new THREE.Group();
-      var pitch=4.2;
-      blkB(g,cols*pitch+1,8,9.6,armourMat,0,0,0);
-      var insetMat=std('#060708',.1,.6);
-      for(var cx2=0;cx2<cols;cx2++)[-2.1,2.1].forEach(function(zz){
-        blkB(g,3.2,.2,3.2,insetMat,(cx2-(cols-1)/2)*pitch,4.15,zz);
-        blkB(g,.7,.22,.7,steelMat,(cx2-(cols-1)/2)*pitch,4.27,zz);
-      });
-      g.position.set(U(x),U(y),U(z)); if(ry)g.rotation.y=ry;
-      parent.add(g); return g;
-    }
-    powerB(boardGroup,115,5,-45,12,Math.PI/2);
-    powerB(boardGroup,-73,5,-145,4);
-    powerB(boardGroup,-52,5,-145,4);
-    /* SATA ports along the right edge */
-    for(var st=0;st<4;st++){
-      var sg=new THREE.Group(); putB(boardGroup,sg,114,5.5,43+st*9);
-      blkB(sg,13,9,7,armourMat,0,0,0);
-      blkB(sg,.2,4,5,std('#080a0b',.1,.6),6.6,0,0);
-      blkB(sg,.25,.6,4,std('#958667',.75,.65),6.75,-1.2,0);
-    }
-    /* front-panel and fan headers */
-    [[-71,5],[-27,5],[19,4],[76,4]].forEach(function(hd){headerB(boardGroup,hd[0],4,147,hd[1],2,2.54,6,'#202326');});
-    [[68,-141],[87,-141],[114,-90],[113,95],[-49,147],[48,149]].forEach(function(hd){headerB(boardGroup,hd[0],4,hd[1],4,1,2.54,6,'#292c2e');});
-    /* rear I/O stack: steel shells, dark mouths, coloured tongues */
-    var ioGrp=new THREE.Group(); putB(boardGroup,ioGrp,-104,1.2,-76);
-    blkB(ioGrp,1,2,151,std('#596066',.8,.4),-17,1,0);
-    putB(ioGrp,plateB([[-17,-76],[7,-76],[15,-65],[15,72],[-17,72]],3,armourMat),0,33,0);
-    blkB(ioGrp,2,27,144,armourMat,14,18,0);
-    flatTxt(ioGrp,'HORNO IO',100,0,36.4,4,'#919797');
-    var steelShell=std('#8d969b',.88,.27), darkMouth=std('#07090a',.1,.85);
-    function ioJack(z,y,w,h,depth,tongue){
-      var g=new THREE.Group(); putB(ioGrp,g,-20+depth/2,y,z+12);
-      blkB(g,depth,h,w,steelShell,0,0,0);
-      blkB(g,depth*.4,h*.72,w*.84,darkMouth,-depth*.31,0,0);
-      blkB(g,depth*.36,h*.2,w*.62,std(tongue,.3,.6),-depth*.33,-h*.1,0);
-    }
-    ioJack(-41,8,15,6,12,'#101213'); ioJack(-41,18,16,6.5,12,'#101213');
-    ioJack(-24,6,14.5,7,14,'#2a4fa0'); ioJack(-24,15,14.5,7,14,'#2a4fa0'); ioJack(-24,23,9,3.6,9,'#1a1d1f');
-    ioJack(-6,6,14.5,7,14,'#2a4fa0'); ioJack(-6,15,14.5,7,14,'#2a4fa0'); ioJack(-6,23,9,3.6,9,'#1a1d1f');
-    ioJack(12,6,14.5,7,14,'#2a4fa0'); ioJack(12,15,14.5,7,14,'#2a4fa0');
-    (function(){
-      var g=new THREE.Group(); putB(ioGrp,g,-20+10.5,26,24);
-      blkB(g,21,13,16,steelShell,0,0,0);
-      blkB(g,8,9,12,darkMouth,-7,0,0);
-      [[-5.5,'#3fd46a'],[5.5,'#f2a93b']].forEach(function(led){
-        var lm=new THREE.Mesh(new THREE.BoxGeometry(U(.6),U(2),U(3)),new THREE.MeshBasicMaterial({color:led[1]}));
-        lm.position.set(U(-10.6),U(5.2),U(led[0])); lm.userData.noCast=true; g.add(lm);
-      });
-    })();
-    ioJack(30,6,14.5,7,14,'#2a4fa0'); ioJack(30,15,14.5,7,14,'#2a4fa0'); ioJack(30,23,9,3.6,9,'#1a1d1f');
-    (function(){
-      var g=new THREE.Group(); putB(ioGrp,g,-20+4.5,17,-56);
-      blkB(g,4,26,8,std('#16191b',.1,.6),2.5,0,0);
-      [-6.5,6.5].forEach(function(yy){
-        var post=cylB(g,3.1,3.1,9,std('#c9a456',.9,.3),-1.5,yy,0,16);
-        post.rotation.z=Math.PI/2;
-        var pin=cylB(g,1.1,1.1,1,darkMouth,-6.1,yy,0,10);
-        pin.rotation.z=Math.PI/2;
-      });
-      var g2=new THREE.Group(); putB(ioGrp,g2,-20+4,12,-43);
-      blkB(g2,8,17,9,std('#16191b',.1,.6),0,0,0);
-      blkB(g2,2,5,5,std('#d0d4d6',.1,.5),-4.8,4,0);
-      blkB(g2,2,5,5,std('#b8342c',.1,.5),-4.8,-4,0);
-      var g3=new THREE.Group(); putB(ioGrp,g3,-20+7,15,63);
-      blkB(g3,14,26,13,std('#16191b',.1,.6),0,0,0);
-      [[7,'#6cc04a'],[-2,'#e07aa6']].forEach(function(jk){
-        var ring=cylB(g3,3.4,3.4,1,std(jk[1],.1,.5),-7.2,jk[0],0,20);
-        ring.rotation.z=Math.PI/2;
-        var hole=cylB(g3,1.8,1.8,1.2,darkMouth,-7.4,jk[0],0,16);
-        hole.rotation.z=Math.PI/2;
-      });
-      blkB(g3,1,5,7,std('#2a2d30',.1,.5),-7.2,-9,0);
-    })();
-    /* soldered passives scattered over free board area (deterministic) */
-    (function(){
-      var keepouts=[
-        [-28,-106,72,84],[56,-126,42,136],[-52,-142,116,44],[-86,-128,50,116],
-        [106,-74,16,58],[-86,22,112,22],[-86,124,112,20],[-74,-1,126,24],
-        [-70,101,178,26],[-126,-152,38,152],[-118,96,36,48],[102,34,20,54],
-        [-128,136,300,20]
-      ];
-      function blocked(x,z){
-        for(var k=0;k<keepouts.length;k++){
-          var r=keepouts[k];
-          if(x>r[0]&&x<r[0]+r[2]&&z>r[1]&&z<r[1]+r[3])return true;
-        }
-        return false;
-      }
-      var pts=[];
-      for(var row=0;row<76;row++)for(var col=0;col<59;col++){
-        var n=(row*73+col*137)%17;
-        if(n>10)continue;
-        var x=-116+col*4, z=-148+row*4;
-        if(blocked(x,z))continue;
-        pts.push([x,z,n%3===0]);
-      }
-      var geo=new THREE.BoxGeometry(U(1.7),U(.8),U(.9));
-      var inst=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xffffff,metalness:.15,roughness:.8}),pts.length);
-      var dummy=new THREE.Object3D(); var colr=new THREE.Color();
-      pts.forEach(function(p,i){
-        dummy.position.set(U(p[0]),U(1.35),U(p[1])); dummy.rotation.y=0; dummy.updateMatrix();
-        inst.setMatrixAt(i,dummy.matrix);
-        inst.setColorAt(i,colr.set(p[2]?'#25272a':'#777368'));
-      });
-      inst.userData.noCast=true;
-      inst.receiveShadow=true;
-      boardGroup.add(inst);
-    })();
-    shadowify(boardGroup);
-    var _dotTex=null;
-    function softDotTexture(){
-      if(_dotTex)return _dotTex;
-      var cv=document.createElement('canvas'); cv.width=cv.height=64;
-      var c=cv.getContext('2d');
-      var gr=c.createRadialGradient(32,32,2,32,32,30);
-      gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.55,'rgba(255,255,255,.55)'); gr.addColorStop(1,'rgba(255,255,255,0)');
-      c.fillStyle=gr; c.fillRect(0,0,64,64);
-      _dotTex=new THREE.CanvasTexture(cv); return _dotTex;
-    }
-    /* ambient dust */
-    var dustGeo=new THREE.BufferGeometry();
-    var dp=new Float32Array(500*3);
-    for(var di=0;di<500;di++){
-      var da=Math.random()*Math.PI*2, dr=7+Math.random()*17;
-      dp[di*3]=Math.cos(da)*dr; dp[di*3+1]=Math.random()*9-0.5; dp[di*3+2]=Math.sin(da)*dr;
-    }
-    dustGeo.setAttribute('position',new THREE.BufferAttribute(dp,3));
-    var dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0x9fc6e8,size:.07,map:softDotTexture(),transparent:true,opacity:.16,depthWrite:false,blending:THREE.AdditiveBlending}));
-    scene.add(dust);
-    /* traces + packets (unchanged logic) */
-    var packetsAll=[], traceMats=[];
-    function makeTrace(a,b,lift,color,opacity){
-      var mid=a.clone().add(b).multiplyScalar(.5); mid.y+=lift;
-      var curve=new THREE.QuadraticBezierCurve3(a,mid,b);
-      var geo=new THREE.TubeGeometry(curve,48,.035,6,false);
-      var mat=new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:opacity==null?.55:opacity});
-      var tube=new THREE.Mesh(geo,mat); tube.visible=false; tube.userData.noCast=true; scene.add(tube);
-      traceMats.push(mat);
-      var count=geo.index?geo.index.count:0;
-      geo.setDrawRange(0,0);
-      return {curve:curve,len:curve.getLength(),mesh:tube,geo:geo,mat:mat,count:count,packets:[]};
-    }
-    var pktGeo=new THREE.SphereGeometry(.075,8,8);
-    var pktMatOut=new THREE.MeshBasicMaterial({color:0x22d3ee});
-    var pktMatIn=new THREE.MeshBasicMaterial({color:0xb8ff3c});
-    function addPackets(tr,n){}
-    /* ===== component builders: exact pc-anatomy elements ===== */
-    var spinners=[];
-    function photoPlane(w,h,slug){
-      var mat=new THREE.MeshStandardMaterial({color:0x22304d,roughness:.6,metalness:.2,map:photoTexture(slug)});
-      var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
-      m.userData.noCast=true;
-      return m;
-    }
-    /* swept fan blade, after lib/parts.ts bladeGeometry */
-    function bladeGeoFan(inner,outer,thickness){
-      var verts=[],indices=[];
-      var rows=14,cols=7;
-      for(var side=0;side<2;side++)for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
-        var t=r/(rows-1), u=c/(cols-1)-.5;
-        var chord=.46+.34*t-.22*t*t;
-        var radius=inner+t*(outer-inner);
-        var angle=.52*Math.pow(t,1.15)+u*chord;
-        var camber=Math.cos(u*Math.PI)*.09*(1-.45*t);
-        var pitch=u*(.42-.16*t);
-        var skin=thickness*(1-.55*t)*(1-Math.abs(u)*.7);
-        verts.push(Math.cos(angle)*radius,(camber+pitch)*outer+(side?skin:-skin),Math.sin(angle)*radius);
-      }
-      for(var s2=0;s2<2;s2++)for(var r2=0;r2<rows-1;r2++)for(var c2=0;c2<cols-1;c2++){
-        var a=s2*rows*cols+r2*cols+c2,b=a+1,d=a+cols,e=d+1;
-        if(s2)indices.push(a,d,b,b,d,e); else indices.push(a,b,d,b,e,d);
-      }
-      var layer=rows*cols;
-      for(var r3=0;r3<rows-1;r3++)for(var c3i=0;c3i<2;c3i++){
-        var cc=c3i?cols-1:0;
-        var a2=r3*cols+cc,b2=(r3+1)*cols+cc;
-        indices.push(a2,a2+layer,b2,b2,a2+layer,b2+layer);
-      }
-      for(var c4=0;c4<cols-1;c4++)for(var r4i=0;r4i<2;r4i++){
-        var rr=r4i?rows-1:0;
-        var a3=rr*cols+c4,b3=a3+1;
-        indices.push(a3,b3,a3+layer,b3,b3+layer,a3+layer);
-      }
-      var geo=new THREE.BufferGeometry();
-      geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
-      geo.setIndex(indices); geo.computeVertexNormals();
-      return geo;
-    }
-    function fanFrameGeo(size,depth){
-      var half=size/2, radius=size*.075;
-      var s=new THREE.Shape();
-      s.moveTo(-half+radius,-half); s.lineTo(half-radius,-half);
-      s.quadraticCurveTo(half,-half,half,-half+radius);
-      s.lineTo(half,half-radius); s.quadraticCurveTo(half,half,half-radius,half);
-      s.lineTo(-half+radius,half); s.quadraticCurveTo(-half,half,-half,half-radius);
-      s.lineTo(-half,-half+radius); s.quadraticCurveTo(-half,-half,-half+radius,-half);
-      var bore=new THREE.Path(); bore.absarc(0,0,size*.474,0,Math.PI*2,true); s.holes.push(bore);
-      [-1,1].forEach(function(sx3){[-1,1].forEach(function(sy3){
-        var hole=new THREE.Path(); hole.absarc(sx3*half*.835,sy3*half*.835,size*.034,0,Math.PI*2,true); s.holes.push(hole);
-      });});
-      var geo=new THREE.ExtrudeGeometry(s,{depth:depth,bevelEnabled:true,bevelThickness:size*.006,bevelSize:size*.006,bevelSegments:1,curveSegments:22});
-      geo.rotateX(-Math.PI/2); geo.translate(0,-depth/2,0);
-      return geo;
-    }
-    /* full 120mm-class fan after lib/parts.ts buildFan: frame, hub, 9 swept
-       blades on the spinning impeller, motor struts, pads, RGB ring, cable */
-    function fanB(sizeMm,opts){
-      opts=opts||{};
-      var size=U(sizeMm), depth=size*.213, half=size/2;
-      var blades=opts.blades||9;
-      var group=new THREE.Group();
-      group.add(new THREE.Mesh(fanFrameGeo(size,depth),std(opts.frameColor||'#212528',.22,.58)));
-      var impeller=new THREE.Group(); group.add(impeller);
-      var hubR=size*.163;
-      var hub=new THREE.Mesh(new THREE.CylinderGeometry(hubR,hubR*.96,depth*.78,30),std(opts.hubColor||'#16191c',.4,.45));
-      impeller.add(hub);
-      var cap=new THREE.Mesh(new THREE.SphereGeometry(hubR*.95,26,12,0,Math.PI*2,0,Math.PI/2.6),std('#31383d',.52,.34));
-      cap.position.y=depth*.36; cap.scale.y=.42; impeller.add(cap);
-      var ring=new THREE.Mesh(new THREE.TorusGeometry(hubR*.7,hubR*.05,6,26),std('#4b545a',.6,.4));
-      ring.rotation.x=Math.PI/2; ring.position.y=depth*.42; impeller.add(ring);
-      var bladeMesh=new THREE.InstancedMesh(bladeGeoFan(hubR*.96,size*.462,size*.011),std(opts.bladeColor||'#2c3237',.26,.52),blades);
-      var helper=new THREE.Object3D();
-      for(var bi=0;bi<blades;bi++){
-        helper.position.set(0,0,0);
-        helper.rotation.set(0,(opts.phase||0)+(bi/blades)*Math.PI*2,0);
-        helper.updateMatrix(); bladeMesh.setMatrixAt(bi,helper.matrix);
-      }
-      impeller.add(bladeMesh);
-      var strutGeo=new THREE.BoxGeometry(size*.03,depth*.14,size*.44);
-      var strutMat=std(opts.frameColor||'#212528',.24,.56);
-      for(var si2=0;si2<4;si2++){
-        var arm=new THREE.Mesh(strutGeo,strutMat);
-        arm.position.set(0,-depth*.41,0);
-        arm.rotation.y=(si2/4)*Math.PI*2+.35;
-        arm.translateZ(size*.25);
-        group.add(arm);
-      }
-      if(opts.pads){
-        var padGeo=new THREE.BoxGeometry(size*.15,depth*1.03,size*.15);
-        var padMat=std('#101213',.02,.94);
-        [-1,1].forEach(function(sx4){[-1,1].forEach(function(sy4){
-          var corner=new THREE.Mesh(padGeo,padMat);
-          corner.position.set(sx4*half*.85,0,sy4*half*.85); group.add(corner);
-        });});
-      }
-      if(opts.rgb){
-        var dring=new THREE.Mesh(new THREE.TorusGeometry(size*.408,size*.03,8,40),glowStd(opts.rgb,2.6));
-        dring.rotation.x=Math.PI/2; dring.position.y=depth*.44; dring.userData.noCast=true; group.add(dring);
-        var halo=new THREE.Mesh(new THREE.RingGeometry(size*.19,size*.378,40),glowStd(opts.rgb,.5,.34));
-        halo.rotation.x=-Math.PI/2; halo.position.y=depth*.5; halo.userData.noCast=true; group.add(halo);
-      }
-      if(opts.cable){
-        var curve=new THREE.CatmullRomCurve3([
-          new THREE.Vector3(half*.8,-depth*.3,half*.8),
-          new THREE.Vector3(half*1.05,-depth*.5,half*1.0),
-          new THREE.Vector3(half*1.25,-depth*1.4,half*.75)
-        ]);
-        group.add(new THREE.Mesh(new THREE.TubeGeometry(curve,10,size*.016,6,false),std('#0e1011',.1,.85)));
-      }
-      spinners.push({g:impeller,rate:opts.spinRate||1});
-      return {group:group,impeller:impeller,depth:depth};
-    }
-    /* the CPU itself, after lib/mainboard.ts AM5 package: green substrate,
-       notched IHS heat spreader, member photo etched on the lid */
-    function buildCPU(slug){
-      var g=new THREE.Group();
-      blkB(g,40,1.5,40,std('#244234',.2,.5),0,.75,0);
-      var goldM=std('#c9a86a',.9,.3);
-      blkB(g,36,.3,3,goldM,0,.15,18.5);
-      blkB(g,36,.3,3,goldM,0,.15,-18.5);
-      blkB(g,3,.3,36,goldM,18.5,.15,0);
-      blkB(g,3,.3,36,goldM,-18.5,.15,0);
-      putB(g,plateB(ihsPts,2.2,dieTopMat),0,1.2,0);
-      flatTxt(g,'HORNO CORE-01',26,0,3.55,-13.5,'#53585b');
-      flatTxt(g,'TECH TEAM · 7 NODES',17,0,3.55,14.5,'#61676a',700);
-      var ph=photoPlane(U(23),U(23),slug);
-      ph.rotation.x=-Math.PI/2; ph.position.set(0,U(3.5),U(1)); g.add(ph);
-      [-19,19].forEach(function(cx3){[-19,19].forEach(function(cz3){cylB(g,.9,.9,1.2,std('#15171a',.1,.5),cx3,2.1,cz3,10);});});
-      return g;
-    }
-    /* DDR5 module after lib/memory-module.ts (Kingston FURY Beast):
-       8 DRAM packages, PMIC + inductors, SPD, MLCCs, 288 gold fingers,
-       twin heat-spreader plates with ridge bands and printed wordmarks */
-    function buildRAM(slug){
-      var g=new THREE.Group();
-      blkB(g,133.35,31.25,1.3,std('#101216',.15,.55),0,15.6,0);
-      /* gold contact fingers, both faces */
-      var fingerGeo=new THREE.BoxGeometry(U(.6),U(3),U(.06));
-      var fingerPos=[];
-      for(var fx=-61;fx<=61;fx+=.85){
-        if(Math.abs(fx+6.8)<2.2)continue;
-        fingerPos.push(fx);
-      }
-      var fingers=new THREE.InstancedMesh(fingerGeo,std('#d7b866',.95,.22),fingerPos.length*2);
-      var m4c=new THREE.Matrix4(), fidx=0;
-      fingerPos.forEach(function(fx2){
-        [1,-1].forEach(function(sd2){
-          m4c.makeTranslation(U(fx2),U(1.5),sd2*U(.68));
-          fingers.setMatrixAt(fidx++,m4c);
-        });
-      });
-      fingers.userData.noCast=true; g.add(fingers);
-      /* 8 DRAM packages on the front face */
-      var chipCenters=[-55.5,-42.5,-29.5,-16.5,16.5,29.5,42.5,55.5];
-      chipCenters.forEach(function(cx2){
-        blkB(g,7.5,11,1.0,std('#15171a',.08,.5),cx2,19,1.15);
-      });
-      /* PMIC, inductors, SPD on the front face */
-      blkB(g,4,.9,4,std('#1b1e21',.1,.5),0,9,1.1);
-      [[-7.6,13],[-7.6,7.4],[7.6,7.4]].forEach(function(ip){
-        blkB(g,2.5,1.1,2.0,std('#2a2d30',.25,.5),ip[0],ip[1],1.1);
-        blkB(g,.5,.4,2.02,std('#a8763f',.9,.35),ip[0]-1.05,ip[1],1.1);
-        blkB(g,.5,.4,2.02,std('#a8763f',.9,.35),ip[0]+1.05,ip[1],1.1);
-      });
-      blkB(g,2.2,.6,2.0,std('#1b1e21',.1,.5),0,19,1.1);
-      /* MLCC decoupling row under the packages */
-      var mlccGeo=new THREE.BoxGeometry(U(1),U(.5),U(.5));
-      var mlccs=new THREE.InstancedMesh(mlccGeo,std('#b39c7a',.2,.55),24);
-      var midx=0;
-      chipCenters.forEach(function(cx3){
-        [-2.2,0,2.2].forEach(function(dx2){
-          m4c.makeTranslation(U(cx3+dx2),U(12.5),U(1.0));
-          mlccs.setMatrixAt(midx++,m4c);
-        });
-      });
-      mlccs.userData.noCast=true; g.add(mlccs);
-      /* heat-spreader plates, both faces, with raised ridge bands */
-      var plateMat=std('#1d2023',.82,.46), ridgeMat=std('#2b2f34',.9,.28);
-      plateMat.bumpMap=brushedTex; plateMat.bumpScale=.01; plateMat.roughnessMap=brushedTex; plateMat.needsUpdate=true;
-      [1,-1].forEach(function(face){
-        var pz=face*2.51;
-        blkB(g,124,33,.8,plateMat,0,18.5,pz);
-        [-50,-46,-42,42,46,50].forEach(function(bx){
-          var band=blkB(g,1.6,30,.5,ridgeMat,bx,18.5,face*3.15);
-          band.rotation.z=(bx<0?1:-1)*.3;
-        });
-      });
-      /* top interlock lip and locking clips */
-      blkB(g,126,.8,7.4,std('#1a1d20',.8,.4),0,35.3,0);
-      [-40,40].forEach(function(cx4){blkB(g,5,1.4,7.4,std('#1a1d20',.8,.4),cx4,34.6,0);});
-      /* printed wordmarks on the front plate + member photo */
-      var wm1=txtPlane('KINGSTON FURY',58,'#d3d8dc',700);
-      wm1.position.set(U(10),U(21),U(3.32)); g.add(wm1);
-      var wm2=txtPlane('BEAST · DDR5',30,'#9aa2a8',700);
-      wm2.position.set(U(16),U(14.5),U(3.32)); g.add(wm2);
-      var ph2=photoPlane(1.15,1.15,slug);
-      ph2.position.set(U(-32),U(19),U(3.34)); g.add(ph2);
-      /* spec sticker on the back */
-      var sticker=blkB(g,44,13,.1,std('#d8dbdf',.05,.6),-2,18,-2.95);
-      sticker.userData.noCast=true;
-      var st=txtPlane('DDR5-6000 CL36',38,'#33383d',700);
-      st.rotation.y=Math.PI; st.position.set(U(-2),U(19),U(-3.02)); g.add(st);
-      return g;
-    }
-    /* axial GPU fan blade (unit radius), after lib/graphics-card.ts */
-    function gpuBladeGeo(){
-      var verts=[],indices=[];
-      var rows=13,cols=6;
-      for(var side=0;side<2;side++)for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
-        var t=r/(rows-1), u=c/(cols-1)-.5;
-        var radius=(.32+t*1.13)/1.45;
-        var angle=.8*Math.pow(t,1.3)+u*(.95-.24*t);
-        var height=(.12*Math.sin(t*Math.PI*.85)+u*.24*(.25+t))/1.45;
-        verts.push(Math.cos(angle)*radius,height+side*(.027/1.45),Math.sin(angle)*radius);
-      }
-      for(var s3=0;s3<2;s3++)for(var r5=0;r5<rows-1;r5++)for(var c5=0;c5<cols-1;c5++){
-        var a=s3*rows*cols+r5*cols+c5,b=a+1,d=a+cols,e=d+1;
-        if(s3)indices.push(a,d,b,b,d,e); else indices.push(a,b,d,b,e,d);
-      }
-      var layer=rows*cols;
-      for(var r6=0;r6<rows-1;r6++)for(var ci6=0;ci6<2;ci6++){
-        var cc2=ci6?cols-1:0;
-        var a2=r6*cols+cc2,b2=(r6+1)*cols+cc2;
-        indices.push(a2,a2+layer,b2,b2,a2+layer,b2+layer);
-      }
-      for(var c7=0;c7<cols-1;c7++)for(var ri7=0;ri7<2;ri7++){
-        var rr2=ri7?rows-1:0;
-        var a3=rr2*cols+c7,b3=a3+1;
-        indices.push(a3,b3,a3+layer,b3,b3+layer,a3+layer);
-      }
-      var geo=new THREE.BufferGeometry();
-      geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
-      geo.setIndex(indices); geo.computeVertexNormals();
-      return geo;
-    }
-    var _gpuBlades=null;
-    function axialFanU(radius,slug,isPhotoFan){
-      if(!_gpuBlades)_gpuBlades=gpuBladeGeo();
-      var group=new THREE.Group();
-      var impeller=new THREE.Group(); group.add(impeller);
-      var blades=new THREE.InstancedMesh(_gpuBlades,std('#080a0c',.3,.5),7);
-      var helper=new THREE.Object3D();
-      for(var bi2=0;bi2<7;bi2++){
-        helper.position.set(0,0,0);
-        helper.rotation.set(0,(bi2*Math.PI*2)/7,0);
-        helper.scale.setScalar(radius);
-        helper.updateMatrix(); blades.setMatrixAt(bi2,helper.matrix);
-      }
-      impeller.add(blades);
-      var hub=new THREE.Mesh(new THREE.CylinderGeometry(radius*.285,radius*.3,radius*.17,40),std('#090b0d',.3,.45));
-      hub.position.y=radius*.03; impeller.add(hub);
-      var cap=new THREE.Mesh(new THREE.CylinderGeometry(radius*.27,radius*.27,radius*.01,40),std('#111315',.3,.5));
-      cap.position.y=radius*.12; impeller.add(cap);
-      [[radius*1.0,radius*.005],[radius*.985,radius*.055]].forEach(function(rr3){
-        var ring=new THREE.Mesh(new THREE.TorusGeometry(rr3[0],radius*.018,8,64),std('#4a5258',.8,.35));
-        ring.rotation.x=Math.PI/2; ring.position.y=rr3[1]; group.add(ring);
-      });
-      if(isPhotoFan&&slug){
-        var ph3=photoPlane(radius*.5,radius*.5,slug);
-        ph3.rotation.x=-Math.PI/2; ph3.position.y=radius*.135; impeller.add(ph3);
-      }else{
-        var badge=txtPlane('TUF',radius*.43*22,'#c6c9c7',700);
-        badge.rotation.x=-Math.PI/2; badge.position.y=radius*.13; impeller.add(badge);
-      }
-      return {group:group,impeller:impeller};
-    }
-    /* graphics card exterior after lib/graphics-card.ts (TUF proportions:
-       length L, width 146/348 L, depth 68/348 L, fans at -0.315/0/0.315) */
-    function buildGPU(slug){
-      var L=10.1, W=146/348*L, D=68/348*L, R=.15*L;
-      var g=new THREE.Group();
-      var dark=std('#101316',.7,.45), mid=std('#25292d',.65,.5), bright=std('#808589',.55,.4), steel=std('#82878a',.85,.35);
-      [dark,mid].forEach(function(mm2){mm2.bumpMap=moldedTex; mm2.bumpScale=.01; mm2.roughnessMap=moldedTex; mm2.needsUpdate=true;});
-      function slabU(parent,w,h,d,mat,x,y,z,ry){
-        var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-        m.position.set(x,y,z); if(ry)m.rotation.y=ry; parent.add(m); return m;
-      }
-      function outlineShape(hx,hz,cut){
-        var s=new THREE.Shape();
-        s.moveTo(-hx+cut,-hz); s.lineTo(hx-cut,-hz); s.lineTo(hx,-hz+cut);
-        s.lineTo(hx,hz-cut); s.lineTo(hx-cut,hz); s.lineTo(-hx+cut,hz);
-        s.lineTo(-hx,hz-cut); s.lineTo(-hx,-hz+cut); s.closePath();
-        return s;
-      }
-      function shapeMeshU(shape,t,mat){
-        var geo=new THREE.ExtrudeGeometry(shape,{depth:t,bevelEnabled:true,bevelSize:L*.001,bevelThickness:L*.0007,bevelSegments:1,curveSegments:24});
-        geo.rotateX(-Math.PI/2);
-        return new THREE.Mesh(geo,mat);
-      }
-      function flatLabelU(parent,text,w,x,y,z,color,weight){
-        var m=txtPlane(text,w*22,color,weight);
-        m.rotation.x=-Math.PI/2; m.position.set(x,y,z); parent.add(m); return m;
-      }
-      /* fin banks under the shroud */
-      var finMat=std('#4b5053',.82,.6);
-      var finGeo=new THREE.BoxGeometry(L*.0012,D*.42,W*.8);
-      [[-.46,-.07],[-.03,.46]].forEach(function(bank){
-        var count=64;
-        var inst=new THREE.InstancedMesh(finGeo,finMat,count);
-        var hlp=new THREE.Object3D();
-        for(var fi3=0;fi3<count;fi3++){
-          hlp.position.set(L*(bank[0]+(bank[1]-bank[0])*(fi3/(count-1))),-D*.28,0);
-          hlp.updateMatrix(); inst.setMatrixAt(fi3,hlp.matrix);
-        }
-        g.add(inst);
-      });
-      /* backplate with vent slot, screws, slashes */
-      var bpShape=outlineShape(L/2,W/2,L*.014);
-      var vent=new THREE.Path();
-      vent.moveTo(L*.205,W*.34); vent.lineTo(L*.465,W*.34); vent.lineTo(L*.465,-W*.34); vent.lineTo(L*.205,-W*.34); vent.closePath();
-      bpShape.holes.push(vent);
-      var bp=shapeMeshU(bpShape,L*.005,dark); bp.position.y=-D*.52; g.add(bp);
-      [-.37,.37].forEach(function(fz){slabU(g,L*.91,L*.004,L*.006,mid,0,-D*.515,fz*W);});
-      [-.44,-.2,.12,.46].forEach(function(fx2){[-1,1].forEach(function(fz2){
-        var sc=new THREE.Mesh(new THREE.CylinderGeometry(L*.004,L*.004,L*.002,16),steel);
-        sc.position.set(fx2*L,-D*.52,fz2*W*.43); g.add(sc);
-      });});
-      var bpLab=flatLabelU(g,'TUF GAMING',L*.24,-L*.12,-D*.545,0,'#82898c',700);
-      bpLab.rotation.x=Math.PI/2;
-      for(var sl2=0;sl2<6;sl2++)slabU(g,L*.007,L*.001,W*.36,mid,-L*.39+sl2*L*.022,-D*.525,0,-.65);
-      /* shroud face plate with three fan apertures */
-      var face=outlineShape(L/2,W*.45,L*.014);
-      [-0.315,0,0.315].forEach(function(ff){
-        var hole=new THREE.Path(); hole.absarc(ff*L,0,R*1.025,0,Math.PI*2,true); face.holes.push(hole);
-      });
-      var shroud=shapeMeshU(face,L*.006,mid); shroud.position.y=D*.42; g.add(shroud);
-      /* brushed corner inserts + screws */
-      [-1,1].forEach(function(sx5){[-1,1].forEach(function(sz5){
-        slabU(g,L*.09,L*.0015,W*.16,bright,sx5*L*.44,D*.435,sz5*W*.36);
-        var sc2=new THREE.Mesh(new THREE.CylinderGeometry(L*.006,L*.006,L*.002,20),steel);
-        sc2.position.set(sx5*L*.451,D*.442,sz5*W*.375); g.add(sc2);
-      });});
-      /* fan rims */
-      [-0.315,0,0.315].forEach(function(ff2){
-        var rim=new THREE.Mesh(new THREE.TorusGeometry(R*1.025,L*.003,8,80),dark);
-        rim.rotation.x=Math.PI/2; rim.position.set(ff2*L,D*.43,0); g.add(rim);
-      });
-      /* exhaust rails and pillars */
-      [-1,1].forEach(function(sz6){
-        slabU(g,L*.96,D*.15,L*.018,mid,0,-D*.075,sz6*(W/2-L*.009));
-        [-0.475,-0.16,0.16,0.475].forEach(function(px5){
-          slabU(g,L*.016,D*.67,L*.012,dark,px5*L,-D*.5,sz6*(W/2-L*.009));
-        });
-      });
-      slabU(g,L*.012,D*.8,W*.12,mid,-L*.493,-D*.45,-W*.38);
-      slabU(g,L*.012,D*.8,W*.12,mid,-L*.493,-D*.45,W*.38);
-      slabU(g,L*.012,D*.8,W*.12,mid,L*.493,-D*.45,-W*.38);
-      slabU(g,L*.012,D*.8,W*.12,mid,L*.493,-D*.45,W*.38);
-      /* printed marks and hazard slashes on the face */
-      flatLabelU(g,'TUF GAMING',L*.13,L*.17,D*.438,-W*.38,'#b7bbbc',900);
-      flatLabelU(g,'GET TUF. GAME TOUGH.',L*.13,-L*.16,D*.438,W*.39,'#8b9193',700);
-      for(var sl3=0;sl3<6;sl3++)slabU(g,L*.008,L*.001,L*.018,bright,-L*.19+sl3*L*.012,D*.438,W*.35,-.6);
-      /* side wordmark + gold accent lights on the -Z edge */
-      var wm3=txtPlane('GEFORCE RTX',L*.29*22,'#b6babc',700);
-      wm3.rotation.y=Math.PI; wm3.position.set(-L*.015,-D*.08,-W/2-.012); g.add(wm3);
-      for(var al=0;al<5;al++){
-        var lamp=new THREE.Mesh(new THREE.PlaneGeometry(L*.004,L*.011),glowStd('#e4bd51',.3));
-        lamp.rotation.y=Math.PI; lamp.position.set(L*(.39+al*.011),-D*.07,-W/2-.012); lamp.userData.noCast=true; g.add(lamp);
-      }
-      /* three axial fans, centre reversed; member photo on centre hub */
-      var fanXs=[-0.315,0,0.315], fanRates=[1,-.65,1];
-      fanXs.forEach(function(ff3,i3){
-        var af=axialFanU(R*.975,i3===1?slug:null,i3===1);
-        af.group.position.set(ff3*L,D*.30,0);
-        g.add(af.group);
-        spinners.push({g:af.impeller,rate:fanRates[i3]});
-      });
-      /* bracket with display outputs */
-      var bracket=new THREE.Group(); bracket.position.set(-L/2-L*.004,0,0); g.add(bracket);
-      slabU(bracket,L*.005,D*1.05,W*1.0,steel,0,0,0);
-      [-.3,0,.3].forEach(function(bz){
-        slabU(bracket,L*.006,D*.62,W*.16,std('#0d0f11',.4,.5),-L*.003,0,bz*W);
-      });
-      for(var po2=0;po2<5;po2++){
-        slabU(bracket,L*.008,D*.1,W*.07,std('#0a0c0d',.3,.6),-L*.004,-D*.28,-W*.3+po2*W*.15);
-      }
-      /* 12V power socket on the top edge */
-      slabU(g,L*.09,D*.5,W*.09,std('#101216',.2,.5),L*.32,D*.08,-W*.47);
-      for(var pp2=0;pp2<4;pp2++)slabU(g,L*.012,D*.06,W*.02,steel,L*.32-L*.03+pp2*L*.02,D*.34,-W*.47);
-      /* PCIe gold fingers along the bottom edge */
-      slabU(g,L*.27,D*.06,W*.06,std('#0d2018',.2,.6),-L*.36,-D*.32,W*.47);
-      slabU(g,L*.24,.03,W*.05,std('#d5b96b',.9,.3),-L*.36,-D*.32,W*.505);
-      return g;
-    }
-    /* M.2 NVMe module after lib/nvme.ts: extruded board with notch,
-       controller + DRAM + 2x NAND, gold M-key fingers, retaining screw */
-    function buildNVME(slug){
-      var g=new THREE.Group();
-      var pcb2=plateB([[-40,-11],[37,-11],[37,11],[-40,11]],.8,std('#0d2b1e',.2,.6));
-      g.add(pcb2);
-      flatTxt(g,'M.2 2280 · NVMe',20,0,.95,8,'#b7d3c4',700);
-      var chipMatN=std('#171b20',.1,.5);
-      blkB(g,12,1.4,12,chipMatN,26,1.5,0);
-      blkB(g,10,1.4,10,chipMatN,11,1.5,0);
-      blkB(g,14,1.4,16,chipMatN,-7,1.5,0);
-      blkB(g,14,1.4,16,chipMatN,-25,1.5,0);
-      flatTxt(g,'CTRL',9,26,2.3,0,'#c4cccf',700);
-      flatTxt(g,'DRAM',8,11,2.3,0,'#c4cccf',700);
-      flatTxt(g,'3D NAND',11,-7,2.3,0,'#c4cccf',700);
-      flatTxt(g,'3D NAND',11,-25,2.3,0,'#c4cccf',700);
-      var ph4=photoPlane(.9,.9,slug);
-      ph4.rotation.x=-Math.PI/2; ph4.position.set(U(-7),U(2.26),0); g.add(ph4);
-      /* gold fingers with key gap */
-      var fg2=new THREE.BoxGeometry(U(2.6),U(.08),U(.42));
-      var fpos=[];
-      for(var fi4=0;fi4<30;fi4++){
-        var fz2=-10.4+fi4*.72;
-        if(fz2>4.6&&fz2<7.4)continue;
-        fpos.push(fz2);
-      }
-      var finst=new THREE.InstancedMesh(fg2,std('#d5b96b',.9,.3),fpos.length);
-      var m4d=new THREE.Matrix4();
-      fpos.forEach(function(fz3,i4){
-        m4d.makeTranslation(U(38.5),U(.45),U(fz3));
-        finst.setMatrixAt(i4,m4d);
-      });
-      finst.userData.noCast=true; g.add(finst);
-      screwB(g,-39,1.1,0,1.8);
-      return g;
-    }
-    /* 120mm case fan after lib/fan-unit.ts + lib/parts.ts buildFan */
-    function buildFanUnit(slug){
-      var f=fanB(120,{frameColor:'#2a3036',bladeColor:'#39424a',pads:true,cable:true,phase:.4});
-      f.group.scale.setScalar(.52);
-      var ph5=photoPlane(1.3,1.3,slug);
-      ph5.rotation.x=-Math.PI/2; ph5.position.y=f.depth*.52;
-      f.impeller.add(ph5);
-      return f.group;
-    }
-    /* chipset module: square fin-less armour sink (ASRock style) */
-    function buildChipset(slug){
-      var g=new THREE.Group();
-      blkB(g,28,2,28,std('#202326',.12,.6),0,1,0);
-      putB(g,plateB([[-22,-23],[20,-23],[22,-21],[22,23],[-20,23],[-22,21]],5,std('#8e959c',.9,.36)),0,2,0);
-      putB(g,plateB([[-18,-19],[16,-19],[18,-17],[18,19],[-16,19],[-18,17]],1.2,std('#1d2023',.4,.7)),0,7.2,0);
-      screwB(g,-16,8.6,16,2); screwB(g,16,8.6,-16,2);
-      var ring5=new THREE.Mesh(new THREE.TorusGeometry(U(16),U(1.6),8,44),std('#b87333',.8,.35));
-      ring5.rotation.x=Math.PI/2; ring5.position.y=U(8.6); g.add(ring5);
-      var ph6=photoPlane(1.35,1.35,slug);
-      ph6.rotation.x=-Math.PI/2; ph6.position.y=U(8.7); g.add(ph6);
-      flatTxt(g,'HORNO X670E',34,0,8.55,17,'#c8cdd2',700);
-      return g;
-    }
-    var builders=[buildCPU,buildRAM,buildGPU,buildNVME,buildFanUnit,buildChipset,buildRAM];
-    var compDefs=[
-      {slot:new THREE.Vector3(2.91,.3,.36),rotY:0,yOff:1.7},
-      {slot:new THREE.Vector3(2.64,.35,3.32),rotY:0,yOff:2.1},
-      {slot:new THREE.Vector3(-2.3,2.3,-.6),rotY:0,yOff:2.7},
-      {slot:new THREE.Vector3(-.5,.5,-.45),rotY:-Math.PI/2,yOff:1.2},
-      {slot:new THREE.Vector3(-5.1,.3,4.3),rotY:.15,yOff:1.4},
-      {slot:new THREE.Vector3(-4.7,.15,-1.6),rotY:.2,yOff:1.7},
-      {slot:new THREE.Vector3(2.64,.35,4.23),rotY:0,yOff:2.1}
-    ];
-    var tracked=[];
-    function makeLabel(text,accCss,isProd){
-      var el=document.createElement('span');
-      el.className='intro-lab'+(isProd?' prod':'');
-      el.textContent=text;
-      if(accCss)el.style.setProperty('--acc',accCss);
-      labelsBox.appendChild(el);
-      return el;
-    }
-    var comps=compDefs.map(function(def,i){
-      var inner=builders[i](members[i].slug);
-      var grp=inner;
-      if(i===2){
-        /* stand the card up on its PCIe edge: fans toward +X, bracket to +Z */
-        var mid=new THREE.Group();
-        mid.rotation.order='YXZ'; mid.rotation.y=Math.PI/2; mid.rotation.x=Math.PI/2;
-        mid.add(inner);
-        grp=new THREE.Group(); grp.add(mid);
-      }
-      if(i===0)grp.scale.setScalar(1.45);
-      if(i===5)grp.scale.setScalar(1.25);
-      var slot=def.slot.clone();
-      grp.position.set(slot.x*2.7,8.5,slot.z*2.7);
-      if(i===0)grp.position.set(0,9,0);
-      grp.rotation.y=def.rotY+2;
-      grp.visible=false;
-      scene.add(grp);
-      shadowify(grp);
-      var label=makeLabel(members[i].name,members[i].accCss,false);
-      var comp={grp:grp,slot:slot,rotY:def.rotY,mode:'wait',label:{obj:grp,el:label,active:false,yOff:def.yOff},spinRef:null};
-      tracked.push(comp.label);
-      return comp;
-    });
-    var compTraces=comps.map(function(comp,i){
-      var a=comp.slot.clone(); a.y+=.35;
-      var dirv=new THREE.Vector3(comp.slot.x,0,comp.slot.z);
-      var dl=Math.sqrt(dirv.x*dirv.x+dirv.z*dirv.z)||1;
-      var start=new THREE.Vector3(dirv.x/dl*1.9,.35,dirv.z/dl*1.9);
-      if(i===0)start=new THREE.Vector3(0,.75,1.2);
-      var end=new THREE.Vector3(comp.slot.x,comp.slot.y+.35,comp.slot.z);
-      var tr=makeTrace(start,end,.85,0x22d3ee,.55);
-      addPackets(tr,2);
-      return tr;
-    });
-    var outerComps=comps.slice(1).map(function(c,i){return {c:c,idx:i+1};}).sort(function(p,q){
-      return Math.atan2(p.c.slot.z,p.c.slot.x)-Math.atan2(q.c.slot.z,q.c.slot.x);
-    });
-    var ringTraces=[];
-    outerComps.forEach(function(oc,k){
-      var a=oc.c.slot.clone(); a.y+=.3;
-      var b=outerComps[(k+1)%outerComps.length].c.slot.clone(); b.y+=.3;
-      var rt=makeTrace(a,b,.5,0xf59e0b,.4);
-      addPackets(rt,1);
-      ringTraces.push(rt);
-    });
-    /* products */
-    var prodGeo=new THREE.BoxGeometry(.55,.55,.55);
-    var products3d=products.map(function(pr,i){
-      var mat=new THREE.MeshStandardMaterial({color:0x1d1a16,emissive:pr.color,emissiveIntensity:.05,metalness:.15,roughness:.65});
-      var mesh=new THREE.Mesh(prodGeo,mat);
-      var a=(20+i*(360/products.length))*Math.PI/180;
-      var slot=new THREE.Vector3(Math.cos(a)*10.8,.4,Math.sin(a)*10.8);
-      mesh.position.set(0,.8,0); mesh.visible=false; scene.add(mesh);
-      var label=makeLabel(pr.name,null,true);
-      var po={mesh:mesh,slot:slot,mode:'wait',phase:Math.random()*6.28,label:{obj:mesh,el:label,active:false,yOff:.85}};
-      tracked.push(po.label);
-      return po;
-    });
-    var productTraces=products3d.map(function(po){
-      var tr=makeTrace(new THREE.Vector3(0,.8,0),new THREE.Vector3(po.slot.x,.4,po.slot.z),1.4,0xb8ff3c,.45);
-      addPackets(tr,2); return tr;
-    });
-    /* yalda seeds points */
-    var SEEDS=240;
-    var seedPos=new Float32Array(SEEDS*3), seedCol=new Float32Array(SEEDS*3), seedVel=new Float32Array(SEEDS);
-    var palette=[[0.62,0.08,0.14],[0.72,0.12,0.18],[0.55,0.05,0.10],[0.66,0.10,0.16]];
-    for(var wi=0;wi<SEEDS;wi++){
-      seedPos[wi*3]=(Math.random()*26-13); seedPos[wi*3+1]=Math.random()*12-1; seedPos[wi*3+2]=(Math.random()*26-13);
-      var pc=palette[wi%4];
-      seedCol[wi*3]=pc[0]; seedCol[wi*3+1]=pc[1]; seedCol[wi*3+2]=pc[2];
-      seedVel[wi]=.9+Math.random()*1.7;
-    }
-    var seedGeo=new THREE.BufferGeometry();
-    seedGeo.setAttribute('position',new THREE.BufferAttribute(seedPos,3));
-    seedGeo.setAttribute('color',new THREE.BufferAttribute(seedCol,3));
-    var seedMat=new THREE.PointsMaterial({size:.15,map:softDotTexture(),vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.NormalBlending});
-    var seedPoints=new THREE.Points(seedGeo,seedMat); scene.add(seedPoints);
-    function shock3(pos,color){}
-    var clock=new THREE.Clock();
-    var _v=new THREE.Vector3();
-    function updateLabels(){
-      var w=intro.clientWidth, hh=intro.clientHeight;
-      tracked.forEach(function(tr){
-        if(!tr.active){tr.el.style.opacity=0;return;}
-        _v.copy(tr.obj.position); _v.y+=tr.yOff; _v.project(camera);
-        if(_v.z>1){tr.el.style.opacity=0;return;}
-        tr.el.style.opacity=.96;
-        tr.el.style.left=((_v.x*.5+.5)*w)+'px';
-        tr.el.style.top=((-_v.y*.5+.5)*hh)+'px';
+    members.forEach(function(m,i){ mkDot(mPos[i],mPos[(i+1)%members.length],i%2===0,2.4+(i%3)*.5); });
+    members.forEach(function(m,i){ mkDot({x:cx,y:cy},mPos[i],i%2===1,2+(i%3)*.4); });
+    function startDots(){
+      dots.forEach(function(D){
+        gsap.to(D.el,{opacity:1,duration:.5});
+        var o={p:0};
+        gsap.to(o,{p:1,duration:D.dur,ease:'sine.inOut',repeat:-1,yoyo:true,onUpdate:function(){
+          var pp=D.rev?1-o.p:o.p;
+          gsap.set(D.el,{x:D.a.x+(D.b.x-D.a.x)*pp, y:D.a.y+(D.b.y-D.a.y)*pp});
+        }});
+        D.obj=o;
       });
     }
-    function loop(){
-      var dt=Math.min(clock.getDelta(),.05);
-      var t=clock.elapsedTime;
-      if(camMode==='orbit')camera.position.set(Math.cos(camOrbit.a)*camOrbit.r,camOrbit.y,Math.sin(camOrbit.a)*camOrbit.r);
-      camera.lookAt(targetObj.x,targetObj.y,targetObj.z);
-      ringGroup.rotation.y+=dt*spinObj.v;
-      ringGroup2.rotation.y-=dt*spinObj.v*.7;
-      dust.rotation.y+=dt*.02;
-      dieTopMat.emissiveIntensity=powerObj.v*.1;
-      coreLight.intensity=powerObj.v*.3;
-      coreGlow.material.opacity=0;
-      pinGlowMat.opacity=0;
-      spinners.forEach(function(sp){
-        var owner=null;
-        for(var ci=0;ci<comps.length;ci++){if(comps[ci].grp.getObjectById(sp.g.id)||isDescendant(comps[ci].grp,sp.g)){owner=comps[ci];break;}}
-        if(owner&&owner.mode==='seated')sp.g.rotation.y+=dt*sp.rate*(.65+spinObj.v*.45);
-      });
-      products3d.forEach(function(po,i){
-        if(po.mode==='hover'){
-          po.mesh.position.y=po.slot.y+Math.sin(t*1.1+po.phase)*.04;
-        }
-      });
-      packetsAll.forEach(function(pk){
-        if(!pk.mesh.visible)return;
-        var pr=(pk.phase+t*pk.speed*speedObj.m/pk.trace.len)%1;
-        if(pk.dir<0)pr=1-pr;
-        pk.mesh.position.copy(pk.trace.curve.getPointAt(pr));
-      });
-      if(seedMat.opacity>.02){
-        var arr=seedGeo.attributes.position.array;
-        for(var i2=0;i2<SEEDS;i2++){
-          arr[i2*3+1]-=seedVel[i2]*dt;
-          arr[i2*3]+=Math.sin(t*2+i2)*dt*.25;
-          if(arr[i2*3+1]<-1.2){arr[i2*3+1]=10+Math.random()*2;arr[i2*3]=Math.random()*26-13;arr[i2*3+2]=Math.random()*26-13;}
-        }
-        seedGeo.attributes.position.needsUpdate=true;
-      }
-
-      updateLabels();
-      renderer.render(scene,camera);
+    function stopDots(){
+      dots.forEach(function(D){ if(D.obj)gsap.killTweensOf(D.obj); gsap.to(D.el,{opacity:0,duration:.4}); });
     }
-    function isDescendant(root,obj){
-      var found=false;
-      root.traverse(function(o){if(o===obj)found=true;});
-      return found;
+    function applyRing(f){
+      mPos.forEach(function(mp,i){
+        gsap.set(avatars[i],{x:cx+(mp.x-cx)*f, y:cy+(mp.y-cy)*f});
+        gsap.set(labels[i].el,{x:cx+(labels[i].lp.x-cx)*f, y:cy+(labels[i].lp.y-cy)*f});
+      });
+      pPos.forEach(function(pp,j){
+        gsap.set(prodCards[j].el,{x:cx+(pp.x-cx)*f, y:cy+(pp.y-cy)*f});
+      });
+      lines.forEach(function(Ln){
+        Ln.el.setAttribute('x1',cx+(Ln.a.x-cx)*f); Ln.el.setAttribute('y1',cy+(Ln.a.y-cy)*f);
+        Ln.el.setAttribute('x2',cx+(Ln.b.x-cx)*f); Ln.el.setAttribute('y2',cy+(Ln.b.y-cy)*f);
+      });
     }
-    renderer.setAnimationLoop(function(){try{loop();}catch(e){finish();}});
-    /* three-act timeline */
+    var ringObj={f:1};
+    function floatCard(el,baseY,delay,dur){
+      return function(){
+        gsap.to(el,{y:baseY+7,duration:dur,yoyo:true,repeat:-1,ease:'sine.inOut',delay:delay});
+      };
+    }
     tlThree=gsap.timeline({onComplete:finish});
-    function beat(tt,op){}
-    function tlDraw(tr,at,dur){
-      var o={p:0};
-      tlThree.to(o,{p:1,duration:dur,ease:'power2.out',onUpdate:function(){tr.geo.setDrawRange(0,Math.floor(tr.count*o.p));}},at);
-    }
-    function tlPackets(tr,at){
-      tlThree.call(function(){tr.packets.forEach(function(pk){pk.mesh.visible=true;});},null,at);
-    }
-    beat(0,.7);
-    tlThree.fromTo(glitch,{opacity:0,y:16},{opacity:1,y:0,duration:.8,ease:'power2.out'},0.05)
+    tlThree.to(obj,{v:100,duration:23,ease:'none',onUpdate:progUpdate},0)
       .call(setWord,['HORNO'],0.1)
-      .to(camera.position,{x:5.4,y:17.8,z:5.4,duration:3.6,ease:'power2.inOut'},0.2)
-      .to(powerObj,{v:1,duration:2.2,ease:'power2.out'},0.4)
-      .to(spinObj,{v:.8,duration:2.4,ease:'power2.out'},0.4)
-      .call(function(){setPhase('CPU // POWERING UP');},null,0.3)
-      .call(function(){shock3(new THREE.Vector3(0,0,0),0x22d3ee);},null,0.9)
-      .to(obj,{v:100,duration:52,ease:'none',onUpdate:progUpdate},0.1)
-      .call(function(){if(glitch)glitch.style.animation='none';},null,3.05)
-      .to(glitch,{opacity:0,y:-12,filter:'blur(5px)',duration:.6,ease:'power2.in'},3.1)
-      .to(camera.position,{x:4.8,y:15.8,z:8.2,duration:2.5,ease:'sine.inOut'},11)
-      .to(camera.position,{x:8.4,y:16.8,z:6.4,duration:2.5,ease:'sine.inOut'},19);
-    comps.forEach(function(comp,i){
-      var t=3.8+i*3.1;
-      var S=comp.grp.position.clone(), E=comp.slot.clone();
-      var C=S.clone().add(E).multiplyScalar(.5); C.y=3.6;
-      var fly={p:0};
-      tlThree.call(function(){setPhase('MEMBER_0'+(i+1));},null,t);
-      tlThree.call((function(c){return function(){c.grp.visible=true;c.mode='fly';}})(comp),null,t);
-      tlThree.to(fly,{p:1,duration:1.5,ease:'power2.inOut',onUpdate:(function(c,s,cc,e,f){
-        return function(){
-          var p=f.p,q=1-p;
-          c.grp.position.set(q*q*s.x+2*q*p*cc.x+p*p*e.x, q*q*s.y+2*q*p*cc.y+p*p*e.y, q*q*s.z+2*q*p*cc.z+p*p*e.z);
-          c.grp.rotation.y=c.rotY+(1-p)*.55;
-        };
-      })(comp,S,C,E,fly),
-      onComplete:(function(c){return function(){c.mode='seated';c.grp.rotation.y=c.rotY;}})(comp)},t);
-      tlThree.call((function(c){return function(){shock3(c.slot,0x22d3ee);}})(comp),null,t+0.95);
-      tlThree.call(setCaption,[i],t+0.95);
-      tlThree.fromTo(caption,{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:'power2.out'},t+0.95);
-      tlThree.call(function(idx){scramble(capCode,members[idx].code);},[i],t+1.2);
-      tlThree.to(caption,{opacity:0,y:-14,duration:.3,ease:'power2.in'},t+2.7);
-      tlDraw(compTraces[i],t+1.0,.7);
-      tlPackets(compTraces[i],t+1.7);
-      tlThree.call((function(c){return function(){c.label.active=true;}})(comp),null,t+1.1);
+      .fromTo(glitch,{opacity:0,y:14},{opacity:1,y:0,duration:.8,ease:'power2.out'},0.05)
+      .to(glitch,{opacity:0,y:-10,filter:'blur(5px)',duration:.6,ease:'power2.in'},2.5)
+      .call(function(){setPhase('TEAM // CONSTELLATION');},null,0.6)
+      .to(main,{scale:1.05,duration:13,ease:'sine.inOut'},2);
+    avatars.forEach(function(card,i){
+      tlThree.to(card,{x:mPos[i].x,y:mPos[i].y,scale:1,opacity:1,rotation:0,duration:1.15,ease:'power3.out'},0.7+i*0.13);
+      tlThree.call(floatCard(card,mPos[i].y,0,2.1+(i%3)*.4),null,2+i*0.13);
     });
-    tlThree.call(function(){setPhase('MESH // اتصال اعضا');},null,26)
+    lines.forEach(function(Ln,i){
+      tlThree.to(Ln.el,{attr:{'stroke-dashoffset':0},duration:.7,ease:'power2.out'},1.5+i*0.09);
+    });
+    tlThree.to(hub,{scale:1,opacity:1,duration:.7,ease:'power2.out'},2)
+      .call(startDots,null,3.4)
+      .call(setWord,['CONNECT'],5.2)
+      .call(function(){setPhase('MESH // شبکهٔ تیم');},null,5.4);
+    labels.forEach(function(L,i){
+      tlThree.to(L.el,{y:L.lp.y,opacity:1,duration:.6,ease:'power2.out'},2.4+i*0.1);
+    });
+    prodCards.forEach(function(pc,j){
+      tlThree.to(pc.el,{x:pc.base.x,y:pc.base.y,scale:1,opacity:1,rotation:0,duration:1.05,ease:'power3.out'},6.6+j*0.22);
+      tlThree.call(floatCard(pc.el,pc.base.y,0,2.3+(j%3)*.4),null,7.9+j*0.22);
+    });
+    tlThree.call(setWord,['FLOW'],10.8)
+      .call(function(){setPhase('OUTPUT // محصولات');},null,11)
       .call(function(){
-        camOrbit.a=Math.atan2(camera.position.z,camera.position.x);
-        camOrbit.r=Math.hypot(camera.position.x,camera.position.z);
-        camOrbit.y=camera.position.y;
-        camMode='orbit';
-      },null,25.9)
-      .to(camOrbit,{a:'+=2.1',r:9.2,y:17.6,duration:7,ease:'sine.inOut'},26)
-      .to(spinObj,{v:1,duration:3.4,ease:'power2.out'},26)
-      .to(speedObj,{m:1.7,duration:2,ease:'power2.out'},26.5);
-    beat(26,.45);
-    ringTraces.forEach(function(tr,i){
-      tlDraw(tr,26.3+i*.5,.6);
-      tlPackets(tr,27+i*.5);
+        stopDots();
+        avatars.forEach(function(c3){gsap.killTweensOf(c3);});
+        prodCards.forEach(function(pc3){gsap.killTweensOf(pc3.el);});
+      },null,15)
+      .to(ringObj,{f:.8,duration:1.5,ease:'power2.inOut',onUpdate:function(){applyRing(ringObj.f);}},15)
+      .call(setWord,['HORNO'],17.6)
+      .call(function(){setPhase('FINALE');},null,19.4);
+    avatars.forEach(function(card,i){
+      tlThree.to(card,{x:cx,y:cy,scale:.25,opacity:0,duration:.7,ease:'power2.in'},18.2+i*0.05);
     });
-    tlThree.call(setWord,['CONNECT'],29.5);
-    tlThree.call(setWord,['TEAM'],33.5)
-      .call(function(){setPhase('TEAM // ONE BOARD');},null,33.5)
-      .call(function(){camMode='free';},null,33.4)
-      .to(camera.position,{x:-4.5,y:18.5,z:6.5,duration:3,ease:'sine.inOut'},33.5)
-      .to(camera.position,{x:5.4,y:17.8,z:5.4,duration:3.4,ease:'sine.inOut'},38)
-      .call(function(){camOrbit.a=Math.atan2(camera.position.z,camera.position.x);camOrbit.r=Math.hypot(camera.position.x,camera.position.z);camOrbit.y=camera.position.y;camMode='orbit';},null,42.9);
-    tlThree.call(setWord,['FLOW'],42.8)
-      .call(function(){setPhase('OUTPUT');},null,42.8)
-      .to(camOrbit,{r:11,y:19.5,duration:3,ease:'sine.inOut'},43)
-      .to(speedObj,{m:3.2,duration:1.2,ease:'power2.out'},43.5)
-      .to(spinObj,{v:1.15,duration:2.4},44);
-    products3d.forEach(function(po,i){
-      var t=43.2+i*.35;
-      tlThree.call((function(p){return function(){p.mesh.visible=true;p.mode='fly';}})(po),null,t);
-      tlThree.to(po.mesh.position,{x:po.slot.x,y:po.slot.y,z:po.slot.z,duration:1.1,ease:'power2.out'},t);
-      tlThree.call((function(p){return function(){p.mode='hover';p.label.active=true;}})(po),null,t+.8);
-      tlDraw(productTraces[i],t+.5,.7);
-      tlPackets(productTraces[i],t+1.2);
+    prodCards.forEach(function(pc,j){
+      tlThree.to(pc.el,{x:cx,y:cy,scale:.4,opacity:0,duration:.7,ease:'power2.in'},18.2+j*0.05);
     });
-    tlThree.call(setWord,['PRODUCTS'],46.5);
-    tlThree.call(setWord,['HORNO'],50.2)
-      .call(function(){setPhase('FINALE');},null,50.2)
-      .call(function(){
-        camMode='free';
-        tracked.forEach(function(tr){tr.active=false;});
-        comps.forEach(function(c){c.mode='converge';});
-        products3d.forEach(function(p){p.mode='converge';});
-      },null,50.3)
-      .to(speedObj,{m:4.2,duration:1,ease:'power2.out'},49.8)
-      .to(traceMats,{opacity:.12,duration:.8},50.2)
-      .to(camera.position,{x:5,y:17.5,z:5,duration:1.6,ease:'sine.inOut'},50.3);
-    comps.forEach(function(comp,i){
-      tlThree.to(comp.grp.position,{x:0,y:.8,z:0,duration:.8,ease:'power2.in'},50.5+i*.05);
-    });
-    products3d.forEach(function(pr,i){
-      tlThree.to(pr.mesh.position,{x:0,y:1,z:0,duration:.8,ease:'power2.in'},50.5+i*.05);
-    });
-    beat(51.4,.75);
-    tlThree.call(function(){shock3(new THREE.Vector3(0,0,0),0x22d3ee);},null,51.4)
-      .fromTo(lockup,{opacity:0,y:22},{opacity:1,y:0,duration:.9,ease:'power2.out'},51.6)
-      .call(function(){var c=centerPos();shockDom(c.x,c.y);shockDom(c.x,c.y,'rgba(245,158,11,.8)');},null,51.8)
-      .fromTo(lockTag,{opacity:0,y:12},{opacity:1,y:0,duration:.45,ease:'power2.out'},52.1)
-      .to(intro,{clipPath:'circle(0% at 50% 50%)',duration:.9,ease:'power3.inOut'},54.2)
-      .to(lockup,{scale:.5,opacity:0,duration:.7,ease:'power2.in'},54.2);
-    tlThree.timeScale(reducedMotion?6:1.6);
+    tlThree.to(labels.map(function(L){return L.el;}),{opacity:0,duration:.5,ease:'power2.in'},17.9)
+      .to(lines.map(function(Ln){return Ln.el;}),{opacity:0,duration:.6,ease:'power2.in'},17.9)
+      .to(svg.querySelectorAll('.pring'),{opacity:0,duration:.6,ease:'power2.in'},17.9)
+      .to(hub,{scale:1.25,opacity:0,duration:.6,ease:'power2.in'},18.6)
+      .fromTo(lockup,{opacity:0,y:22},{opacity:1,y:0,duration:.9,ease:'power2.out'},19.4)
+      .fromTo(lockTag,{opacity:0,y:12},{opacity:1,y:0,duration:.5,ease:'power2.out'},20.1)
+      .to(intro,{clipPath:'circle(0% at 50% 50%)',duration:.9,ease:'power3.inOut'},21.7)
+      .to(lockup,{scale:.5,opacity:0,duration:.7,ease:'power2.in'},21.7);
+    if(reducedMotion)tlThree.timeScale(2.2);
   }
 })();
 
