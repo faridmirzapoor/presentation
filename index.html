@@ -2622,8 +2622,8 @@ go(0);
     if(gtaFileBad){ gtaStartProc(); return; }
     pendingGtaFile=true;
     playFile(gtaFile,function(e){
-      pendingGtaFile=false;
-      if(e&&e.name==='NotSupportedError'){ gtaFileBad=true; gtaStartProc(); }
+      if(e&&e.name==='NotSupportedError'){ pendingGtaFile=false; gtaFileBad=true; gtaStartProc(); }
+      /* NotAllowedError (autoplay blocked): keep pendingGtaFile armed so the first gesture retries */
     });
   }
   window.__gtaStart=gtaStart;
@@ -2644,8 +2644,8 @@ go(0);
     if(ftFileBad){ footballSetProc(true); return; }
     pendingFtFile=true;
     playFile(ftFile,function(e){
-      pendingFtFile=false;
-      if(e&&e.name==='NotSupportedError'){ ftFileBad=true; footballSetProc(true); }
+      if(e&&e.name==='NotSupportedError'){ pendingFtFile=false; ftFileBad=true; footballSetProc(true); }
+      /* NotAllowedError: keep pendingFtFile armed for the next gesture */
     });
   }
   function tryResume(){
