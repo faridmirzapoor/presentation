@@ -2019,6 +2019,7 @@ if(coverInput){
     }
     if(intro.parentNode)intro.parentNode.removeChild(intro);
     go(cur);
+    try{ if(window.__gtaStop)window.__gtaStop(); }catch(e){}
   }
   function playFinalSplash(){
     if(splashPlayed)return; splashPlayed=true;
@@ -2085,6 +2086,7 @@ if(coverInput){
     .to('.intro-strip',{autoAlpha:0,scale:.7,duration:.45,ease:'power2.in'},27.3)
     .to('.intro-word-wrap',{autoAlpha:0,duration:.4},27.3)
     .call(function(){setPhase('CPU // BOOT');},null,27.5);
+  tlMaster.timeScale(.85);
   if(reducedMotion)tlMaster.timeScale(3);
 
   /* ============ PHASE B: 2D binary-ring outro (GSAP, no WebGL) ============ */
@@ -2352,6 +2354,213 @@ if(coverInput){
 /* init */
 slides[0].classList.add('active');
 go(0);
+})();
+/* ---------- presentation music: GTA-style intro loop + football loop (WebAudio, no audio files) ---------- */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  var actx=null, master=null, noiseBuf=null;
+  function ensureCtx(){
+    if(actx){ if(actx.state==='suspended')try{actx.resume();}catch(e){} return actx; }
+    try{ actx=new AC(); }catch(e){ return null; }
+    master=actx.createGain(); master.gain.value=.9;
+    var comp=null;
+    try{ comp=actx.createDynamicsCompressor(); }catch(e){}
+    if(comp){ master.connect(comp); comp.connect(actx.destination); }
+    else master.connect(actx.destination);
+    return actx;
+  }
+  function midi(n){ return 440*Math.pow(2,(n-69)/12); }
+  function getNoise(){
+    if(noiseBuf)return noiseBuf;
+    var len=(actx.sampleRate*1.2)|0;
+    noiseBuf=actx.createBuffer(1,len,actx.sampleRate);
+    var d=noiseBuf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+    return noiseBuf;
+  }
+  function adsrGain(t,peak,attack,decay){
+    var g=actx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),t+attack);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+attack+decay);
+    return g;
+  }
+  function tone(dest,freq,t,dur,type,peak,filterFreq,attack){
+    var o=actx.createOscillator(); o.type=type; o.frequency.setValueAtTime(freq,t);
+    var g=adsrGain(t,peak,attack||0.01,Math.max(dur-(attack||0.01),0.02));
+    if(filterFreq){
+      var f=actx.createBiquadFilter(); f.type='lowpass'; f.frequency.setValueAtTime(filterFreq,t);
+      o.connect(f); f.connect(g);
+    }else o.connect(g);
+    g.connect(dest);
+    o.start(t); o.stop(t+dur+0.05);
+    o.onended=function(){ try{o.disconnect(); g.disconnect();}catch(e){} };
+  }
+  function kick(dest,t,peak){
+    var o=actx.createOscillator(); o.type='sine';
+    o.frequency.setValueAtTime(130,t);
+    o.frequency.exponentialRampToValueAtTime(42,t+0.12);
+    var g=adsrGain(t,peak,0.004,0.22);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t+0.3);
+    o.onended=function(){ try{o.disconnect(); g.disconnect();}catch(e){} };
+  }
+  function noiseHit(dest,t,dur,peak,fType,fFreq){
+    var src=actx.createBufferSource(); src.buffer=getNoise(); src.loop=true;
+    var f=actx.createBiquadFilter(); f.type=fType; f.frequency.setValueAtTime(fFreq,t);
+    var g=adsrGain(t,peak,0.003,Math.max(dur-0.003,0.02));
+    src.connect(f); f.connect(g); g.connect(dest);
+    src.start(t,Math.random()*0.4); src.stop(t+dur+0.05);
+    src.onended=function(){ try{src.disconnect(); f.disconnect(); g.disconnect();}catch(e){} };
+  }
+  function makeLoop(bpm,totalSteps,scheduleStep,outGainVal,onStart){
+    var timer=null, running=false, out=null, extra=null;
+    function start(){
+      if(running||!ensureCtx())return;
+      running=true;
+      out=actx.createGain(); out.gain.value=outGainVal; out.connect(master);
+      var stepDur=60/bpm/4, step=0, next=actx.currentTime+0.08;
+      if(onStart){ try{ extra=onStart(out)||null; }catch(e){} }
+      timer=setInterval(function(){
+        if(!running)return;
+        if(next<actx.currentTime)next=actx.currentTime+0.05;
+        while(next<actx.currentTime+0.28){
+          try{ scheduleStep(step,next,out); }catch(e){}
+          step=(step+1)%totalSteps; next+=stepDur;
+        }
+      },70);
+    }
+    function stop(){
+      if(!running)return; running=false;
+      if(timer)clearInterval(timer); timer=null;
+      if(extra){ try{extra.src.stop();}catch(e){} try{extra.src.disconnect(); extra.g.disconnect();}catch(e){} extra=null; }
+      if(out){ try{out.disconnect();}catch(e){} out=null; }
+    }
+    return { start:start, stop:stop };
+  }
+  /* GTA-ish menu loop: Am F C G, 88 bpm */
+  var gtaRoots=[33,29,36,31];
+  var gtaChords=[[57,60,64],[53,57,60],[60,64,67],[55,59,62]];
+  var gtaLead={4:69,11:67,20:65,27:64,36:67,43:69,52:72,59:69};
+  var gtaBarDur=60/88*4;
+  var gta=makeLoop(88,64,function(step,t,out){
+    var bar=(step/16)|0, s16=step%16, ci;
+    if(s16===0){
+      for(ci=0;ci<gtaChords[bar].length;ci++)tone(out,midi(gtaChords[bar][ci]),t,gtaBarDur,'sawtooth',0.045,850,0.5);
+    }
+    if([0,3,6,8,11,14].indexOf(s16)>-1)tone(out,midi(gtaRoots[bar]),t,0.24,'sawtooth',0.4,320,0.008);
+    if(s16===14)tone(out,midi(gtaRoots[bar]+12),t,0.18,'sawtooth',0.22,500,0.008);
+    if(s16%4===0)kick(out,t,0.85);
+    if(s16===2||s16===6||s16===10)noiseHit(out,t,0.05,0.1,'highpass',6500);
+    if(s16===14)noiseHit(out,t,0.22,0.09,'highpass',6500);
+    if(Object.prototype.hasOwnProperty.call(gtaLead,step))tone(out,midi(gtaLead[step]),t,0.4,'triangle',0.13,2400,0.01);
+  },0.5);
+  /* Football anthem loop: D-major march, 112 bpm, with crowd-noise bed */
+  var ftRoots=[38,33,35,31];
+  var ftMelody={0:[62,4],4:[66,4],8:[69,4],12:[69,4],16:[66,4],20:[64,4],24:[62,4],28:[61,4],32:[59,4],36:[62,4],40:[66,4],44:[64,4],48:[61,4],52:[64,4],56:[69,4],60:[74,6]};
+  var ftStepDur=60/112/4;
+  var football=makeLoop(112,64,function(step,t,out){
+    var bar=(step/16)|0, s16=step%16;
+    if(s16%4===0){
+      kick(out,t,0.9);
+      tone(out,midi(ftRoots[bar]),t,0.22,'sawtooth',0.32,520,0.008);
+    }
+    if(s16===4||s16===12){
+      noiseHit(out,t,0.13,0.22,'bandpass',1900);
+      tone(out,185,t,0.08,'triangle',0.15,0,0.003);
+    }
+    if(s16===14)noiseHit(out,t,0.09,0.12,'bandpass',1900);
+    if(Object.prototype.hasOwnProperty.call(ftMelody,step)){
+      var m=ftMelody[step], d=ftStepDur*m[1]*0.92;
+      tone(out,midi(m[0]),t,d,'sawtooth',0.15,1900,0.03);
+      tone(out,midi(m[0]-12),t,d,'square',0.05,1200,0.03);
+    }
+  },0.55,function(out){
+    var src=actx.createBufferSource(); src.buffer=getNoise(); src.loop=true;
+    var f=actx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=520; f.Q.value=0.45;
+    var g=actx.createGain(); g.gain.value=0.05;
+    src.connect(f); f.connect(g); g.connect(out); src.start();
+    return {src:src,g:g};
+  });
+  /* real audio files in assets/ — fall back to the synth loops above if a file is missing/unplayable */
+  var gtaFile=new Audio('assets/gta.mp3'); gtaFile.preload='auto'; gtaFile.loop=true; gtaFile.volume=.9;
+  var ftFile=new Audio('assets/football.mp3'); ftFile.preload='auto'; ftFile.loop=true; ftFile.volume=.9;
+  var gtaFileBad=false, ftFileBad=false, pendingGtaFile=false, pendingFtFile=false;
+  gtaFile.addEventListener('error',function(){ gtaFileBad=true; });
+  ftFile.addEventListener('error',function(){ ftFileBad=true; });
+  function playFile(el,onErr){
+    try{
+      var p=el.play();
+      if(p&&p.catch)p.catch(function(e){ onErr(e); });
+    }catch(e){ onErr(e); }
+  }
+  /* control: browsers require a user gesture before audio can start */
+  var pendingGta=false, pendingFootball=false;
+  function introPresent(){ return !!document.getElementById('teamIntro'); }
+  function gtaStartProc(){
+    if(!ensureCtx())return;
+    if(actx.state==='suspended'){ pendingGta=true; return; }
+    if(introPresent())gta.start();
+  }
+  function gtaStart(){
+    if(gtaFileBad){ gtaStartProc(); return; }
+    pendingGtaFile=true;
+    playFile(gtaFile,function(e){
+      pendingGtaFile=false;
+      if(e&&e.name==='NotSupportedError'){ gtaFileBad=true; gtaStartProc(); }
+    });
+  }
+  window.__gtaStart=gtaStart;
+  window.__gtaStop=function(){ pendingGta=false; pendingGtaFile=false; try{gtaFile.pause();}catch(e){} gta.stop(); };
+  function footballSetProc(on){
+    if(!ensureCtx())return;
+    if(actx.state==='suspended'){ pendingFootball=on; if(!on)football.stop(); return; }
+    pendingFootball=false;
+    if(on)football.start(); else football.stop();
+  }
+  function footballSet(on){
+    if(!on){
+      pendingFtFile=false;
+      try{ftFile.pause();}catch(e){}
+      footballSetProc(false);
+      return;
+    }
+    if(ftFileBad){ footballSetProc(true); return; }
+    pendingFtFile=true;
+    playFile(ftFile,function(e){
+      pendingFtFile=false;
+      if(e&&e.name==='NotSupportedError'){ ftFileBad=true; footballSetProc(true); }
+    });
+  }
+  function tryResume(){
+    function after(){
+      if(pendingGtaFile&&introPresent())gtaStart();
+      if(pendingGta&&introPresent())gta.start();
+      if(pendingFtFile)footballSet(true);
+      if(pendingFootball)football.start();
+    }
+    if(!actx){ after(); return; }
+    if(actx.state!=='suspended'){ after(); return; }
+    var p=actx.resume();
+    if(p&&p.then)p.then(after); else setTimeout(after,60);
+  }
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){
+    document.addEventListener(ev,tryResume,{passive:true});
+  });
+  /* football from the Tech Team slide onwards; pauses when going back before it */
+  var allSlides=[].slice.call(document.querySelectorAll('.slide'));
+  var ftIdx=22;
+  allSlides.forEach(function(sl,i){ if(sl.querySelector('.pitch'))ftIdx=i; });
+  function syncFootball(){
+    var idx=-1;
+    allSlides.forEach(function(sl,i){ if(sl.classList.contains('active'))idx=i; });
+    footballSet(idx>=ftIdx&&idx>=0);
+  }
+  allSlides.forEach(function(sl){
+    new MutationObserver(syncFootball).observe(sl,{attributes:true,attributeFilter:['class']});
+  });
+  syncFootball();
+  gtaStart();
 })();
 </script>
 </body>
