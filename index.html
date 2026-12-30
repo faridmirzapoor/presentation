@@ -524,6 +524,43 @@ button,input{font-family:inherit}
 /* ---------- team slide: flat, everyone equal ---------- */
 .team-grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;width:min(900px,100%);margin:24px auto 0}
 .team-grid .member{flex:0 1 calc(25% - 17px)}
+.pitch{--ts:clamp(58px,10.5vh,88px);position:relative;width:min(1080px,96%);height:min(60vh,540px);margin:22px auto 0;border:1.5px solid rgba(180,203,228,.35);border-radius:22px;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 64px,transparent 64px 128px),linear-gradient(180deg,#081120,#060b16);box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.pitch::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1.5px;background:rgba(255,255,255,.16)}
+.pitch::after{content:"";position:absolute;left:50%;top:50%;width:148px;height:148px;border:1.5px solid rgba(255,255,255,.16);border-radius:50%;transform:translate(-50%,-50%)}
+.pitch-box{position:absolute;top:27%;width:11%;height:46%;border:1.5px solid rgba(255,255,255,.15)}
+.pitch-box.bl{left:0;border-left:none}
+.pitch-box.br{right:0;border-right:none}
+.pitch-box.sm{top:37%;height:26%;width:5.5%}
+.tkn{position:absolute;width:var(--ts);height:var(--ts);margin:calc(var(--ts)/-2) 0 0 calc(var(--ts)/-2);border-radius:50%;border:3px solid var(--posc,#00e5ff);background:#0a1220;padding:0;cursor:pointer;font-family:inherit;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:box-shadow .25s;z-index:2}
+.tkn:hover,.tkn:focus-visible{box-shadow:0 0 0 5px rgba(255,255,255,.14),0 14px 36px rgba(0,0,0,.6);outline:none}
+.tkn-photo{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;transition:transform .25s}
+.tkn:hover .tkn-photo{transform:scale(1.07)}
+.tkn-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tkn-ovr{position:absolute;top:-9px;inset-inline-start:-9px;min-width:34px;padding:2px 7px;border-radius:999px;background:var(--posc,#00e5ff);color:#04121c;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:.8rem;line-height:1.25;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.45);z-index:3}
+.tkn-name{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);width:152px;text-align:center;pointer-events:none}
+.tkn-name b{display:block;font-size:.88rem;font-weight:800;color:#fff;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.8);white-space:nowrap}
+.tkn-name span{display:block;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.14em;color:var(--posc,#00e5ff);margin-top:1px}
+.team-hint{text-align:center;color:var(--muted2);font-size:.82rem;margin-top:14px}
+.team-card-wrap{position:absolute;inset:0;z-index:60;display:grid;place-items:center;visibility:hidden;opacity:0;pointer-events:none}
+.team-card-wrap.open{visibility:visible;opacity:1;pointer-events:auto}
+.team-card-backdrop{position:absolute;inset:0;background:rgba(3,5,9,.62)}
+.team-card{position:relative;width:min(660px,94vw);display:grid;grid-template-columns:236px 1fr;background:linear-gradient(160deg,#0e1a2e,#070b16);border:1.5px solid rgba(180,203,228,.4);border-radius:22px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7)}
+.team-card-photo{position:relative;min-height:300px}
+.team-card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tc-ovr{position:absolute;top:14px;inset-inline-start:14px;font-family:'JetBrains Mono',monospace;font-size:2.1rem;font-weight:800;line-height:1;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.65)}
+.tc-code{position:absolute;top:58px;inset-inline-start:16px;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.2em;padding:3px 9px;border-radius:999px;background:var(--posc,#00e5ff);color:#04121c}
+.team-card-info{padding:26px 26px 22px;text-align:right}
+.team-card-info h3{font-size:1.75rem;font-weight:900;line-height:1.3;margin:0}
+.tc-role{color:#5fd9f5;font-weight:700;font-size:1rem;margin-top:4px}
+.tc-pos{display:flex;align-items:center;gap:8px;color:#b4cbe4;font-size:.88rem;margin-top:10px}
+.tc-pos i{width:9px;height:9px;border-radius:50%;background:var(--posc,#00e5ff);display:inline-block;flex:none}
+.tc-label{font-size:.78rem;color:#b4cbe4;margin-top:18px;font-weight:700}
+.team-card-info ul{list-style:none;margin-top:4px}
+.team-card-info li{position:relative;padding:9px 20px 9px 0;border-top:1px solid rgba(180,203,228,.16);font-size:.98rem;line-height:1.7;color:#e8f2fb}
+.team-card-info li::before{content:"";position:absolute;inset-inline-start:2px;top:19px;width:8px;height:8px;border-radius:2px;background:var(--posc,#00e5ff);transform:rotate(45deg)}
+.team-card-close{position:absolute;top:12px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(180,203,228,.4);background:rgba(7,11,22,.78);color:#fff;font-size:1rem;cursor:pointer;z-index:2;line-height:1;font-family:inherit}
+.team-card-close:hover{background:rgba(0,229,255,.18)}
+@media (max-width:640px){.team-card{grid-template-columns:1fr}.team-card-photo{min-height:190px;height:190px}.pitch{height:52vh}.tkn-name{width:112px}.tkn-name b{font-size:.74rem}}
 .member{margin:0;text-align:center}
 .member-photo{overflow:hidden;border-radius:18px;border:1px solid var(--line2);aspect-ratio:1/1;background:#0a1220}
 .member-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
@@ -1172,35 +1209,63 @@ button,input{font-family:inherit}
   <div class="wrap">
     <div class="kicker anim">TECH_TEAM <span class="fa">— تیم فنی هورنو</span></div>
     <h2 class="anim">آدم‌هایی که این‌ها را ساختند.</h2>
-    <div class="team-grid anim">
-        <figure class="member">
-          <div class="member-photo"><img src="assets/team/zahra.jpg" alt="زهرا فرحبخش"></div>
-          <figcaption><b>زهرا فرحبخش</b><span class="role">مدیر تیم فنی</span></figcaption>
-        </figure>
-        <figure class="member">
-          <div class="member-photo"><img src="assets/team/asal.jpg" alt="عسل مهراب"></div>
-          <figcaption><b>عسل مهراب</b><span class="role">مدیر محصول</span></figcaption>
-        </figure>
-        <figure class="member">
-          <div class="member-photo"><img src="assets/team/erfan.jpg" alt="عرفان ایلاقی"></div>
-          <figcaption><b>عرفان ایلاقی</b><span class="role">تیم‌لید</span></figcaption>
-        </figure>
-        <figure class="member">
-          <div class="member-photo"><img src="assets/team/farid.jpg" alt="فرید میرزاپور"></div>
-          <figcaption><b>فرید میرزاپور</b><span class="role">عضو تیم فنی</span></figcaption>
-        </figure>
-        <figure class="member">
-          <div class="member-photo"><img src="assets/team/amir.jpg" alt="امیرعباس سالاری"></div>
-          <figcaption><b>امیرعباس سالاری</b><span class="role">عضو تیم فنی</span></figcaption>
-        </figure>
-        <figure class="member">
-          <div class="member-photo"><img src="assets/team/pedram.jpg" alt="پدرام جلالی"></div>
-          <figcaption><b>پدرام جلالی</b><span class="role">عضو تیم فنی</span></figcaption>
-        </figure>
-        <figure class="member">
-          <div class="member-photo"><img src="assets/team/amir-nakhaei.jpg" alt="امیر نخعی"></div>
-          <figcaption><b>امیر نخعی</b><span class="role">عضو تیم فنی</span></figcaption>
-        </figure>
+    <div class="pitch anim" id="pitch">
+      <span class="pitch-box bl"></span><span class="pitch-box bl sm"></span>
+      <span class="pitch-box br"></span><span class="pitch-box br sm"></span>
+      <button type="button" class="tkn" style="--posc:#00e5ff;left:74%;top:30%" data-slug="zahra" data-name="زهرا فرحبخش" data-role="مدیر تیم فنی" data-pos="دفاع وسط" data-code="DEF" data-ovr="99" data-color="#00e5ff" aria-label="زهرا فرحبخش، دفاع وسط">
+        <span class="tkn-ovr">99</span>
+        <span class="tkn-photo"><img src="assets/team/zahra.jpg" alt=""></span>
+        <span class="tkn-name"><b>زهرا فرحبخش</b><span>DEF</span></span>
+      </button>
+      <button type="button" class="tkn" style="--posc:#00e5ff;left:74%;top:70%" data-slug="erfan" data-name="عرفان ایلاقی" data-role="تیم‌لید" data-pos="دفاع وسط" data-code="DEF" data-ovr="99" data-color="#00e5ff" aria-label="عرفان ایلاقی، دفاع وسط">
+        <span class="tkn-ovr">99</span>
+        <span class="tkn-photo"><img src="assets/team/erfan.jpg" alt=""></span>
+        <span class="tkn-name"><b>عرفان ایلاقی</b><span>DEF</span></span>
+      </button>
+      <button type="button" class="tkn" style="--posc:#b8ff3c;left:54%;top:50%" data-slug="farid" data-name="فرید میرزاپور" data-role="عضو تیم فنی" data-pos="هافبک میانی" data-code="MID" data-ovr="99" data-color="#b8ff3c" aria-label="فرید میرزاپور، هافبک میانی">
+        <span class="tkn-ovr">99</span>
+        <span class="tkn-photo"><img src="assets/team/farid.jpg" alt=""></span>
+        <span class="tkn-name"><b>فرید میرزاپور</b><span>MID</span></span>
+      </button>
+      <button type="button" class="tkn" style="--posc:#ff4d8d;left:30%;top:24%" data-slug="asal" data-name="عسل مهراب" data-role="مدیر محصول" data-pos="مهاجم" data-code="ATT" data-ovr="99" data-color="#ff4d8d" aria-label="عسل مهراب، مهاجم">
+        <span class="tkn-ovr">99</span>
+        <span class="tkn-photo"><img src="assets/team/asal.jpg" alt=""></span>
+        <span class="tkn-name"><b>عسل مهراب</b><span>ATT</span></span>
+      </button>
+      <button type="button" class="tkn" style="--posc:#ff4d8d;left:24%;top:50%" data-slug="pedram" data-name="پدرام جلالی" data-role="عضو تیم فنی" data-pos="مهاجم" data-code="ATT" data-ovr="99" data-color="#ff4d8d" aria-label="پدرام جلالی، مهاجم">
+        <span class="tkn-ovr">99</span>
+        <span class="tkn-photo"><img src="assets/team/pedram.jpg" alt=""></span>
+        <span class="tkn-name"><b>پدرام جلالی</b><span>ATT</span></span>
+      </button>
+      <button type="button" class="tkn" style="--posc:#ff4d8d;left:30%;top:76%" data-slug="amir-nakhaei" data-name="امیر نخعی" data-role="عضو تیم فنی" data-pos="مهاجم" data-code="ATT" data-ovr="99" data-color="#ff4d8d" aria-label="امیر نخعی، مهاجم">
+        <span class="tkn-ovr">99</span>
+        <span class="tkn-photo"><img src="assets/team/amir-nakhaei.jpg" alt=""></span>
+        <span class="tkn-name"><b>امیر نخعی</b><span>ATT</span></span>
+      </button>
+      <button type="button" class="tkn" style="--posc:#ffb43c;left:88%;top:50%" data-slug="amir" data-name="امیرعباس سالاری" data-role="عضو تیم فنی" data-pos="دروازه‌بان" data-code="GK" data-ovr="99" data-color="#ffb43c" aria-label="امیرعباس سالاری، دروازه‌بان">
+        <span class="tkn-ovr">99</span>
+        <span class="tkn-photo"><img src="assets/team/amir.jpg" alt=""></span>
+        <span class="tkn-name"><b>امیرعباس سالاری</b><span>GK</span></span>
+      </button>
+    </div>
+    <p class="team-hint anim">روی هر بازیکن بزنید تا کارتش باز شود.</p>
+  </div>
+  <div class="team-card-wrap" id="teamCardWrap" aria-hidden="true">
+    <div class="team-card-backdrop" id="teamCardBackdrop"></div>
+    <div class="team-card" id="teamCard" role="dialog" aria-label="کارت بازیکن">
+      <button type="button" class="team-card-close" id="teamCardClose" aria-label="بستن">✕</button>
+      <div class="team-card-photo">
+        <img id="tcPhoto" src="" alt="">
+        <span class="tc-ovr" id="tcOvr">99</span>
+        <span class="tc-code" id="tcCode">GK</span>
+      </div>
+      <div class="team-card-info">
+        <h3 id="tcName"></h3>
+        <p class="tc-role" id="tcRole"></p>
+        <p class="tc-pos"><i></i><span id="tcPosFa"></span></p>
+        <p class="tc-label">کارهای من در هورنو</p>
+        <ul id="tcTasks"></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -2207,6 +2272,81 @@ if(coverInput){
       .to(lockup,{scale:.5,opacity:0,duration:.7,ease:'power2.in'},21.7);
     if(reducedMotion)tlThree.timeScale(2.2);
   }
+})();
+
+
+/* tech-team PES formation card */
+(function(){
+  var wrap=document.getElementById('teamCardWrap');
+  if(!wrap||!window.gsap)return;
+  var pitch=document.getElementById('pitch');
+  var card=document.getElementById('teamCard');
+  var backdrop=document.getElementById('teamCardBackdrop');
+  var closeBtn=document.getElementById('teamCardClose');
+  var tasks={
+    zahra:['رهبری تیم فنی و تقسیم کارها','تصمیم‌های کلیدی معماری و فناوری','نظارت بر کیفیت و تحویل به‌موقع محصول'],
+    asal:['تعریف نقشهٔ راه و اولویت‌های محصول','تبدیل نیاز مشتری به فیچر','سنجش موفقیت و رشد محصول'],
+    erfan:['راهبری فنی تیم توسعه','بازبینی کد و استانداردهای کیفیت','منتورینگ و رفع گلوگاه‌های تیم'],
+    farid:['توسعهٔ رابط کاربری و تجربهٔ تعامل','ابزارها و اتوماسیون داخلی تیم','توسعه و نگهداری سامانه‌ها'],
+    amir:['پایداری و مانیتورینگ سامانه‌ها','استقرار و زیرساخت انتشار','رسیدگی سریع به رخدادها'],
+    pedram:['توسعهٔ بک‌اند و رابط‌های برنامه‌نویسی','یکپارچه‌سازی سامانه‌ها و داده','بهینه‌سازی عملکرد سرویس‌ها'],
+    'amir-nakhaei':['تست خودکار و تضمین کیفیت','بازبینی محصول از دید کاربر نهایی','پیگیری باگ‌ها تا رفع کامل']
+  };
+  var tokens=[].slice.call(document.querySelectorAll('.tkn'));
+  var current=null, animating=false;
+  function openCard(btn){
+    if(!btn||animating)return;
+    var slug=btn.getAttribute('data-slug');
+    var color=btn.getAttribute('data-color')||'#00e5ff';
+    var photo=document.getElementById('tcPhoto');
+    photo.src='assets/team/'+slug+'.jpg';
+    photo.alt=btn.getAttribute('data-name')||'';
+    var ovr=document.getElementById('tcOvr');
+    ovr.textContent=btn.getAttribute('data-ovr'); ovr.style.color=color;
+    var code=document.getElementById('tcCode');
+    code.textContent=btn.getAttribute('data-code'); code.style.background=color;
+    document.getElementById('tcName').textContent=btn.getAttribute('data-name');
+    document.getElementById('tcRole').textContent=btn.getAttribute('data-role');
+    document.getElementById('tcPosFa').textContent=btn.getAttribute('data-pos');
+    card.style.setProperty('--posc',color);
+    var ul=document.getElementById('tcTasks'); ul.innerHTML='';
+    (tasks[slug]||[]).forEach(function(t){
+      var li=document.createElement('li'); li.textContent=t; ul.appendChild(li);
+    });
+    current=btn; animating=true;
+    wrap.classList.add('open'); wrap.setAttribute('aria-hidden','false');
+    var pr=pitch.getBoundingClientRect(), tr=btn.getBoundingClientRect();
+    var dx=(pr.left+pr.width/2)-(tr.left+tr.width/2);
+    var dy=(pr.top+pr.height/2)-(tr.top+tr.height/2);
+    gsap.set(btn,{zIndex:40});
+    gsap.to(btn,{x:dx,y:dy,scale:1.45,duration:.55,ease:'power3.inOut'});
+    tokens.forEach(function(tk){ if(tk!==btn)gsap.to(tk,{opacity:.3,duration:.35,overwrite:'auto'}); });
+    gsap.fromTo(backdrop,{opacity:0},{opacity:1,duration:.35});
+    gsap.fromTo(card,{opacity:0,scale:.92,y:18},{opacity:1,scale:1,y:0,duration:.5,ease:'power3.out',delay:.3,
+      onComplete:function(){animating=false;}});
+  }
+  function closeCard(){
+    if(!current||animating)return;
+    animating=true;
+    var btn=current; current=null;
+    gsap.to(card,{opacity:0,scale:.94,y:12,duration:.3,ease:'power2.in'});
+    gsap.to(backdrop,{opacity:0,duration:.3});
+    gsap.to(btn,{x:0,y:0,scale:1,duration:.55,ease:'power3.inOut',
+      onComplete:function(){gsap.set(btn,{zIndex:2});}});
+    gsap.to(tokens,{opacity:1,duration:.4,delay:.15,onComplete:function(){
+      animating=false;
+      wrap.classList.remove('open'); wrap.setAttribute('aria-hidden','true');
+      gsap.set(card,{clearProps:'opacity,scale,y'});
+    }});
+  }
+  tokens.forEach(function(btn){
+    btn.addEventListener('click',function(){ openCard(btn); });
+  });
+  closeBtn.addEventListener('click',closeCard);
+  backdrop.addEventListener('click',closeCard);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&current){ e.preventDefault(); e.stopPropagation(); closeCard(); }
+  },true);
 })();
 
 /* init */
