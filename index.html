@@ -544,73 +544,66 @@ button,input{font-family:inherit}
 }
 
 
-/* ---------- team intro loader ---------- */
-#teamIntro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(1000px 700px at 50% 30%,#0b1526,#04060c 70%);clip-path:circle(142% at 50% 50%);cursor:pointer}
-.intro-box{display:flex;flex-direction:column;align-items:center;width:min(760px,94vw)}
-.intro-title{font-family:'JetBrains Mono',monospace;color:var(--cyan);letter-spacing:.3em;font-size:.8rem;font-weight:600;opacity:0;text-align:center}
-.intro-title span{color:var(--muted);letter-spacing:0}
-.intro-stage{position:relative;width:100%;height:410px;margin-top:6px}
-#introSvg{position:absolute;inset:0;width:100%;height:100%}
-#introSvg path{fill:none;stroke:rgba(103,232,249,.5);stroke-width:1.6}
-#introSvg circle{pointer-events:none}
-.intro-hub{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(103,232,249,.16),0 18px 50px rgba(0,0,0,.55);opacity:0}
-.intro-hub img{width:78%;height:auto;display:block}
-.intro-node{position:absolute;width:88px;margin-left:-44px;text-align:center}
-.intro-in{opacity:0}
-.intro-in img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan);display:block;margin:0 auto;box-shadow:0 10px 28px rgba(0,0,0,.55)}
-.intro-node span{display:block;margin-top:6px;font-size:.7rem;color:var(--muted);white-space:nowrap}
-.intro-bar{width:min(340px,70vw);height:4px;border-radius:99px;background:rgba(103,232,249,.18);overflow:hidden;margin-top:8px}
-.intro-bar i{display:block;height:100%;width:0%;background:var(--cyan);border-radius:99px}
-.intro-status{margin-top:10px;font-size:.8rem;color:var(--muted)}
-.intro-skip{margin-top:14px;font-size:.68rem;color:var(--muted2);opacity:.75}
-@media (max-width:640px){
-  .intro-stage{height:340px}
-  .intro-node{width:66px;margin-left:-33px}
-  .intro-in img{width:60px;height:60px}
-  .intro-node span{font-size:.6rem}
-  .intro-hub{width:76px;height:76px;margin:-38px 0 0 -38px}
-}
 
-
-#introSvg .orbit{fill:none;stroke:rgba(103,232,249,.45);stroke-width:1.4;stroke-dasharray:6 10;opacity:0;transform-box:fill-box;transform-origin:center;animation:introSpin 26s linear infinite}
-#introSvg .orbit.o2{stroke:rgba(245,158,11,.55);animation-duration:42s;animation-direction:reverse}
-@keyframes introSpin{to{transform:rotate(360deg)}}
-.intro-yalda{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0}
-.intro-yalda i{position:absolute;top:-4%;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e11d48;animation:introSeedFall linear infinite}
-@keyframes introSeedFall{to{transform:translateY(112vh) rotate(330deg)}}
-.intro-pom{position:absolute;left:50%;top:50%;width:150px;margin:-86px 0 0 -75px;text-align:center;opacity:0;pointer-events:none;z-index:6}
-.intro-pom svg{width:150px;height:auto;display:block;filter:drop-shadow(0 16px 30px rgba(225,29,72,.35))}
-.intro-pom span{display:block;margin-top:2px;color:#fda4af;font-weight:800;font-size:1.05rem}
-.intro-seedbit{position:absolute;left:0;top:0;width:9px;height:12px;margin:-6px 0 0 -4px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e11d48;pointer-events:none;z-index:7}
-.intro-flow{width:min(620px,88vw);margin-top:14px}
-.intro-flow-line{position:relative;height:2px;background:rgba(103,232,249,.25);margin:0 12px}
-.intro-flow-line i{position:absolute;top:50%;left:0;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--cyan);animation:introFlowRun 3.4s linear infinite}
-.intro-flow-line i:nth-child(2){background:var(--lime);animation-delay:-1.15s}
-.intro-flow-line i:nth-child(3){background:var(--amber);animation-delay:-2.3s}
-@keyframes introFlowRun{from{left:0}to{left:calc(100% - 7px)}}
-.intro-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.intro-chips span{font-size:.72rem;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:5px 12px;background:rgba(6,11,20,.55)}
-
-
-/* ---------- intro motion-graphics layers ---------- */
-.intro-box{position:relative;z-index:2}
-.intro-gridbg{position:absolute;inset:0;pointer-events:none;opacity:.55;
+/* ---------- team intro: broadcast lineup motion graphic ---------- */
+#teamIntro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;background:radial-gradient(1000px 700px at 50% 30%,#0b1526,#04060c 72%);clip-path:circle(142% at 50% 50%);cursor:pointer}
+.intro-main{position:relative;z-index:2;width:min(980px,94vw)}
+.intro-gridbg{position:absolute;inset:0;pointer-events:none;opacity:.55;z-index:0;
   background-image:linear-gradient(rgba(103,232,249,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(103,232,249,.05) 1px,transparent 1px);
   background-size:48px 48px;animation:introGridPan 5s linear infinite;
   -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,#000 30%,transparent 75%)}
 @keyframes introGridPan{to{background-position:48px 48px,48px 48px}}
-.intro-rays{position:absolute;inset:-35%;pointer-events:none;opacity:0;
-  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(103,232,249,.055) 0deg 2deg,transparent 2deg 11deg);
-  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,transparent 58%);mask-image:radial-gradient(circle at 50% 50%,#000 0%,transparent 58%);
-  animation:introSpin 46s linear infinite}
-.intro-word-wrap{position:absolute;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none}
-.intro-word{pointer-events:none;user-select:none;
-  font-size:clamp(5.5rem,17vw,10.5rem);font-weight:900;line-height:1;white-space:nowrap;color:transparent;
-  -webkit-text-stroke:2px rgba(103,232,249,.16);opacity:0}
+.intro-yalda{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;z-index:1}
+.intro-yalda i{position:absolute;top:-4%;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e11d48;animation:introSeedFall linear infinite}
+@keyframes introSeedFall{to{transform:translateY(112vh) rotate(330deg)}}
+.intro-word-wrap{position:absolute;inset:0;display:grid;place-items:center;z-index:0;pointer-events:none}
+.intro-word{pointer-events:none;user-select:none;font-size:clamp(5.5rem,17vw,10.5rem);font-weight:900;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(103,232,249,.15);opacity:0}
 .intro-word.red{-webkit-text-stroke-color:rgba(225,29,72,.34)}
-.intro-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
-.intro-shock{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--cyan);pointer-events:none;z-index:4}
-.intro-bar i{box-shadow:0 0 12px rgba(0,229,255,.75)}
+.intro-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:10}
+.intro-glitch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:clamp(2.6rem,10vw,5rem);letter-spacing:.22em;color:#fff;opacity:0;pointer-events:none;animation:introGlitch .22s steps(2) infinite alternate}
+@keyframes introGlitch{from{transform:translate(-50%,-50%) translateX(-3px);text-shadow:-4px 0 #22d3ee,4px 0 #f43f5e}to{transform:translate(-50%,-50%) translateX(3px);text-shadow:4px 0 #22d3ee,-4px 0 #f43f5e}}
+.intro-bar-top,.intro-bar-bottom{position:absolute;left:0;right:0;height:0;overflow:hidden;background:#000;z-index:9;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.18em;color:var(--muted2)}
+.intro-bar-top{top:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.intro-bar-bottom{bottom:0}
+.intro-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(103,232,249,.15)}
+.intro-progress i{display:block;height:100%;width:0%;background:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.75)}
+.intro-bar-bottom .intro-skip2{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.intro-panels{position:relative;width:100%;height:min(52vh,420px);min-height:300px}
+.intro-panel{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;background:#0a1220;border:1px solid var(--line2);border-radius:22px;overflow:hidden;opacity:0;visibility:hidden}
+.intro-panel.alt{grid-template-columns:.95fr 1.05fr}
+.intro-panel.alt .intro-panel-photo{order:2}
+.intro-panel-photo{position:relative;overflow:hidden;background:#0a1220}
+.intro-panel-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.intro-panel-meta{position:relative;display:flex;flex-direction:column;justify-content:center;padding:28px}
+.intro-panel-num{position:absolute;top:12px;inset-inline-end:20px;font-family:'JetBrains Mono',monospace;font-size:3.2rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--acc);opacity:0;line-height:1}
+.intro-panel-name{font-size:clamp(1.9rem,5vw,3rem);font-weight:900;line-height:1.25}
+.intro-panel-role{color:var(--acc);font-weight:800;font-size:1.05rem;margin-top:8px}
+.intro-panel-code{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.18em;color:var(--muted2)}
+.intro-panel-accent{position:absolute;top:0;inset-inline-start:0;height:5px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:right}
+.intro-strip{position:relative;z-index:5;display:flex;justify-content:center;gap:10px;margin-top:18px;min-height:56px}
+.intro-thumb{width:54px;height:54px;border-radius:50%;overflow:hidden;border:2px solid var(--acc,#22d3ee);flex:none;background:#0a1220;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.intro-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.intro-flow2{position:relative;z-index:5;margin-top:20px;opacity:0;visibility:hidden}
+.intro-flow2-line{position:relative;height:2px;background:rgba(103,232,249,.25);margin:0 12px;transform-origin:left}
+.intro-flow2-line i{position:absolute;top:50%;left:0;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(184,255,60,.8)}
+.intro-chips2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.intro-chips2 span{font-size:.74rem;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:6px 14px;background:rgba(6,11,20,.6)}
+.intro-pom2{position:absolute;left:50%;top:38%;width:150px;margin:-86px 0 0 -75px;text-align:center;opacity:0;pointer-events:none;z-index:6}
+.intro-pom2 svg{width:150px;height:auto;display:block;filter:drop-shadow(0 16px 30px rgba(225,29,72,.35))}
+.intro-pom2 span{display:block;margin-top:2px;color:#fda4af;font-weight:800;font-size:1.05rem}
+.intro-seedbit{position:absolute;left:0;top:0;width:9px;height:12px;margin:-6px 0 0 -4px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e11d48;pointer-events:none;z-index:7}
+.intro-shock{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--cyan);pointer-events:none;z-index:6}
+.intro-lockup-wrap{position:absolute;inset:0;display:grid;place-items:center;z-index:8;pointer-events:none}
+.intro-lockup{text-align:center;opacity:0}
+.intro-lockup-pill{background:#fff;border-radius:22px;padding:18px 28px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.intro-lockup-pill img{width:min(360px,68vw);height:auto;display:block}
+.intro-lockup-tag{margin-top:16px;color:var(--cyan);font-weight:800;font-size:1.05rem;opacity:0}
+@media (max-width:640px){
+  .intro-panels{height:46vh;min-height:280px}
+  .intro-panel-meta{padding:20px}
+  .intro-panel-num{font-size:2.2rem}
+  .intro-thumb{width:42px;height:42px}
+}
 
 </style>
 </head>
@@ -1204,44 +1197,105 @@ button,input{font-family:inherit}
 <div id="hornoSplash" aria-hidden="true"><span class="horno-ring"></span><span class="horno-ring r2"></span><img src="assets/horno-logo-splash.png" alt=""><span class="horno-splash-tag">system online</span></div>
 
 <div id="teamIntro" aria-hidden="true">
-  <div class="intro-yalda" id="introYalda"></div>
   <div class="intro-gridbg"></div>
-  <div class="intro-rays" id="introRays"></div>
-  <div class="intro-word-wrap"><div class="intro-word" id="introWord">HORNO</div></div>
-  <div class="intro-flash" id="introFlash"></div>
-  <div class="intro-box">
-    <div class="intro-title">HORNO TECH TEAM <span>— تیم فنی هورنو</span></div>
-    <div class="intro-stage" id="introStage">
-      <svg id="introSvg" preserveAspectRatio="none"></svg>
-      <div class="intro-hub" id="introHub"><img src="assets/horno-logo-splash.png" alt=""></div>
-      <div class="intro-pom" id="introPom">
-        <svg viewBox="0 0 140 132" aria-hidden="true">
-          <path d="M74 20c-2-9-10-15-20-16 2 9 7 16 14 20z" fill="#3f9d4e"/>
-          <path d="M62 22h17l-3 15H65z" fill="#8f1029"/>
-          <circle cx="70" cy="80" r="47" fill="#cf1838"/>
-          <circle cx="50" cy="64" r="5.5" fill="#ff8fa3"/><circle cx="68" cy="56" r="5" fill="#ff8fa3"/><circle cx="86" cy="66" r="5.5" fill="#ff8fa3"/>
-          <circle cx="44" cy="84" r="5" fill="#ff8fa3"/><circle cx="64" cy="80" r="6" fill="#ffb3c2"/><circle cx="84" cy="88" r="5" fill="#ff8fa3"/>
-          <circle cx="56" cy="102" r="5" fill="#ff8fa3"/><circle cx="76" cy="104" r="4.5" fill="#ffb3c2"/>
-          <path d="M36 62c4-12 14-21 28-24" stroke="#ff9db0" stroke-width="4" fill="none" stroke-linecap="round"/>
-        </svg>
-        <span>یلدا مبارک</span>
+  <div class="intro-yalda" id="introYalda"></div>
+  <div class="intro-bar-top"><span dir="ltr">HORNO // TECH TEAM INTRO</span><span><span id="introPhase">BOOT</span> · <span id="introPct">0%</span></span></div>
+  <div class="intro-bar-bottom"><span class="intro-skip2">CLICK / ANY KEY — SKIP</span><div class="intro-progress"><i id="introBarFill"></i></div></div>
+  <div class="intro-main" id="introMain">
+    <div class="intro-word-wrap"><div class="intro-word" id="introWord">HORNO</div></div>
+    <div class="intro-panels">
+    <article class="intro-panel" style="--acc:#22d3ee">
+      <div class="intro-panel-photo"><img src="assets/team/zahra.jpg" alt=""></div>
+      <div class="intro-panel-meta">
+        <span class="intro-panel-num">01</span>
+        <h3 class="intro-panel-name">زهرا فرحبخش</h3>
+        <span class="intro-panel-role">مدیر تیم فنی</span>
+        <span class="intro-panel-code" dir="ltr" data-text="HORNO://MEMBER_01">HORNO://MEMBER_01</span>
       </div>
-      <div class="intro-node"><div class="intro-in"><img src="assets/team/zahra.jpg" alt=""><span>زهرا فرحبخش</span></div></div>
-      <div class="intro-node"><div class="intro-in"><img src="assets/team/asal.jpg" alt=""><span>عسل مهراب</span></div></div>
-      <div class="intro-node"><div class="intro-in"><img src="assets/team/erfan.jpg" alt=""><span>عرفان ایلاقی</span></div></div>
-      <div class="intro-node"><div class="intro-in"><img src="assets/team/farid.jpg" alt=""><span>فرید میرزاپور</span></div></div>
-      <div class="intro-node"><div class="intro-in"><img src="assets/team/amir.jpg" alt=""><span>امیرعباس سالاری</span></div></div>
-      <div class="intro-node"><div class="intro-in"><img src="assets/team/pedram.jpg" alt=""><span>پدرام جلالی</span></div></div>
-      <div class="intro-node"><div class="intro-in"><img src="assets/team/amir-nakhaei.jpg" alt=""><span>امیر نخعی</span></div></div>
+      <span class="intro-panel-accent"></span>
+    </article>
+    <article class="intro-panel alt" style="--acc:#b8ff3c">
+      <div class="intro-panel-photo"><img src="assets/team/asal.jpg" alt=""></div>
+      <div class="intro-panel-meta">
+        <span class="intro-panel-num">02</span>
+        <h3 class="intro-panel-name">عسل مهراب</h3>
+        <span class="intro-panel-role">مدیر محصول</span>
+        <span class="intro-panel-code" dir="ltr" data-text="HORNO://MEMBER_02">HORNO://MEMBER_02</span>
+      </div>
+      <span class="intro-panel-accent"></span>
+    </article>
+    <article class="intro-panel" style="--acc:#f59e0b">
+      <div class="intro-panel-photo"><img src="assets/team/erfan.jpg" alt=""></div>
+      <div class="intro-panel-meta">
+        <span class="intro-panel-num">03</span>
+        <h3 class="intro-panel-name">عرفان ایلاقی</h3>
+        <span class="intro-panel-role">تیم‌لید</span>
+        <span class="intro-panel-code" dir="ltr" data-text="HORNO://MEMBER_03">HORNO://MEMBER_03</span>
+      </div>
+      <span class="intro-panel-accent"></span>
+    </article>
+    <article class="intro-panel alt" style="--acc:#22d3ee">
+      <div class="intro-panel-photo"><img src="assets/team/farid.jpg" alt=""></div>
+      <div class="intro-panel-meta">
+        <span class="intro-panel-num">04</span>
+        <h3 class="intro-panel-name">فرید میرزاپور</h3>
+        <span class="intro-panel-role">عضو تیم فنی</span>
+        <span class="intro-panel-code" dir="ltr" data-text="HORNO://MEMBER_04">HORNO://MEMBER_04</span>
+      </div>
+      <span class="intro-panel-accent"></span>
+    </article>
+    <article class="intro-panel" style="--acc:#f43f5e">
+      <div class="intro-panel-photo"><img src="assets/team/amir.jpg" alt=""></div>
+      <div class="intro-panel-meta">
+        <span class="intro-panel-num">05</span>
+        <h3 class="intro-panel-name">امیرعباس سالاری</h3>
+        <span class="intro-panel-role">عضو تیم فنی</span>
+        <span class="intro-panel-code" dir="ltr" data-text="HORNO://MEMBER_05">HORNO://MEMBER_05</span>
+      </div>
+      <span class="intro-panel-accent"></span>
+    </article>
+    <article class="intro-panel alt" style="--acc:#b8ff3c">
+      <div class="intro-panel-photo"><img src="assets/team/pedram.jpg" alt=""></div>
+      <div class="intro-panel-meta">
+        <span class="intro-panel-num">06</span>
+        <h3 class="intro-panel-name">پدرام جلالی</h3>
+        <span class="intro-panel-role">عضو تیم فنی</span>
+        <span class="intro-panel-code" dir="ltr" data-text="HORNO://MEMBER_06">HORNO://MEMBER_06</span>
+      </div>
+      <span class="intro-panel-accent"></span>
+    </article>
+    <article class="intro-panel" style="--acc:#f59e0b">
+      <div class="intro-panel-photo"><img src="assets/team/amir-nakhaei.jpg" alt=""></div>
+      <div class="intro-panel-meta">
+        <span class="intro-panel-num">07</span>
+        <h3 class="intro-panel-name">امیر نخعی</h3>
+        <span class="intro-panel-role">عضو تیم فنی</span>
+        <span class="intro-panel-code" dir="ltr" data-text="HORNO://MEMBER_07">HORNO://MEMBER_07</span>
+      </div>
+      <span class="intro-panel-accent"></span>
+    </article>
     </div>
-    <div class="intro-flow">
-      <div class="intro-flow-line"><i></i><i></i><i></i></div>
-      <div class="intro-chips" id="introChips"><span>دیجی‌مال</span><span>های‌فلو</span><span>هایکا</span><span>پیکدونی</span><span>پلتفرم جامع</span><span>سولوکد</span><span>تستر</span></div>
+    <div class="intro-strip" id="introStrip"></div>
+    <div class="intro-flow2" id="introFlowWrap">
+      <div class="intro-flow2-line" id="introFlowLine"><i id="introFlowDot"></i></div>
+      <div class="intro-chips2" id="introChips2"><span>دیجی‌مال</span><span>های‌فلو</span><span>هایکا</span><span>پیکدونی</span><span>پلتفرم جامع</span><span>سولوکد</span><span>تستر</span></div>
     </div>
-    <div class="intro-bar"><i id="introBarFill"></i></div>
-    <div class="intro-status"><span id="introPct">0%</span> · در حال اتصال اعضای تیم…</div>
-    <div class="intro-skip">کلیک کنید تا رد شود</div>
+    <div class="intro-pom2" id="introPom">
+      <svg viewBox="0 0 140 132" aria-hidden="true">
+        <path d="M74 20c-2-9-10-15-20-16 2 9 7 16 14 20z" fill="#3f9d4e"/>
+        <path d="M62 22h17l-3 15H65z" fill="#8f1029"/>
+        <circle cx="70" cy="80" r="47" fill="#cf1838"/>
+        <circle cx="50" cy="64" r="5.5" fill="#ff8fa3"/><circle cx="68" cy="56" r="5" fill="#ff8fa3"/><circle cx="86" cy="66" r="5.5" fill="#ff8fa3"/>
+        <circle cx="44" cy="84" r="5" fill="#ff8fa3"/><circle cx="64" cy="80" r="6" fill="#ffb3c2"/><circle cx="84" cy="88" r="5" fill="#ff8fa3"/>
+        <circle cx="56" cy="102" r="5" fill="#ff8fa3"/><circle cx="76" cy="104" r="4.5" fill="#ffb3c2"/>
+        <path d="M36 62c4-12 14-21 28-24" stroke="#ff9db0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>یلدا مبارک</span>
+    </div>
+    <div class="intro-lockup-wrap"><div class="intro-lockup" id="introLockup"><div class="intro-lockup-pill"><img src="assets/horno-logo-splash.png" alt=""></div><div class="intro-lockup-tag" id="introLockTag">از ۰ و ۱ تا محصول</div></div></div>
   </div>
+  <div class="intro-glitch" id="introGlitch">HORNO</div>
+  <div class="intro-flash" id="introFlash"></div>
 </div>
 <noscript><style>#teamIntro{display:none!important}</style></noscript>
 
@@ -1784,26 +1838,29 @@ if(coverInput){
 
 
 
-/* ---------- team intro: motion-graphics show (~55s, skippable) ---------- */
+/* ---------- team intro: broadcast lineup motion graphic (~57s, skippable) ---------- */
 (function(){
   var intro=document.getElementById('teamIntro');
   if(!intro)return;
-  var stage=document.getElementById('introStage'),
-      svg=document.getElementById('introSvg'),
-      hub=document.getElementById('introHub'),
+  var main=document.getElementById('introMain'),
+      panels=[].slice.call(intro.querySelectorAll('.intro-panel')),
+      strip=document.getElementById('introStrip'),
       pom=document.getElementById('introPom'),
       word=document.getElementById('introWord'),
+      glitch=document.getElementById('introGlitch'),
       flash=document.getElementById('introFlash'),
       yaldaLayer=document.getElementById('introYalda'),
-      chips=[].slice.call(document.querySelectorAll('#introChips span')),
+      lockup=document.getElementById('introLockup'),
+      lockTag=document.getElementById('introLockTag'),
+      flowWrap=document.getElementById('introFlowWrap'),
+      flowLine=document.getElementById('introFlowLine'),
+      flowDot=document.getElementById('introFlowDot'),
+      chips=[].slice.call(document.querySelectorAll('#introChips2 span')),
       fill=document.getElementById('introBarFill'),
       pct=document.getElementById('introPct'),
-      statusEl=intro.querySelector('.intro-status'),
-      nodes=[].slice.call(stage.querySelectorAll('.intro-node')),
-      NS='http://www.w3.org/2000/svg',
-      finished=false, tickerFn=null, floatTweens=[], lastPhase=-1, tl=null,
-      speedObj={m:1}, introCx=0, introCy=0, pktState=[];
-  /* falling Yalda seeds */
+      phaseEl=document.getElementById('introPhase');
+  var members=[{slug:'zahra',acc:'#22d3ee'},{slug:'asal',acc:'#b8ff3c'},{slug:'erfan',acc:'#f59e0b'},{slug:'farid',acc:'#22d3ee'},{slug:'amir',acc:'#f43f5e'},{slug:'pedram',acc:'#b8ff3c'},{slug:'amir-nakhaei',acc:'#f59e0b'}];
+  var finished=false, tl=null, ivs=[];
   if(yaldaLayer){
     for(var si=0;si<30;si++){
       var seed=document.createElement('i');
@@ -1816,213 +1873,175 @@ if(coverInput){
       yaldaLayer.appendChild(seed);
     }
   }
-  function layout(){
-    var w=stage.clientWidth, hgt=stage.clientHeight;
-    var cx=w/2, cy=hgt/2, rx=w*0.415, ry=hgt*0.385;
-    introCx=cx; introCy=cy;
-    svg.setAttribute('viewBox','0 0 '+w+' '+hgt);
-    [118,150].forEach(function(r,oi){
-      var orb=document.createElementNS(NS,'circle');
-      orb.setAttribute('cx',cx); orb.setAttribute('cy',cy); orb.setAttribute('r',r);
-      orb.setAttribute('class','orbit'+(oi?' o2':''));
-      svg.appendChild(orb);
-    });
-    return nodes.map(function(node,i){
-      var a=(-90+i*(360/nodes.length))*Math.PI/180;
-      var x=cx+rx*Math.cos(a), y=cy+ry*Math.sin(a);
-      var dx=x-cx, dy=y-cy, len=Math.sqrt(dx*dx+dy*dy)||1;
-      var bend=(i%2?-1:1)*0.16*len;
-      var qx=(cx+x)/2+(-dy/len)*bend, qy=(cy+y)/2+(dx/len)*bend;
-      /* fly-in start: far outside along the same ray */
-      var sx=cx+dx*2.6, sy=cy+dy*2.6-40;
-      var fx=(sx+x)/2+(-dy/len)*len*0.22*(i%2?-1:1), fy=(sy+y)/2+(dx/len)*len*0.22*(i%2?-1:1);
-      node.style.left=sx+'px';
-      node.style.top=(sy-node.offsetHeight/2)+'px';
-      var path=document.createElementNS(NS,'path');
-      path.setAttribute('d','M '+cx+' '+cy+' Q '+qx.toFixed(1)+' '+qy.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1));
-      svg.appendChild(path);
-      var plen=path.getTotalLength();
-      path.style.strokeDasharray=plen;
-      path.style.strokeDashoffset=plen;
-      var pkts=[];
-      for(var k=0;k<2;k++){
-        var c=document.createElementNS(NS,'circle');
-        c.setAttribute('r','3.4');
-        c.setAttribute('fill',k?'#b8ff3c':'#22d3ee');
-        c.setAttribute('opacity','0');
-        svg.appendChild(c);
-        pkts.push(c);
-        pktState.push({el:c,p:(k*0.5+i*0.13)%1,dir:k?-1:1,link:null,idx:i});
+  function setPhase(t){ if(phaseEl)phaseEl.textContent=t; }
+  function scramble(el,text){
+    if(!el)return;
+    var chars='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789_>/', frame=0, total=14;
+    var iv=setInterval(function(){
+      frame++;
+      var out='';
+      for(var i=0;i<text.length;i++){
+        out+=(i<(frame/total)*text.length)?text[i]:chars[Math.floor(Math.random()*chars.length)];
       }
-      var L={path:path,len:plen,packets:pkts,node:node,ex:x,ey:y,sx:sx,sy:sy,fx:fx,fy:fy};
-      pktState.forEach(function(st){ if(!st.link)st.link=L; });
-      return L;
-    });
+      el.textContent=out;
+      if(frame>=total){el.textContent=text;clearInterval(iv);}
+    },34);
+    ivs.push(iv);
   }
-  var links=layout();
-  pktState.forEach(function(st){ st.link=links[st.idx]; });
-  function packetStep(time,delta){
-    if(!delta)delta=0.016;
-    pktState.forEach(function(st){
-      var L=st.link; if(!L)return;
-      st.p=(st.p+st.dir*delta*95*speedObj.m*(1+(st.idx%3)*0.12)/L.len+1)%1;
-      var pt=L.path.getPointAtLength(st.p*L.len);
-      st.el.setAttribute('cx',pt.x.toFixed(1));
-      st.el.setAttribute('cy',pt.y.toFixed(1));
-    });
+  function addThumb(i){
+    var m=members[i]; if(!m||!strip)return;
+    var t=document.createElement('div');
+    t.className='intro-thumb';
+    t.style.setProperty('--acc',m.acc);
+    var im=document.createElement('img');
+    im.src='assets/team/'+m.slug+'.jpg'; im.alt='';
+    t.appendChild(im);
+    strip.appendChild(t);
+    if(window.gsap)gsap.fromTo(t,{scale:0,rotate:-30},{scale:1,rotate:0,duration:.45,ease:'back.out(2)'});
+  }
+  function rippleThumbs(){
+    if(window.gsap)gsap.to('.intro-thumb',{scale:1.16,duration:.16,yoyo:true,repeat:1,stagger:.05,ease:'power1.inOut',overwrite:'auto'});
   }
   function shock(x,y,color){
+    if(!window.gsap||!main)return;
     var r=document.createElement('span');
     r.className='intro-shock';
     if(color)r.style.borderColor=color;
     r.style.left=x+'px'; r.style.top=y+'px';
-    stage.appendChild(r);
-    gsap.fromTo(r,{scale:.4,opacity:.9},{scale:3.4,opacity:0,duration:.6,ease:'power2.out',onComplete:function(){r.remove();}});
+    main.appendChild(r);
+    gsap.fromTo(r,{scale:.4,opacity:.9},{scale:3.6,opacity:0,duration:.65,ease:'power2.out',onComplete:function(){r.remove();}});
+  }
+  function centerPos(){ return {x:main.clientWidth/2, y:main.clientHeight*0.42}; }
+  function seedBurst(){
+    if(!window.gsap||!main)return;
+    var c=centerPos();
+    for(var i=0;i<24;i++){
+      var sd=document.createElement('span');
+      sd.className='intro-seedbit';
+      main.appendChild(sd);
+      var ang=(i/24)*Math.PI*2+Math.random()*0.4, dist=100+Math.random()*150;
+      gsap.fromTo(sd,{x:c.x,y:c.y,opacity:1,scale:1},{
+        x:c.x+Math.cos(ang)*dist,y:c.y+Math.sin(ang)*dist,opacity:0,scale:.4,
+        rotation:Math.random()*300,duration:1+Math.random()*.5,ease:'power2.out',
+        onComplete:(function(el){return function(){el.remove()}})(sd)
+      });
+    }
   }
   function shake(){
-    gsap.fromTo('.intro-box',{x:0},{x:9,duration:.05,repeat:5,yoyo:true,ease:'none',clearProps:'x'});
+    if(window.gsap)gsap.fromTo('.intro-main',{x:0},{x:10,duration:.05,repeat:5,yoyo:true,ease:'none',clearProps:'x'});
   }
-  function ripple(){
-    gsap.to('.intro-in',{scale:1.13,duration:.18,yoyo:true,repeat:1,stagger:{each:.06,from:'start'},overwrite:'auto',ease:'power1.inOut'});
+  function squashPom(){
+    if(window.gsap)gsap.fromTo(pom,{scaleY:.78,scaleX:1.12},{scaleY:1,scaleX:1,duration:.55,ease:'elastic.out(1,0.4)'});
   }
   function setWord(txt,red){
-    if(!word)return;
+    if(!word||!window.gsap)return;
     gsap.killTweensOf(word);
     word.textContent=txt;
     word.classList.toggle('red',!!red);
     gsap.fromTo(word,{opacity:0,scale:1.5,x:90},{opacity:.55,scale:1,x:0,duration:.45,ease:'back.out(1.5)',overwrite:'auto'});
     gsap.to(word,{x:-130,duration:10,ease:'none',delay:.5});
   }
-  function seedBurst(){
-    if(!stage)return;
-    var cx=introCx, cy=introCy;
-    for(var i=0;i<24;i++){
-      var sd=document.createElement('span');
-      sd.className='intro-seedbit';
-      stage.appendChild(sd);
-      var ang=(i/24)*Math.PI*2+Math.random()*0.4, dist=100+Math.random()*150;
-      gsap.fromTo(sd,{x:cx,y:cy,opacity:1,scale:1},{
-        x:cx+Math.cos(ang)*dist,y:cy+Math.sin(ang)*dist,opacity:0,scale:.4,
-        rotation:Math.random()*300,duration:1+Math.random()*.5,ease:'power2.out',
-        onComplete:(function(el){return function(){el.remove()}})(sd)
-      });
-    }
-  }
-  function squashPom(){
-    gsap.fromTo(pom,{scaleY:.78,scaleX:1.12},{scaleY:1,scaleX:1,duration:.55,ease:'elastic.out(1,0.4)'});
-  }
-  function startFloat(){
-    nodes.forEach(function(n,i){
-      floatTweens.push(gsap.to(n.querySelector('.intro-in'),{
-        y:-6,duration:1.5+i*0.07,yoyo:true,repeat:-1,ease:'sine.inOut',delay:i*0.12
-      }));
-    });
-  }
-  function setPhase(p){
-    if(p===lastPhase)return; lastPhase=p;
-    var texts=['بوت سیستم هورنو…','اتصال اعضای تیم فنی…','بارش دانه‌های یلدا…','همگام‌سازی محصولات…','لمس نهایی…','آماده‌ایم'];
-    statusEl.innerHTML='<span id="introPct">'+pct.textContent+'</span> · '+texts[p];
-    pct=document.getElementById('introPct');
+  function beat(t,op){
+    tl.fromTo(flash,{opacity:0},{opacity:op||.6,duration:.07,yoyo:true,repeat:1},t);
   }
   function skipIntro(){ if(tl)tl.progress(1); }
   function finish(){
     if(finished)return; finished=true;
     document.removeEventListener('keydown',skipIntro);
-    if(tickerFn&&window.gsap)gsap.ticker.remove(tickerFn);
-    floatTweens.forEach(function(tw){tw.kill();});
-    if(window.gsap)gsap.killTweensOf(intro.querySelectorAll('.intro-in,.intro-hub,.intro-pom,.intro-chips span,.intro-word'));
+    ivs.forEach(clearInterval);
+    if(window.gsap)gsap.killTweensOf(intro.querySelectorAll('*'));
     if(intro.parentNode)intro.parentNode.removeChild(intro);
     go(cur);
   }
-  setTimeout(finish,80000);
+  setTimeout(finish,75000);
   intro.addEventListener('click',skipIntro);
   document.addEventListener('keydown',skipIntro);
-  if(!window.gsap){ setTimeout(finish,1200); return; }
-  tickerFn=packetStep;
-  gsap.ticker.add(tickerFn);
+  if(!window.gsap){ setTimeout(finish,1000); return; }
   var obj={v:0};
   tl=gsap.timeline({onComplete:finish});
-  /* act 0: impact open */
-  tl.fromTo(flash,{opacity:0},{opacity:.75,duration:.07,yoyo:true,repeat:1},0)
-    .fromTo(hub,{opacity:0,scale:2.4,rotate:-6},{opacity:1,scale:1,rotate:0,duration:.5,ease:'power4.out'},0)
-    .call(setWord,['HORNO'],0.05)
-    .call(function(){shock(introCx,introCy);},null,0.4)
-    .to('#introRays',{opacity:1,duration:.3},0)
-    .to('#introRays',{opacity:.3,duration:2.5},6)
-    .fromTo('.intro-title',{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:'power2.out'},0.3)
-    .set(chips,{opacity:.3},0)
-    .to(obj,{v:100,duration:52,ease:'power1.inOut',onUpdate:function(){
+  beat(0,.7);
+  tl.set(panels,{autoAlpha:0},0)
+    .to('.intro-bar-top,.intro-bar-bottom',{height:58,duration:.6,ease:'power3.out'},0)
+    .fromTo(glitch,{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.35,ease:'power4.out'},0.05)
+    .call(setWord,['HORNO'],0.1)
+    .to(obj,{v:100,duration:55,ease:'none',onUpdate:function(){
         var pp=Math.round(obj.v);
         fill.style.width=pp+'%'; pct.textContent=pp+'%';
-        setPhase(pp<12?0:pp<35?1:pp<55?2:pp<75?3:pp<97?4:5);
-      }},0.15)
-    .fromTo('#introSvg .orbit',{opacity:0},{opacity:.5,duration:1.2,ease:'power2.out'},1.4)
-    .call(startFloat,null,7);
-  /* act 1: members fly in along curves, land with shockwaves */
-  links.forEach(function(L,i){
-    var t=2.2+i*0.3;
-    var fly={p:0};
-    tl.fromTo(L.node.querySelector('.intro-in'),{opacity:0,scale:.3,rotate:-24},{opacity:1,scale:1,rotate:0,duration:.5,ease:'back.out(1.7)'},t)
-      .to(fly,{p:1,duration:.8,ease:'power2.out',onUpdate:(function(l,f){return function(){
-          var p=f.p,q=1-p;
-          var x=q*q*l.sx+2*q*p*l.fx+p*p*l.ex;
-          var y=q*q*l.sy+2*q*p*l.fy+p*p*l.ey;
-          l.node.style.left=x+'px';
-          l.node.style.top=(y-l.node.offsetHeight/2)+'px';
-        }})(L,fly)},t)
-      .call(shock,[L.ex,L.ey],t+0.8)
-      .to(L.path,{strokeDashoffset:0,duration:.55,ease:'power2.out'},t+0.65)
-      .add(function(){L.packets.forEach(function(c){c.setAttribute('opacity','0.95')});},t+1.1);
+      }},0.1)
+    .call(function(){if(glitch)glitch.style.animation='none';},null,3.05)
+    .to(glitch,{scale:.55,opacity:0,filter:'blur(8px)',duration:.35,ease:'power2.in'},3.1)
+    .call(function(){setPhase('LINEUP');},null,3.4);
+  panels.forEach(function(panel,i){
+    var t=3.6+i*3.4;
+    var img=panel.querySelector('.intro-panel-photo img'),
+        num=panel.querySelector('.intro-panel-num'),
+        name=panel.querySelector('.intro-panel-name'),
+        role=panel.querySelector('.intro-panel-role'),
+        code=panel.querySelector('.intro-panel-code'),
+        acc=panel.querySelector('.intro-panel-accent');
+    var wipeIn=(i%2)?'inset(100% 0% 0% 0%)':'inset(0% 0% 100% 0%)';
+    var wipeOut=(i%2)?'inset(0% 0% 100% 0%)':'inset(100% 0% 0% 0%)';
+    tl.set(panel,{zIndex:i+2},t)
+      .fromTo(panel,{autoAlpha:1,clipPath:wipeIn},{clipPath:'inset(0% 0% 0% 0%)',duration:.45,ease:'power3.inOut'},t)
+      .fromTo(img,{scale:1.18,x:(i%2?24:-24)},{scale:1.03,x:0,duration:3.1,ease:'none'},t)
+      .fromTo(num,{opacity:0,scale:1.4},{opacity:.9,scale:1,duration:.4,ease:'power3.out'},t+0.12)
+      .fromTo(name,{y:34,opacity:0,rotate:1.5},{y:0,opacity:1,rotate:0,duration:.45,ease:'back.out(1.7)'},t+0.16)
+      .fromTo(role,{y:16,opacity:0},{y:0,opacity:1,duration:.35,ease:'power2.out'},t+0.32)
+      .call(scramble,[code,code.getAttribute('data-text')],t+0.42)
+      .fromTo(acc,{scaleX:0},{scaleX:1,duration:.55,ease:'power3.out'},t+0.1)
+      .call(addThumb,[i],t+0.55);
+    if(i<panels.length-1){
+      tl.to(panel,{clipPath:wipeOut,duration:.4,ease:'power3.in'},t+3.05);
+    }else{
+      tl.to(panel,{clipPath:'inset(0% 0% 100% 0%)',duration:.45,ease:'power3.in'},t+3.1);
+    }
   });
-  tl.call(setWord,['TEAM'],7.6)
-    .fromTo(flash,{opacity:0},{opacity:.5,duration:.06,yoyo:true,repeat:1},7.6)
-    .to(hub,{scale:1.1,duration:.45,yoyo:true,repeat:1,ease:'power1.inOut'},6.2)
-    .to(speedObj,{m:2.3,duration:.5,ease:'power2.out'},8)
-    .to(speedObj,{m:1,duration:1.2,ease:'power2.inOut'},9.4)
-    .call(ripple,null,11)
-    .to('.intro-box',{scale:1.05,rotate:-.5,duration:4,ease:'sine.inOut'},12);
-  /* act 2: product chips race in one by one */
+  tl.call(setWord,['TEAM'],27.8)
+    .call(function(){setPhase('ONE TEAM');},null,27.8);
+  beat(27.8,.5);
+  tl.call(rippleThumbs,null,28.2)
+    .call(rippleThumbs,null,30);
+  tl.call(setWord,['YALDA',true],31.8)
+    .call(function(){setPhase('YALDA');},null,31.8)
+    .to(yaldaLayer,{opacity:1,duration:2,ease:'power1.inOut'},31.8)
+    .fromTo(pom,{y:-330,opacity:0,scale:.85,rotate:-8},{y:0,opacity:1,scale:1,rotate:0,duration:.9,ease:'bounce.out'},33.2)
+    .call(seedBurst,null,34.15)
+    .call(shake,null,34.15)
+    .call(squashPom,null,34.15)
+    .call(function(){var c=centerPos();shock(c.x,c.y,'rgba(225,29,72,.85)');shock(c.x,c.y,'rgba(251,113,133,.7)');},null,34.15);
+  beat(34.1,.45);
+  tl.call(function(){
+      gsap.to('.intro-thumb',{borderColor:'#e11d48',duration:.15,yoyo:true,repeat:1,stagger:.06,ease:'power1.inOut'});
+    },null,35)
+    .call(rippleThumbs,null,37.5)
+    .to(pom,{y:-250,opacity:0,rotate:10,duration:.55,ease:'power2.in'},41.5)
+    .to(yaldaLayer,{opacity:0,duration:1.2},42.2);
+  tl.call(setWord,['FLOW'],43.2)
+    .call(function(){setPhase('PRODUCTS');},null,43.2)
+    .set(flowWrap,{autoAlpha:1},43.4)
+    .fromTo(flowLine,{scaleX:0},{scaleX:1,duration:.8,ease:'power3.inOut'},43.4);
   chips.forEach(function(chip,i){
-    var ti=8+i*5.5;
-    tl.fromTo(chip,{opacity:.3,x:(i%2?70:-70),rotation:(i%2?6:-6),scale:.7},
-      {opacity:1,x:0,rotation:0,scale:1.12,borderColor:'rgba(0,229,255,.9)',color:'#67e8f9',backgroundColor:'rgba(0,229,255,.12)',boxShadow:'0 0 18px rgba(0,229,255,.35)',duration:.5,ease:'back.out(1.8)'},ti)
-      .to(chip,{scale:1,duration:.3},ti+0.5);
+    tl.fromTo(chip,{opacity:0,x:(i%2?90:-90),rotation:(i%2?7:-7),scale:.7},
+      {opacity:1,x:0,rotation:0,scale:1,duration:.45,ease:'back.out(1.8)'},43.8+i*0.28);
   });
-  tl.call(setWord,['CONNECT'],19)
-    .call(ripple,null,18)
-    .call(ripple,null,26)
-    .to(speedObj,{m:3,duration:.5,ease:'power2.out'},24)
-    .to(speedObj,{m:1.2,duration:1.4,ease:'power2.inOut'},25.6)
-    .to('.intro-box',{scale:1.0,rotate:.5,x:10,duration:4,ease:'sine.inOut'},24)
-    .to(yaldaLayer,{opacity:1,duration:2.5,ease:'power1.inOut'},23);
-  /* act 3: Yalda — pomegranate drops with bounce + seed burst */
-  tl.call(setWord,['یلدا',true],30.8)
-    .to(hub,{scale:.7,opacity:0,duration:.4,ease:'back.in(1.6)'},31.5)
-    .fromTo(pom,{y:-330,opacity:0,scale:.85,rotate:-8},{y:0,opacity:1,scale:1,rotate:0,duration:.9,ease:'bounce.out'},32)
-    .call(seedBurst,null,32.95)
-    .call(function(){shock(introCx,introCy,'rgba(225,29,72,.85)'); shock(introCx,introCy,'rgba(251,113,133,.7)');},null,32.95)
-    .call(squashPom,null,32.95)
-    .call(shake,null,32.95)
-    .fromTo(flash,{opacity:0},{opacity:.45,duration:.06,yoyo:true,repeat:1},32.9)
-    .call(ripple,null,36)
-    .to(pom,{y:-240,opacity:0,rotate:10,duration:.55,ease:'power2.in'},40.3)
-    .to(hub,{scale:1,opacity:1,duration:.6,ease:'back.out(1.8)'},41);
-  /* act 4: finale — spiral converge + iris out */
-  tl.call(setWord,['FLOW'],43)
-    .call(ripple,null,45)
-    .to('.intro-box',{scale:1.07,rotate:0,x:0,duration:5,ease:'sine.inOut'},44)
-    .to(speedObj,{m:2.6,duration:.6,ease:'power2.out'},47)
-    .to('#introSvg .orbit',{opacity:.15,duration:.8},50)
-    .to('#introSvg path',{opacity:0,duration:.6},50.4)
-    .call(function(){pktState.forEach(function(st){st.el.setAttribute('opacity','0');});},null,50.4)
-    .to(nodes,{left:function(){return introCx+'px';},top:function(i,el){return (introCy-el.offsetHeight/2)+'px';},duration:.75,stagger:.07,ease:'power2.in'},50.6)
-    .to('.intro-in',{scale:.25,opacity:0,duration:.6,stagger:.07,ease:'power2.in'},50.6)
-    .call(function(){shock(introCx,introCy);},null,51.5)
-    .fromTo(flash,{opacity:0},{opacity:.8,duration:.08,yoyo:true,repeat:1},51.5)
-    .to(hub,{scale:1.25,duration:.25,ease:'power2.out'},51.5)
-    .to(chips,{scale:1.12,duration:.16,yoyo:true,repeat:1,stagger:.05,ease:'power1.inOut'},51.6)
-    .to(intro,{clipPath:'circle(0% at 50% 50%)',duration:.9,ease:'power3.inOut'},54.4)
-    .to(hub,{scale:.4,opacity:0,duration:.75,ease:'power2.in'},54.4);
+  tl.fromTo(flowDot,{x:0},{x:function(){return flowLine.clientWidth-8;},duration:1.3,ease:'power1.inOut'},44.2)
+    .fromTo(flowDot,{x:0},{x:function(){return flowLine.clientWidth-8;},duration:1.3,ease:'power1.inOut'},47.3)
+    .call(rippleThumbs,null,49.5);
+  tl.call(function(){setPhase('FINALE');},null,50.8)
+    .to('.intro-thumb',{x:function(i,el){
+        var r=el.getBoundingClientRect(), m=main.getBoundingClientRect();
+        return (m.left+m.width/2)-(r.left+r.width/2);
+      },y:function(i,el){
+        var r=el.getBoundingClientRect(), m=main.getBoundingClientRect();
+        return (m.top+m.height*0.42)-(r.top+r.height/2);
+      },scale:.4,opacity:0,duration:.65,stagger:.06,ease:'power2.in'},51);
+  beat(52.2,.75);
+  tl.fromTo(lockup,{opacity:0,scale:.6,rotate:-3},{opacity:1,scale:1,rotate:0,duration:.6,ease:'back.out(1.7)'},52.2)
+    .call(function(){var c=centerPos();shock(c.x,c.y);shock(c.x,c.y,'rgba(245,158,11,.8)');},null,52.4)
+    .fromTo(lockTag,{opacity:0,y:12},{opacity:1,y:0,duration:.45,ease:'power2.out'},52.7)
+    .to(lockup,{scale:1.04,duration:.5,yoyo:true,repeat:1,ease:'power1.inOut'},53.6)
+    .to(intro,{clipPath:'circle(0% at 50% 50%)',duration:.9,ease:'power3.inOut'},55.8)
+    .to(lockup,{scale:.5,opacity:0,duration:.7,ease:'power2.in'},55.8);
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)tl.timeScale(8);
 })();
 
