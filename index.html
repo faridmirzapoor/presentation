@@ -548,6 +548,11 @@ button,input{font-family:inherit}
 .ball-bubble{position:absolute;left:0;top:0;z-index:6;max-width:244px;min-width:110px;background:#fff;color:#0a1220;border-radius:14px;padding:9px 13px;font-size:.88rem;font-weight:800;line-height:1.75;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;visibility:hidden;pointer-events:none}
 .ball-bubble::after{content:'';position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
 .ball-bubble.below::after{bottom:auto;top:-7px}
+#startGate{position:fixed;inset:0;z-index:10005;display:grid;place-content:center;justify-items:center;gap:14px;background:linear-gradient(180deg,#05070c,#04060a);cursor:pointer;text-align:center;padding:24px}
+#startGate img{width:min(300px,60vw);height:auto}
+.start-gate-text{font-size:1.15rem;font-weight:800;color:#fff;animation:gatePulse 1.6s ease-in-out infinite}
+.start-gate-sub{font-size:.85rem;color:var(--muted2)}
+@keyframes gatePulse{0%,100%{opacity:.5}50%{opacity:1}}
 .team-card-wrap{position:absolute;inset:0;z-index:60;display:grid;place-items:center;visibility:hidden;opacity:0;pointer-events:none}
 .team-card-wrap.open{visibility:visible;opacity:1;pointer-events:auto}
 .team-card-backdrop{position:absolute;inset:0;background:rgba(3,5,9,.62)}
@@ -1286,6 +1291,11 @@ button,input{font-family:inherit}
 
 <div id="hornoSplash" aria-hidden="true"><span class="horno-ring"></span><span class="horno-ring r2"></span><img src="assets/horno-logo-splash.png" alt=""><span class="horno-splash-tag">system online</span></div>
 
+<div id="startGate" role="button" aria-label="شروع ارائه">
+  <img src="assets/horno-logo-splash.png" alt="Horno">
+  <p class="start-gate-text">برای شروع ارائه کلیک کنید</p>
+  <p class="start-gate-sub">لودینگ با موسیقی پخش می‌شود</p>
+</div>
 <div id="teamIntro" aria-hidden="true">
   <div class="intro-gridbg"></div>
   <div class="intro-yalda" id="introYalda"></div>
@@ -1962,7 +1972,7 @@ if(coverInput){
     {name:'دیجی‌مال',color:0x22d3ee},{name:'های‌فلو',color:0xb8ff3c},{name:'هایکا',color:0xf59e0b},
     {name:'پیکدونی',color:0xf43f5e},{name:'پلتفرم جامع',color:0x22d3ee},{name:'سولوکد',color:0xb8ff3c},{name:'تستر',color:0xf59e0b}
   ];
-  var finished=false, skipFlag=false, splashPlayed=false, ivs=[], tlMaster=null, tlThree=null;
+  var finished=false, skipFlag=false, splashPlayed=false, gateOpen=false, ivs=[], tlMaster=null, tlThree=null;
   var renderer=null, scene=null, camera=null;
   var reducedMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setPhase(t){ if(phaseEl)phaseEl.textContent=t; }
@@ -2000,6 +2010,7 @@ if(coverInput){
     if(window.gsap)gsap.fromTo(t,{scale:0,rotate:-30},{scale:1,rotate:0,duration:.45,ease:'back.out(2)'});
   }
   function skipIntro(){
+    if(!gateOpen)return;
     skipFlag=true;
     if(splashPlayed)return;
     if(tlThree)playFinalSplash();
@@ -2025,6 +2036,7 @@ if(coverInput){
       }catch(err){}
     }
     if(intro.parentNode)intro.parentNode.removeChild(intro);
+    var sg=document.getElementById('startGate'); if(sg)sg.style.display='none';
     go(cur);
     try{ if(window.__gtaStop)window.__gtaStop(); }catch(e){}
   }
@@ -2043,7 +2055,6 @@ if(coverInput){
     camera.updateProjectionMatrix();
     renderer.setSize(intro.clientWidth,intro.clientHeight);
   }
-  setTimeout(finish,110000);
   intro.addEventListener('click',skipIntro);
   document.addEventListener('keydown',skipIntro);
   if(!window.gsap){ setTimeout(finish,1000); return; }
@@ -2095,6 +2106,23 @@ if(coverInput){
     .call(function(){setPhase('CPU // BOOT');},null,27.5);
   tlMaster.timeScale(.85);
   if(reducedMotion)tlMaster.timeScale(3);
+
+  tlMaster.pause(0);
+  var gateEl=document.getElementById('startGate');
+  function openGate(){
+    if(gateOpen)return; gateOpen=true;
+    if(gateEl)gateEl.style.display='none';
+    setTimeout(finish,110000);
+    try{ if(window.__gtaStart)window.__gtaStart(); }catch(e){}
+    tlMaster.play();
+  }
+  if(gateEl){
+    gateEl.addEventListener('click',openGate);
+    document.addEventListener('keydown',function(e){ if(gateOpen)return; e.stopPropagation(); e.stopImmediatePropagation(); openGate(); },true);
+  }else{
+    gateOpen=true;
+    setTimeout(finish,110000);
+  }
 
   /* ============ PHASE B: 2D binary-ring outro (GSAP, no WebGL) ============ */
   function startPost(){
