@@ -617,6 +617,7 @@ button,input{font-family:inherit}
 .post-lab b{display:block;font-size:1.02rem;font-weight:800;color:#fff;line-height:1.35;text-shadow:0 3px 16px rgba(0,0,0,.9)}
 .post-lab span{display:block;font-size:.74rem;font-weight:600;color:#b4cbe4;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 .post-train{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.post-bit{position:absolute;left:0;top:0;margin:-8px 0 0 -5px;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;line-height:1;pointer-events:none;opacity:0}
 .burst-card{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:16px;overflow:hidden;border:2px solid var(--acc,#22d3ee);box-shadow:0 14px 34px rgba(0,0,0,.55);opacity:0;background:#0a1220}
 .burst-card img{width:100%;height:100%;object-fit:cover;display:block}
 .spoke-dot{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(184,255,60,.85);pointer-events:none;z-index:6}
@@ -2018,14 +2019,15 @@ if(coverInput){
     .call(function(){setPhase('CPU // BOOT');},null,27.5);
   if(reducedMotion)tlMaster.timeScale(3);
 
-  /* ============ PHASE B: 2D floating outro (GSAP, no WebGL) ============ */
+  /* ============ PHASE B: 2D binary-ring outro (GSAP, no WebGL) ============ */
   function startPost(){
     if(finished)return;
     var svg=document.getElementById('postSvg'), layer=document.getElementById('burstLayer');
     if(!svg||!layer||!window.gsap){ finish(); return; }
     var w=intro.clientWidth||window.innerWidth||1200, h=intro.clientHeight||window.innerHeight||700;
     gsap.set(main,{width:w+'px',height:h+'px'});
-    var cx=w/2, cy=h*0.49;
+    var cx=w/2, cy=h/2;
+    var R=Math.max(120,Math.min(w,h)*.34);
     var svgNS='http://www.w3.org/2000/svg';
     svg.setAttribute('viewBox','0 0 '+w+' '+h);
     svg.setAttribute('preserveAspectRatio','none');
@@ -2036,24 +2038,66 @@ if(coverInput){
       ln.setAttribute('stroke-opacity',op);
       svg.appendChild(ln); return ln;
     }
-    [Math.min(w,h)*.30,Math.min(w,h)*.40].forEach(function(rr,ri){
+    [R*.98,R*1.22].forEach(function(rr,ri){
       var ci=document.createElementNS(svgNS,'circle');
       ci.setAttribute('cx',cx); ci.setAttribute('cy',cy); ci.setAttribute('r',rr);
       ci.setAttribute('class','pring'+(ri?' o2':''));
       svg.appendChild(ci);
     });
-    /* member photos spread across the whole frame, well spaced, none in the corners */
-    var frac=[[0.20,0.30],[0.38,0.68],[0.50,0.30],[0.62,0.68],[0.80,0.30],[0.16,0.68],[0.84,0.68]];
-    var mPos=frac.map(function(f){return {x:f[0]*w,y:f[1]*h};});
+    /* members in a circle around the Horno hub at the exact centre */
+    var mPos=members.map(function(m,i){
+      var a=-Math.PI/2+i*(Math.PI*2/members.length);
+      return {x:cx+Math.cos(a)*R, y:cy+Math.sin(a)*R*.94, a:a};
+    });
     var lines=[];
     function addLine(p1,p2,op){var ln=mkLine(p1.x,p1.y,p2.x,p2.y,op);lines.push({el:ln,a:p1,b:p2});return ln;}
-    members.forEach(function(m,i){ addLine(mPos[i],mPos[(i+1)%members.length],.5); });
-    members.forEach(function(m,i){ addLine({x:cx,y:cy},mPos[i],.28); });
+    members.forEach(function(m,i){ addLine(mPos[i],mPos[(i+1)%members.length],.35); });
+    members.forEach(function(m,i){ addLine({x:cx,y:cy},mPos[i],.2); });
     lines.forEach(function(L){
       var dx=L.b.x-L.a.x, dy=L.b.y-L.a.y, len=Math.sqrt(dx*dx+dy*dy);
       L.el.setAttribute('stroke-dasharray',len);
       L.el.setAttribute('stroke-dashoffset',len);
     });
+    /* connections made of 0/1 glyphs that keep flipping (0->1, 1->0) */
+    var bits=[], bitConns=[];
+    function addBits(p1,p2){
+      var dx=p2.x-p1.x, dy=p2.y-p1.y, len=Math.sqrt(dx*dx+dy*dy);
+      var count=Math.max(3,Math.floor(len/38));
+      var ang=Math.atan2(dy,dx)*180/Math.PI;
+      var els=[];
+      for(var k=0;k<count;k++){
+        var t=(k+0.5)/count;
+        var el=document.createElement('span');
+        el.className='post-bit';
+        var one=Math.random()>.5;
+        el.__one=one;
+        el.textContent=one?'1':'0';
+        el.style.color=one?'#a5f3fc':'#59809f';
+        layer.appendChild(el);
+        var bx=p1.x+dx*t, by=p1.y+dy*t;
+        gsap.set(el,{x:bx,y:by,rotation:ang,opacity:0});
+        bits.push({el:el,x:bx,y:by});
+        els.push(el);
+      }
+      bitConns.push({els:els,step:Math.floor(Math.random()*count),dir:Math.random()>.5?1:-1});
+    }
+    members.forEach(function(m,i){ addBits(mPos[i],mPos[(i+1)%members.length]); });
+    members.forEach(function(m,i){ addBits({x:cx,y:cy},mPos[i]); });
+    function flipBit(el){
+      el.__one=!el.__one;
+      el.textContent=el.__one?'1':'0';
+      el.style.color=el.__one?'#a5f3fc':'#59809f';
+      gsap.fromTo(el,{scale:1.35},{scale:1,duration:.18,ease:'power1.out',overwrite:'auto'});
+    }
+    var bitTimer=setInterval(function(){
+      bitConns.forEach(function(C){
+        if(!C.els.length)return;
+        C.step=(C.step+C.dir+C.els.length)%C.els.length;
+        flipBit(C.els[C.step]);
+        if(Math.random()<.3)flipBit(C.els[Math.floor(Math.random()*C.els.length)]);
+      });
+    },190);
+    ivs.push(bitTimer);
     var hub=document.createElement('div'); hub.className='post-hub';
     var him=document.createElement('img'); him.src='assets/horno-logo-splash.png'; him.alt='';
     hub.appendChild(him); layer.appendChild(hub);
@@ -2076,15 +2120,15 @@ if(coverInput){
       lab.children[0].textContent=m.name;
       lab.children[1].textContent=m.role;
       layer.appendChild(lab);
-      var lp={x:mPos[i].x+(mPos[i].x<cx?110:-110), y:mPos[i].y};
+      var lp={x:mPos[i].x+Math.cos(mPos[i].a)*52, y:mPos[i].y+Math.sin(mPos[i].a)*52};
       gsap.set(lab,{x:lp.x,y:lp.y+12,opacity:0});
       labels.push({el:lab,lp:lp});
     });
-    /* projects as a semi-transparent train passing behind the people, right to left */
+    /* projects as a semi-transparent train passing behind the members, right to left */
     var train=document.createElement('div'); train.className='post-train';
     main.appendChild(train);
     var prodEn=['DIGIMAL','HIFLOW','HAIKA','PIKDOONI','PLATFORM','SOLOCODE','TESTER'];
-    var trainY=h*0.485;
+    var trainY=h*0.5;
     products.forEach(function(pr,j){
       var card=document.createElement('div'); card.className='post-prod';
       var dot=document.createElement('span'); dot.className='post-prod-dot';
@@ -2097,36 +2141,13 @@ if(coverInput){
       gsap.set(card,{x:sx,y:trainY,opacity:.52});
       prodCards.push({el:card,sx:sx});
     });
-    var dots=[];
-    function mkDot(p1,p2,rev,dur){
-      var d=document.createElement('div');
-      d.className='spoke-dot';
-      d.style.background='#00e5ff';
-      d.style.boxShadow='0 0 8px rgba(0,229,255,.7)';
-      d.style.opacity='0';
-      layer.appendChild(d);
-      dots.push({el:d,a:p1,b:p2,rev:!!rev,dur:dur});
-    }
-    members.forEach(function(m,i){ mkDot(mPos[i],mPos[(i+1)%members.length],i%2===0,2.4+(i%3)*.5); });
-    members.forEach(function(m,i){ mkDot({x:cx,y:cy},mPos[i],i%2===1,2+(i%3)*.4); });
-    function startDots(){
-      dots.forEach(function(D){
-        gsap.to(D.el,{opacity:1,duration:.5});
-        var o={p:0};
-        gsap.to(o,{p:1,duration:D.dur,ease:'sine.inOut',repeat:-1,yoyo:true,onUpdate:function(){
-          var pp=D.rev?1-o.p:o.p;
-          gsap.set(D.el,{x:D.a.x+(D.b.x-D.a.x)*pp, y:D.a.y+(D.b.y-D.a.y)*pp});
-        }});
-        D.obj=o;
-      });
-    }
-    function stopDots(){
-      dots.forEach(function(D){ if(D.obj)gsap.killTweensOf(D.obj); gsap.to(D.el,{opacity:0,duration:.4}); });
-    }
     function applyRing(f){
       mPos.forEach(function(mp,i){
         gsap.set(avatars[i],{x:cx+(mp.x-cx)*f, y:cy+(mp.y-cy)*f});
         gsap.set(labels[i].el,{x:cx+(labels[i].lp.x-cx)*f, y:cy+(labels[i].lp.y-cy)*f});
+      });
+      bits.forEach(function(B){
+        gsap.set(B.el,{x:cx+(B.x-cx)*f, y:cy+(B.y-cy)*f});
       });
       lines.forEach(function(Ln){
         Ln.el.setAttribute('x1',cx+(Ln.a.x-cx)*f); Ln.el.setAttribute('y1',cy+(Ln.a.y-cy)*f);
@@ -2144,7 +2165,7 @@ if(coverInput){
       .call(setWord,['HORNO'],0.1)
       .fromTo(glitch,{opacity:0,y:14},{opacity:1,y:0,duration:.8,ease:'power2.out'},0.05)
       .to(glitch,{opacity:0,y:-10,filter:'blur(5px)',duration:.6,ease:'power2.in'},2.5)
-      .call(function(){setPhase('TEAM // FLOATING');},null,0.6)
+      .call(function(){setPhase('TEAM // BINARY RING');},null,0.6)
       .to(main,{scale:1.04,duration:13,ease:'sine.inOut'},2);
     avatars.forEach(function(card,i){
       tlThree.to(card,{x:mPos[i].x,y:mPos[i].y,scale:1,opacity:1,rotation:0,duration:1.15,ease:'power3.out'},0.7+i*0.13);
@@ -2154,7 +2175,7 @@ if(coverInput){
       tlThree.to(Ln.el,{attr:{'stroke-dashoffset':0},duration:.7,ease:'power2.out'},1.5+i*0.09);
     });
     tlThree.to(hub,{scale:1,opacity:1,duration:.7,ease:'power2.out'},2)
-      .call(startDots,null,3.4)
+      .to(bits.map(function(B){return B.el;}),{opacity:1,duration:.5,stagger:.008,ease:'power1.out'},2.7)
       .call(setWord,['CONNECT'],5.2)
       .call(function(){setPhase('MESH // شبکهٔ تیم');},null,5.4);
     labels.forEach(function(L,i){
@@ -2166,7 +2187,6 @@ if(coverInput){
     tlThree.call(setWord,['FLOW'],10.8)
       .call(function(){setPhase('OUTPUT // محصولات');},null,11)
       .call(function(){
-        stopDots();
         avatars.forEach(function(c3){gsap.killTweensOf(c3);});
       },null,15)
       .to(ringObj,{f:.8,duration:1.5,ease:'power2.inOut',onUpdate:function(){applyRing(ringObj.f);}},15)
@@ -2177,6 +2197,7 @@ if(coverInput){
       tlThree.to(card,{x:cx,y:cy,scale:.25,opacity:0,duration:.7,ease:'power2.in'},18.2+i*0.05);
     });
     tlThree.to(labels.map(function(L){return L.el;}),{opacity:0,duration:.5,ease:'power2.in'},17.9)
+      .to(bits.map(function(B){return B.el;}),{opacity:0,duration:.5,ease:'power2.in'},17.9)
       .to(lines.map(function(Ln){return Ln.el;}),{opacity:0,duration:.6,ease:'power2.in'},17.9)
       .to(svg.querySelectorAll('.pring'),{opacity:0,duration:.6,ease:'power2.in'},17.9)
       .to(hub,{scale:1.25,opacity:0,duration:.6,ease:'power2.in'},18.6)
