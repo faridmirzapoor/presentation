@@ -1835,17 +1835,9 @@ if(coverInput){
     }
   }
   var hornoBusy=false;
-  function hornoEvent(){
+  function playHornoSplash(){
     if(hornoBusy)return;
     hornoBusy=true;
-    window.dispatchEvent(new Event('horno-burst'));
-    coverTerm.classList.add('term-flash');
-    setTimeout(function(){coverTerm.classList.remove('term-flash')},900);
-    glyphBurst();
-    printAscii(140);
-    printLine('✓ root access granted','g',380);
-    printLine('✓ neural boost ×5 — welcome to horno_','g',560);
-    printLine('> session restored — welcome back','g',2150);
     var splash=document.getElementById('hornoSplash');
     var simg=splash?splash.querySelector('img'):null;
     var rings=splash?splash.querySelectorAll('.horno-ring'):null;
@@ -1890,6 +1882,19 @@ if(coverInput){
     }else{
       hornoBusy=false;
     }
+  }
+  window.playHornoSplash=playHornoSplash;
+  function hornoEvent(){
+    if(hornoBusy)return;
+    window.dispatchEvent(new Event('horno-burst'));
+    coverTerm.classList.add('term-flash');
+    setTimeout(function(){coverTerm.classList.remove('term-flash')},900);
+    glyphBurst();
+    printAscii(140);
+    printLine('✓ root access granted','g',380);
+    printLine('✓ neural boost ×5 — welcome to horno_','g',560);
+    printLine('> session restored — welcome back','g',2150);
+    playHornoSplash();
   }
   function gotoTitle(part){
     for(var i=0;i<slides.length;i++){
@@ -1952,7 +1957,7 @@ if(coverInput){
     {name:'دیجی‌مال',color:0x22d3ee},{name:'های‌فلو',color:0xb8ff3c},{name:'هایکا',color:0xf59e0b},
     {name:'پیکدونی',color:0xf43f5e},{name:'پلتفرم جامع',color:0x22d3ee},{name:'سولوکد',color:0xb8ff3c},{name:'تستر',color:0xf59e0b}
   ];
-  var finished=false, skipFlag=false, ivs=[], tlMaster=null, tlThree=null;
+  var finished=false, skipFlag=false, splashPlayed=false, ivs=[], tlMaster=null, tlThree=null;
   var renderer=null, scene=null, camera=null;
   var reducedMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setPhase(t){ if(phaseEl)phaseEl.textContent=t; }
@@ -2015,6 +2020,7 @@ if(coverInput){
     }
     if(intro.parentNode)intro.parentNode.removeChild(intro);
     go(cur);
+    if(!splashPlayed){ splashPlayed=true; try{ if(window.playHornoSplash)window.playHornoSplash(); }catch(e){} }
   }
   function onResize(){
     if(!renderer||!camera)return;
