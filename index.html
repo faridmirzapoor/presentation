@@ -118,15 +118,6 @@ h2 .en,.en{font-family:'JetBrains Mono',monospace;font-size:.55em;color:var(--cy
 .shot::-webkit-scrollbar{width:6px}.shot::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
 .shot img{width:100%;display:block}
 .shot iframe{width:100%;height:100%;min-height:380px;border:0;display:block;background:#fff}
-.shot-live{position:relative}
-.dify-fallback{position:absolute;inset:0;z-index:2;background:#0a0f1c;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px}
-.dify-fb-pill{background:#fff;border-radius:14px;padding:10px 18px}
-.dify-fb-pill img{height:26px;width:auto;display:block}
-.dify-fb-title{font-weight:800;font-size:1.05rem}
-.dify-fb-url{color:var(--cyan);font-size:.85rem}
-.dify-fb-btn{border:1px solid var(--cyan);color:var(--cyan);border-radius:999px;padding:9px 22px;font-weight:800;font-size:.95rem;text-decoration:none;transition:.25s}
-.dify-fb-btn:hover{background:rgba(0,229,255,.12)}
-.dify-fb-hint{color:var(--mut);font-size:.82rem;max-width:340px;line-height:1.8}
 .hint{font-size:.75rem;color:var(--muted2);margin-top:10px;text-align:center}
 .hint .term-key{font-size:.95em}
 
@@ -976,17 +967,10 @@ button,input{font-family:inherit}
       <div class="anim">
         <div class="browser" style="height:min(52vh,520px)">
           <div class="browser-hd"><i></i><i></i><i></i><span class="url">http://192.168.140.220</span></div>
-          <div class="shot shot-live"><iframe id="difyFrame" src="http://192.168.140.220" title="Dify — نسخهٔ زنده" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals allow-downloads"></iframe>
-            <div class="dify-fallback" id="difyFallback">
-              <div class="dify-fb-pill"><img src="assets/dify-logo.svg" alt="Dify"></div>
-              <p class="dify-fb-title">پلتفرم ایجنت‌های هورنو روی شبکهٔ داخلی</p>
-              <p class="dify-fb-url mono" dir="ltr">http://192.168.140.220</p>
-              <a class="dify-fb-btn" href="http://192.168.140.220" target="_blank" rel="noopener">باز کردن Dify ↗</a>
-              <p class="dify-fb-hint">Dify روی شبکهٔ داخلی است؛ اگر از بیرون قاب بارگذاری نشود، از همین دکمه بازش کنید.</p>
-            </div>
-          </div>
+          <!-- Dify's console blocks framing (X-Frame-Options: DENY), so the real console screenshot is shown here instead of a live iframe; the direct link above opens Dify on the internal network. -->
+          <div class="shot" data-scroll><img src="assets/dify.jpg" alt="کنسول Dify روی شبکهٔ داخلی — بخش Integrations و Model Provider"></div>
         </div>
-        <p class="hint">خودِ Dify از 192.168.140.220 بالا می‌آید؛ روی شبکهٔ داخلی لود می‌شود، در غیر این صورت از دکمهٔ داخل قاب بازش کنید.</p>
+        <p class="hint">تصویر واقعی کنسول Dify روی شبکهٔ داخلی؛ با لینک بالای قاب، خودِ Dify را باز کنید.</p>
       </div>
     </div>
   </div>
@@ -1791,29 +1775,6 @@ document.querySelectorAll('.browser').forEach(function(b){
     window.addEventListener('pointerup',up);
   });
 });
-
-
-/* ---------- Dify frame: fallback until the live app really loads ---------- */
-(function(){
-  var frame=document.getElementById('difyFrame');
-  var fb=document.getElementById('difyFallback');
-  if(!frame||!fb)return;
-  var live=false;
-  function markLive(){
-    if(live)return; live=true;
-    fb.style.display='none'; frame.classList.add('is-live');
-  }
-  function probe(){
-    if(live)return;
-    try{
-      var href=frame.contentWindow.location.href;
-      if(href&&href!=='about:blank'&&href!==window.location.href){ markLive(); return; }
-    }catch(e){ markLive(); return; }
-    setTimeout(probe,400);
-  }
-  frame.addEventListener('load',function(){ setTimeout(probe,300); });
-  setTimeout(probe,800);
-})();
 
 
 /* ---------- card spotlight follows the mouse ---------- */
