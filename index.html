@@ -543,6 +543,34 @@ button,input{font-family:inherit}
   .member .role{font-size:.72rem}
 }
 
+
+/* ---------- team intro loader ---------- */
+#teamIntro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(1000px 700px at 50% 30%,#0b1526,#04060c 70%);clip-path:circle(142% at 50% 50%);cursor:pointer}
+.intro-box{display:flex;flex-direction:column;align-items:center;width:min(760px,94vw)}
+.intro-title{font-family:'JetBrains Mono',monospace;color:var(--cyan);letter-spacing:.3em;font-size:.8rem;font-weight:600;opacity:0;text-align:center}
+.intro-title span{color:var(--muted);letter-spacing:0}
+.intro-stage{position:relative;width:100%;height:410px;margin-top:6px}
+#introSvg{position:absolute;inset:0;width:100%;height:100%}
+#introSvg path{fill:none;stroke:rgba(103,232,249,.5);stroke-width:1.6}
+#introSvg circle{pointer-events:none}
+.intro-hub{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(103,232,249,.16),0 18px 50px rgba(0,0,0,.55);opacity:0}
+.intro-hub img{width:78%;height:auto;display:block}
+.intro-node{position:absolute;width:88px;margin-left:-44px;text-align:center}
+.intro-in{opacity:0}
+.intro-in img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan);display:block;margin:0 auto;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.intro-node span{display:block;margin-top:6px;font-size:.7rem;color:var(--muted);white-space:nowrap}
+.intro-bar{width:min(340px,70vw);height:4px;border-radius:99px;background:rgba(103,232,249,.18);overflow:hidden;margin-top:8px}
+.intro-bar i{display:block;height:100%;width:0%;background:var(--cyan);border-radius:99px}
+.intro-status{margin-top:10px;font-size:.8rem;color:var(--muted)}
+.intro-skip{margin-top:14px;font-size:.68rem;color:var(--muted2);opacity:.75}
+@media (max-width:640px){
+  .intro-stage{height:340px}
+  .intro-node{width:66px;margin-left:-33px}
+  .intro-in img{width:60px;height:60px}
+  .intro-node span{font-size:.6rem}
+  .intro-hub{width:76px;height:76px;margin:-38px 0 0 -38px}
+}
+
 </style>
 </head>
 <body>
@@ -1134,6 +1162,27 @@ button,input{font-family:inherit}
 
 <div id="hornoSplash" aria-hidden="true"><span class="horno-ring"></span><span class="horno-ring r2"></span><img src="assets/horno-logo-splash.png" alt=""><span class="horno-splash-tag">system online</span></div>
 
+<div id="teamIntro" aria-hidden="true">
+  <div class="intro-box">
+    <div class="intro-title">HORNO TECH TEAM <span>— تیم فنی هورنو</span></div>
+    <div class="intro-stage" id="introStage">
+      <svg id="introSvg" preserveAspectRatio="none"></svg>
+      <div class="intro-hub" id="introHub"><img src="assets/horno-logo-splash.png" alt=""></div>
+      <div class="intro-node"><div class="intro-in"><img src="assets/team/zahra.jpg" alt=""><span>زهرا فرحبخش</span></div></div>
+      <div class="intro-node"><div class="intro-in"><img src="assets/team/asal.jpg" alt=""><span>عسل مهراب</span></div></div>
+      <div class="intro-node"><div class="intro-in"><img src="assets/team/erfan.jpg" alt=""><span>عرفان ایلاقی</span></div></div>
+      <div class="intro-node"><div class="intro-in"><img src="assets/team/farid.jpg" alt=""><span>فرید میرزاپور</span></div></div>
+      <div class="intro-node"><div class="intro-in"><img src="assets/team/amir.jpg" alt=""><span>امیرعباس سالاری</span></div></div>
+      <div class="intro-node"><div class="intro-in"><img src="assets/team/pedram.jpg" alt=""><span>پدرام جلالی</span></div></div>
+      <div class="intro-node"><div class="intro-in"><img src="assets/team/amir-nakhaei.jpg" alt=""><span>امیر نخعی</span></div></div>
+    </div>
+    <div class="intro-bar"><i id="introBarFill"></i></div>
+    <div class="intro-status"><span id="introPct">0%</span> · در حال اتصال اعضای تیم…</div>
+    <div class="intro-skip">کلیک کنید تا رد شود</div>
+  </div>
+</div>
+<noscript><style>#teamIntro{display:none!important}</style></noscript>
+
 <nav id="controls" aria-label="کنترل ارائه">
   <button class="navbtn" id="btnPrev" title="اسلاید قبلی (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <div id="slideTitle"><b>کاور</b><span dir="ltr" style="font-family:'JetBrains Mono';font-size:.68rem">01 / 23</span></div>
@@ -1671,6 +1720,88 @@ if(coverInput){
   });
 }
 
+
+
+/* ---------- team intro loader: members connect & packets flow ---------- */
+(function(){
+  var intro=document.getElementById('teamIntro');
+  if(!intro)return;
+  var stage=document.getElementById('introStage'),
+      svg=document.getElementById('introSvg'),
+      hub=document.getElementById('introHub'),
+      fill=document.getElementById('introBarFill'),
+      pct=document.getElementById('introPct'),
+      nodes=[].slice.call(stage.querySelectorAll('.intro-node')),
+      NS='http://www.w3.org/2000/svg',
+      finished=false, tickerFn=null;
+  function layout(){
+    var w=stage.clientWidth, hgt=stage.clientHeight;
+    var cx=w/2, cy=hgt/2, rx=w*0.415, ry=hgt*0.385;
+    svg.setAttribute('viewBox','0 0 '+w+' '+hgt);
+    return nodes.map(function(node,i){
+      var a=(-90+i*(360/nodes.length))*Math.PI/180;
+      var x=cx+rx*Math.cos(a), y=cy+ry*Math.sin(a);
+      node.style.left=x+'px';
+      node.style.top=(y-node.offsetHeight/2)+'px';
+      var dx=x-cx, dy=y-cy, len=Math.sqrt(dx*dx+dy*dy)||1;
+      var bend=(i%2?-1:1)*0.16*len;
+      var qx=(cx+x)/2+(-dy/len)*bend, qy=(cy+y)/2+(dx/len)*bend;
+      var path=document.createElementNS(NS,'path');
+      path.setAttribute('d','M '+cx+' '+cy+' Q '+qx.toFixed(1)+' '+qy.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1));
+      svg.appendChild(path);
+      var plen=path.getTotalLength();
+      path.style.strokeDasharray=plen;
+      path.style.strokeDashoffset=plen;
+      var pkts=[];
+      for(var k=0;k<2;k++){
+        var c=document.createElementNS(NS,'circle');
+        c.setAttribute('r','3.4');
+        c.setAttribute('fill',k?'#b8ff3c':'#22d3ee');
+        c.setAttribute('opacity','0');
+        svg.appendChild(c);
+        pkts.push(c);
+      }
+      return {path:path,len:plen,packets:pkts,node:node};
+    });
+  }
+  var links=layout();
+  function packetStep(t){
+    links.forEach(function(L,i){
+      L.packets.forEach(function(c,k){
+        var prog=((t*0.00026*(1+(i%3)*0.12))+k*0.5+i*0.13)%1;
+        var pt=L.path.getPointAtLength(prog*L.len);
+        c.setAttribute('cx',pt.x.toFixed(1));
+        c.setAttribute('cy',pt.y.toFixed(1));
+      });
+    });
+  }
+  function finish(){
+    if(finished)return; finished=true;
+    if(tickerFn&&window.gsap)gsap.ticker.remove(tickerFn);
+    if(intro.parentNode)intro.parentNode.removeChild(intro);
+    go(cur);
+  }
+  setTimeout(function(){ if(!finished){finished=true; if(intro.parentNode)intro.parentNode.removeChild(intro); go(cur);} },6000);
+  if(!window.gsap){ setTimeout(finish,900); return; }
+  tickerFn=packetStep;
+  gsap.ticker.add(tickerFn);
+  var obj={v:0};
+  var tl=gsap.timeline({onComplete:finish});
+  tl.fromTo('.intro-title',{opacity:0,y:10},{opacity:1,y:0,duration:.45,ease:'power2.out'},0)
+    .fromTo(hub,{opacity:0,scale:.5},{opacity:1,scale:1,duration:.6,ease:'back.out(1.8)'},0.05)
+    .to(obj,{v:100,duration:2.5,ease:'power1.inOut',onUpdate:function(){var pp=Math.round(obj.v);fill.style.width=pp+'%';pct.textContent=pp+'%';}},0.1);
+  links.forEach(function(L,i){
+    var t=0.35+i*0.16;
+    tl.fromTo(L.node.querySelector('.intro-in'),{opacity:0,scale:.4,rotate:-8},{opacity:1,scale:1,rotate:0,duration:.5,ease:'back.out(1.9)'},t)
+      .to(L.path,{strokeDashoffset:0,duration:.55,ease:'power2.out'},t+0.08)
+      .add(function(){L.packets.forEach(function(c){c.setAttribute('opacity','0.95')});},t+0.55);
+  });
+  tl.to(hub,{scale:1.12,duration:.22,yoyo:true,repeat:1,ease:'power1.inOut'},2.55)
+    .to(intro,{clipPath:'circle(0% at 50% 50%)',duration:.75,ease:'power3.inOut'},2.85)
+    .to(hub,{scale:.4,opacity:0,duration:.6,ease:'power2.in'},2.85);
+  intro.addEventListener('click',function(){tl.progress(1);});
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)tl.timeScale(3);
+})();
 
 /* init */
 slides[0].classList.add('active');
